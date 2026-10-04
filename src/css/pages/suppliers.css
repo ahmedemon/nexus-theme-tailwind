@@ -1,0 +1,278 @@
+/* ====================================================================
+   [19] suppliers.css
+   Supplier list, ratings, category chips, capability grid
+   ==================================================================== */
+
+/* ---------- Rating stars ---------- */
+.sup-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.0625rem;
+}
+.sup-star {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: #f59e0b;
+}
+.sup-star.is-empty { color: rgba(148, 163, 184, 0.32); }
+.sup-rating-num {
+  margin-left: 0.3125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+.dark .sup-rating-num { color: #cbd5e1; }
+
+/* ---------- Category chips ---------- */
+.sup-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.sup-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.sup-cat[data-cat="raw"]        { background: rgba(48, 175, 255, 0.14);  color: #1b8fe6; }
+.sup-cat[data-cat="components"] { background: rgba(168, 85, 247, 0.14);  color: #7c3aed; }
+.sup-cat[data-cat="services"]   { background: rgba(16, 185, 129, 0.14);  color: #059669; }
+.sup-cat[data-cat="logistics"]  { background: rgba(245, 158, 11, 0.16);  color: #b45309; }
+.sup-cat[data-cat="packaging"]  { background: rgba(100, 116, 139, 0.14); color: #475569; }
+.sup-cat[data-cat="machinery"]  { background: rgba(244, 63, 94, 0.14);   color: #e11d48; }
+.dark .sup-cat[data-cat="raw"]        { color: #85d7ff; }
+.dark .sup-cat[data-cat="components"] { color: #c4b5fd; }
+.dark .sup-cat[data-cat="services"]   { color: #6ee7b7; }
+.dark .sup-cat[data-cat="logistics"]  { color: #fcd34d; }
+.dark .sup-cat[data-cat="packaging"]  { color: #cbd5e1; }
+.dark .sup-cat[data-cat="machinery"]  { color: #fda4af; }
+
+/* ---------- Performance metric bar (drawer) ---------- */
+.sup-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+  margin-bottom: 0.75rem;
+}
+.sup-metric:last-child { margin-bottom: 0; }
+.sup-metric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+.sup-metric-head .label { color: #64748b; }
+.dark .sup-metric-head .label { color: #94a3b8; }
+.sup-metric-head .value {
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.dark .sup-metric-head .value { color: #f1f5f9; }
+.sup-metric-bar {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.sup-metric-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #30afff, #1b8fe6);
+  transition: width 0.5s ease;
+}
+.sup-metric-bar > span.is-good { background: linear-gradient(90deg, #34d399, #059669); }
+.sup-metric-bar > span.is-warn { background: linear-gradient(90deg, #fbbf24, #d97706); }
+.sup-metric-bar > span.is-bad  { background: linear-gradient(90deg, #fb7185, #e11d48); }
+
+/* ---------- Supplier type cards (add form) ---------- */
+.sup-type-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .sup-type-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .sup-type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.sup-type {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.dark .sup-type {
+  background: rgba(30, 41, 59, 0.35);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.sup-type:hover { border-color: rgba(48, 175, 255, 0.5); }
+.sup-type input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.sup-type.is-active,
+.sup-type:has(input:checked) {
+  border-color: rgba(48, 175, 255, 0.7);
+  background: linear-gradient(135deg, rgba(48, 175, 255, 0.1), rgba(48, 175, 255, 0.02));
+  box-shadow: 0 0 0 3px rgba(48, 175, 255, 0.14);
+}
+.sup-type-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: rgba(148, 163, 184, 0.14);
+  color: #64748b;
+  transition: all 0.15s ease;
+}
+.dark .sup-type-icon { background: rgba(148, 163, 184, 0.1); color: #94a3b8; }
+.sup-type.is-active .sup-type-icon,
+.sup-type:has(input:checked) .sup-type-icon {
+  background: linear-gradient(135deg, #30afff, #1b8fe6);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(48, 175, 255, 0.55);
+}
+.sup-type-icon svg { width: 1rem; height: 1rem; }
+.sup-type-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.dark .sup-type-title { color: #f1f5f9; }
+.sup-type-copy {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+.dark .sup-type-copy { color: #94a3b8; }
+
+/* ---------- Capability pill grid ---------- */
+.sup-cat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sup-cat-toggle {
+  position: relative;
+  padding: 0.4375rem 0.875rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  background: rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.dark .sup-cat-toggle {
+  background: rgba(30, 41, 59, 0.35);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+.sup-cat-toggle:hover { border-color: rgba(48, 175, 255, 0.5); }
+.sup-cat-toggle.is-active {
+  background: linear-gradient(135deg, #30afff, #1b8fe6);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(48, 175, 255, 0.55);
+}
+
+/* ---------- Contact method chips ---------- */
+.sup-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.sup-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5625rem 0.75rem;
+  border-radius: 0.625rem;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.8125rem;
+}
+.dark .sup-contact-row {
+  background: rgba(148, 163, 184, 0.05);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.sup-contact-row svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+.sup-contact-row .value {
+  flex: 1;
+  min-width: 0;
+  color: #334155;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dark .sup-contact-row .value { color: #cbd5e1; }
+
+/* ---------- PO list in drawer ---------- */
+.sup-po {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.sup-po:last-child { border-bottom: none; }
+.sup-po-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #1b8fe6;
+  min-width: 4rem;
+}
+.dark .sup-po-ref { color: #85d7ff; }
+.sup-po-body { flex: 1; min-width: 0; }
+.sup-po-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dark .sup-po-title { color: #f1f5f9; }
+.sup-po-meta {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  margin-top: 0.0625rem;
+}
+.sup-po-amount {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dark .sup-po-amount { color: #e2e8f0; }

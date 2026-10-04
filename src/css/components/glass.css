@@ -1,0 +1,35 @@
+/* ---------- Glass primitives (Nexus) ---------- */
+.glass-card,
+.glass-bar,
+.glass-soft,
+.sidebar-panel,
+.profile-menu,
+.notification-menu,
+.mobile-topbar {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+.glass-card {
+  background: var(--glass-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.3s ease;
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow-lg);
+  }
+}
+.glass-bar {
+  background: var(--glass-bg-strong);
+  border-bottom: 1px solid var(--glass-border);
+}
+.glass-soft {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}

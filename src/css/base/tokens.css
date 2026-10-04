@@ -1,0 +1,31 @@
+:root {
+  --primary: rgb(48 175 255); /* #30AFFF */
+  --primary-strong: rgb(27 143 230); /* #1b8fe6 */
+  --violet: 124 92 252;
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-bg-soft: rgba(255, 255, 255, 0.38);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  --glass-shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
+
+  --page-bg: #eef4fb;
+
+  --sidebar-width: 18rem;
+  --mobile-header-h: 4.25rem;
+
+  --radius-lg: 1.25rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+}
+
+.dark {
+  --glass-bg: rgba(30, 41, 59, 0.55);
+  --glass-bg-strong: rgba(30, 41, 59, 0.72);
+  --glass-bg-soft: rgba(30, 41, 59, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --glass-shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.45);
+  --page-bg: #0b1220;
+}

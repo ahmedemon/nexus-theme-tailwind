@@ -1,0 +1,38 @@
+/* ---------- Pills ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+.pill-info {
+  background: rgba(48, 175, 255, 0.15);
+  color: #1b8fe6;
+}
+.pill-warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+.pill-danger {
+  background: rgba(244, 63, 94, 0.15);
+  color: #e11d48;
+}
+.dark .pill-success {
+  color: #6ee7b7;
+}
+.dark .pill-info {
+  color: #85d7ff;
+}
+.dark .pill-warn {
+  color: #fcd34d;
+}
+.dark .pill-danger {
+  color: #fda4af;
+}

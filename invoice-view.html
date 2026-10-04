@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#30AFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NexusERP · Invoice</title>
+  <meta name="description" content="NexusERP — invoice view" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nexus-theme');
+        var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="assets/vendor/tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: { primary: { 50:'#eef9ff',100:'#d9f1ff',200:'#b6e6ff',300:'#85d7ff',400:'#4cc1ff',500:'#30AFFF',600:'#1b8fe6',700:'#1673bd',800:'#175d99',900:'#184e7d' } },
+        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+      } }
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="min-h-screen font-sans antialiased text-slate-700 dark:text-slate-200">
+
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- ================= MOBILE TOP BAR ================= -->
+  <header class="mobile-topbar hide-desktop" role="banner">
+    <button id="menuOpen" type="button" class="btn-icon" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <a href="index.html" class="mobile-brand" aria-label="NexusERP home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+        </svg>
+      </span>
+      <span>Nexus<span class="brand-accent">ERP</span></span>
+    </a>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="profile-wrap" id="profileWrap">
+        <button type="button" id="profileBtn" class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+          <span class="avatar grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold shadow-md shadow-primary-500/25">AR</span>
+        </button>
+        <div id="profileMenu" class="profile-menu" role="menu">
+          <div class="profile-head">
+            <p class="text-sm font-semibold text-slate-800 dark:text-white">Ayesha Rahim</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">ayesha.r@nexuserp.io</p>
+          </div>
+          <a href="#" role="menuitem" data-theme-toggle aria-pressed="false">
+            <span class="text-sm font-medium icon-moon">Dark</span>
+            <span class="text-sm font-medium icon-sun">Light</span>
+          </a>
+          <div class="divider"></div>
+          <button type="button" class="danger" data-sign-out role="menuitem">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-panel">
+      <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <p class="font-bold tracking-tight text-slate-800 dark:text-white">Nexus<span class="text-primary-500">ERP</span></p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p>
+        </div>
+        <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-6">
+        <div>
+          <p class="nav-title">Main</p>
+          <ul class="space-y-1">
+            <li><a href="index.html" class="nav-link" data-nav="dashboard"><span>Dashboard</span></a></li>
+            <li><a href="sales-orders.html" class="nav-link" data-nav="orders"><span>Sales Orders</span></a></li>
+            <li><a href="invoices.html" class="nav-link active" data-nav="invoices"><span>Invoices</span></a></li>
+            <li><a href="inventory.html" class="nav-link" data-nav="inventory"><span>Inventory</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- ================= MAIN COLUMN ================= -->
+  <div class="main-col">
+    <header class="glass-bar sticky top-0 z-30 hide-mobile no-print" data-desktop-topbar>
+      <div class="topbar-inner flex items-center gap-3 h-16 px-4 sm:px-6">
+        <a href="invoices.html" class="btn-icon" aria-label="Back to invoices">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+
+        <div class="min-w-0 flex-1">
+          <h1 class="truncate text-sm sm:text-base font-semibold text-slate-800 dark:text-white" data-invoice-title>
+            Invoice INV-2025-1042
+          </h1>
+          <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400" data-invoice-subtitle>
+            Delta Manufacturing · due Oct 1, 2025
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+
+          <a href="invoices.html" class="btn-ghost hidden sm:inline-flex">Back</a>
+
+          <button type="button" class="btn-primary" data-inv-send>
+            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            Send invoice
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content p-2 sm:p-6 lg:p-4">
+
+      <div class="invoice-layout">
+        <!-- ============ INVOICE DOCUMENT ============ -->
+        <article class="invoice-doc" data-invoice-doc>
+          <!-- Head -->
+          <div class="invoice-doc-head">
+            <div class="invoice-brand">
+              <span class="invoice-brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+                </svg>
+              </span>
+              <div>
+                <p class="invoice-brand-name">Nexus<span class="invoice-brand-accent">ERP</span></p>
+                <p class="invoice-brand-sub">Enterprise Suite</p>
+              </div>
+            </div>
+
+            <div class="invoice-meta">
+              <p class="invoice-title">INVOICE</p>
+              <p class="invoice-number" data-invoice-number>INV-2025-1042</p>
+              <div class="invoice-status-line">
+                <span class="invoice-status inv-overdue" data-invoice-status>Overdue</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parties -->
+          <div class="invoice-parties">
+            <div class="invoice-party">
+              <p class="invoice-party-label">From</p>
+              <p class="invoice-party-name">NexusERP Industries Ltd.</p>
+              <p class="invoice-party-line">
+                2200 Harrison Street, Suite 410<br />
+                San Francisco, CA 94110<br />
+                United States
+              </p>
+              <p class="invoice-party-muted">VAT <b>US-88-4271039</b></p>
+            </div>
+
+            <div class="invoice-party">
+              <p class="invoice-party-label">Bill to</p>
+              <p class="invoice-party-name" data-invoice-customer>Delta Manufacturing</p>
+              <p class="invoice-party-line">
+                Attn: Accounts Payable<br />
+                4820 Industrial Parkway<br />
+                Detroit, MI 48226
+              </p>
+              <p class="invoice-party-muted">Terms <b>Net 30</b></p>
+            </div>
+
+            <div class="invoice-party">
+              <p class="invoice-party-label">Details</p>
+              <p class="invoice-party-line">
+                <b style="font-weight:600;color:inherit;">Issue date</b><br />
+                <span data-invoice-issue>Sep 1, 2025</span>
+              </p>
+              <p class="invoice-party-line" style="margin-top:.5rem">
+                <b style="font-weight:600;color:inherit;">Due date</b><br />
+                <span data-invoice-due>Oct 1, 2025</span>
+              </p>
+              <p class="invoice-party-muted">PO ref <b>PO-2025-4471</b></p>
+            </div>
+          </div>
+
+          <!-- Lines -->
+          <table class="invoice-lines">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th class="r" style="width:4rem">Qty</th>
+                <th class="r" style="width:6rem">Unit price</th>
+                <th class="r" style="width:4rem">Tax</th>
+                <th class="r" style="width:7rem">Line total</th>
+              </tr>
+            </thead>
+            <tbody data-invoice-lines></tbody>
+          </table>
+
+          <!-- Totals -->
+          <div class="invoice-totals">
+            <div class="invoice-totals-row"><span>Subtotal</span><b data-invoice-subtotal>$0.00</b></div>
+            <div class="invoice-totals-row is-discount"><span>Discount</span><b data-invoice-discount>−$0.00</b></div>
+            <div class="invoice-totals-row"><span>Tax</span><b data-invoice-tax>$0.00</b></div>
+            <div class="invoice-totals-row"><span>Shipping</span><b data-invoice-shipping>$0.00</b></div>
+            <div class="invoice-grand">
+              <span>Amount due</span>
+              <span class="val" data-invoice-total>$0.00</span>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="invoice-notes">
+            <div>
+              <p class="invoice-note-title">Payment instructions</p>
+              <p class="invoice-note-body">
+                Wire transfers to <b>Chase Bank</b>, routing <b>021000021</b>, account <b>4471-9921-03</b>.
+                Please include the invoice number as the payment reference.
+              </p>
+            </div>
+            <div>
+              <p class="invoice-note-title">Notes</p>
+              <p class="invoice-note-body" data-invoice-notes>
+                Thank you for your business. Late payments are subject to a 1.5% monthly finance charge.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ ACTION RAIL ============ -->
+        <aside class="invoice-rail no-print">
+
+          <!-- Status card -->
+          <section class="glass-card invoice-rail-card">
+            <header class="mb-3">
+              <h2 class="card-title">Payment status</h2>
+              <p class="card-sub">Tracked against the invoice due date</p>
+            </header>
+
+            <div class="invoice-totals-row" style="margin:0">
+              <span>Amount</span>
+              <b data-rail-amount>$0.00</b>
+            </div>
+            <div class="invoice-totals-row" style="margin-top:.375rem">
+              <span>Paid</span>
+              <b style="color:#059669" data-rail-paid>$0.00</b>
+            </div>
+            <div class="invoice-totals-row" style="margin-top:.375rem">
+              <span>Balance</span>
+              <b data-rail-balance>$0.00</b>
+            </div>
+
+            <div class="invoice-paid-bar"><span data-rail-paid-bar style="width:0%"></span></div>
+            <p style="margin-top:.5rem;font-size:.6875rem;color:#94a3b8;">
+              <span data-rail-paid-pct>0%</span> of total collected
+            </p>
+          </section>
+
+          <!-- Actions -->
+          <section class="glass-card invoice-rail-actions">
+            <button type="button" class="btn-primary" data-inv-send>
+              <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+              Send invoice
+            </button>
+            <button type="button" class="btn-ghost" data-inv-remind>
+              <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+              Send reminder
+            </button>
+            <button type="button" class="btn-ghost" data-inv-record-payment>
+              <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3"/></svg>
+              Record payment
+            </button>
+            <button type="button" class="btn-ghost" data-inv-print onclick="window.print()">
+              <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+              Print / Download PDF
+            </button>
+            <button type="button" class="btn-ghost" data-inv-duplicate>
+              <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Duplicate invoice
+            </button>
+            <button type="button" class="btn-ghost" style="color:#e11d48" data-inv-void>
+              <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+              Void invoice
+            </button>
+          </section>
+
+          <!-- Payment history -->
+          <section class="glass-card invoice-rail-card">
+            <header class="mb-2">
+              <h2 class="card-title">Payment history</h2>
+            </header>
+            <div data-invoice-payments></div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="pt-4 pb-4 text-center text-xs text-slate-400 dark:text-slate-500 no-print">
+        © 2025 NexusERP · All systems operational
+      </footer>
+    </main>
+  </div>
+
+<!-- Core shell (sidebar, theme, dropdowns) — optional, fails harmlessly -->
+<script src="assets/js/app.js"></script>
+
+<!-- Invoice view — self-contained, does not depend on app.js -->
+<script src="assets/js/pages/invoice-view.js"></script>
+</body>
+
+</html>

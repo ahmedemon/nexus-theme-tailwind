@@ -1,0 +1,17 @@
+/* =========================================================
+   RESPONSIVE VISIBILITY HELPERS
+   ========================================================= */
+.hide-desktop {
+  display: block;
+}
+.hide-mobile {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hide-desktop {
+    display: none !important;
+  }
+  .hide-mobile {
+    display: block;
+  }
+}

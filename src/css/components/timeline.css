@@ -1,0 +1,49 @@
+/* ---------- Timeline ---------- */
+.timeline {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 0.375rem;
+  bottom: 0.375rem;
+  width: 1px;
+  background: rgba(148, 163, 184, 0.3);
+}
+.timeline li {
+  position: relative;
+  padding-bottom: 1.125rem;
+}
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+.tl-dot {
+  position: absolute;
+  left: -1.25rem;
+  top: 0.375rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.15);
+}
+.tl-text {
+  font-size: 0.8125rem;
+  color: #334155;
+}
+.dark .tl-text {
+  color: #cbd5e1;
+}
+.tl-text b {
+  font-weight: 600;
+  color: #0f172a;
+}
+.dark .tl-text b {
+  color: #ffffff;
+}
+.tl-time {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  margin-top: 0.125rem;
+}

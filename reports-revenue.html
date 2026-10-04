@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#30AFFF" />
+    <title>NexusERP · Revenue Report</title>
+    <script>
+        (function () { try { var s = localStorage.getItem('nexus-theme'); var d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.classList.toggle('dark', d); } catch (e) { } })();
+    </script>
+    <script src="assets/vendor/tailwind.min.js"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 50: '#eef9ff', 100: '#d9f1ff', 200: '#b6e6ff', 300: '#85d7ff', 400: '#4cc1ff', 500: '#30AFFF', 600: '#1b8fe6', 700: '#1673bd', 800: '#175d99', 900: '#184e7d' } }, fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } } };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="min-h-screen font-sans antialiased text-slate-700 dark:text-slate-200">
+
+    <div class="bg-decor" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
+
+    <header class="mobile-topbar hide-desktop" role="banner">
+        <button id="menuOpen" type="button" class="btn-icon" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg></button>
+        <a href="index.html" class="mobile-brand" aria-label="NexusERP home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                </svg></span><span>Nexus<span class="brand-accent">ERP</span></span></a>
+        <div class="flex items-center gap-2 shrink-0"><button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg></button></div>
+    </header>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-panel">
+            <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
+                <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <path d="m3.3 7 8.7 5 8.7-5" />
+                        <path d="M12 22V12" />
+                    </svg></span>
+                <div class="leading-tight">
+                    <p class="font-bold tracking-tight text-slate-800 dark:text-white">Nexus<span class="text-primary-500">ERP</span></p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p>
+                </div>
+                <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg></button>
+            </div>
+            <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-6">
+                <div>
+                    <p class="nav-title">Main</p>
+                    <ul class="space-y-1">
+                        <li><a href="index.html" class="nav-link" data-nav="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
+                                </svg><span>Dashboard</span></a></li>
+                        <li><a href="sales-orders.html" class="nav-link" data-nav="orders"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                    <path d="M3 6h18" />
+                                    <path d="M16 10a4 4 0 0 1-8 0" />
+                                </svg><span>Sales Orders</span></a></li>
+                        <li><a href="invoices.html" class="nav-link" data-nav="invoices"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <path d="M14 2v6h6" />
+                                </svg><span>Invoices</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="nav-title">Analytics</p>
+                    <ul class="space-y-1">
+                        <li><a href="reports.html" class="nav-link active" data-nav="reports"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3v18h18" />
+                                    <path d="m19 9-5 5-4-4-3 3" />
+                                </svg><span>Reports</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="p-3 border-t border-slate-900/5 dark:border-white/5 sidebar-user">
+                <div class="glass-soft flex items-center gap-3 p-2.5 rounded-xl"><span class="grid place-items-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">AR</span>
+                    <div class="min-w-0 leading-tight">
+                        <p class="text-sm font-semibold truncate text-slate-800 dark:text-white">Ayesha Rahim</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Operations Manager</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div class="main-col">
+        <header class="glass-bar sticky top-0 z-30 hide-mobile" data-desktop-topbar>
+            <div class="topbar-inner flex items-center gap-3 h-16 px-4 sm:px-6">
+                <a href="reports.html" class="btn-icon" aria-label="Back to reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg></a>
+                <div class="min-w-0 flex-1">
+                    <h1 class="truncate text-sm sm:text-base font-semibold text-slate-800 dark:text-white">Revenue Report</h1>
+                    <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">Gross to net revenue with tax and refunds</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                        </svg></button>
+                    <button type="button" class="btn-ghost !py-2 !px-3 text-xs" data-rpt-print><svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                            <path d="M6 14h12v8H6z" />
+                        </svg><span class="hidden sm:inline">Print</span></button>
+                    <button type="button" class="btn-primary !py-2 !px-3 text-xs" data-rpt-export><svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <path d="m7 10 5 5 5-5" />
+                            <path d="M12 15V3" />
+                        </svg><span class="hidden sm:inline">Export CSV</span></button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content p-2 sm:p-6 lg:p-4 space-y-4 sm:space-y-5 lg:space-y-6">
+
+            <section class="glass-card p-4 sm:p-5">
+                <div class="report-toolbar">
+                    <div class="report-periods" data-rpt-periods>
+                        <button type="button" class="report-period" data-period="7d">7 days</button>
+                        <button type="button" class="report-period" data-period="30d">30 days</button>
+                        <button type="button" class="report-period is-active" data-period="90d">90 days</button>
+                        <button type="button" class="report-period" data-period="ytd">YTD</button>
+                        <button type="button" class="report-period" data-period="custom">Custom</button>
+                    </div>
+                    <div class="report-custom-range" data-rpt-custom>
+                        <input class="form-input" type="date" data-rpt-from />
+                        <span class="text-xs text-slate-500">to</span>
+                        <input class="form-input" type="date" data-rpt-to />
+                        <button type="button" class="btn-ghost !py-2 !px-3 text-xs" data-rpt-apply>Apply</button>
+                    </div>
+                    <div class="report-actions">
+                        <select class="form-select !py-2 text-xs" data-rpt-channel style="min-width:9rem">
+                            <option value="">All channels</option>
+                            <option>Web</option>
+                            <option>Retail</option>
+                            <option>Wholesale</option>
+                            <option>Partner</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid gap-3 sm:gap-4 grid-cols-2 xl:grid-cols-4">
+                    <div class="stat-tile"><span class="stat-tile-value" data-rpt-gross>$0</span><span class="stat-tile-label">Gross revenue</span></div>
+                    <div class="stat-tile"><span class="stat-tile-value" data-rpt-net>$0</span><span class="stat-tile-label">Net revenue</span></div>
+                    <div class="stat-tile"><span class="stat-tile-value" data-rpt-tax>$0</span><span class="stat-tile-label">Tax collected</span></div>
+                    <div class="stat-tile"><span class="stat-tile-value" data-rpt-margin>—</span><span class="stat-tile-label">Gross margin</span></div>
+                </div>
+            </section>
+
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Revenue over time</h2>
+                    <p class="card-sub">Net revenue per period (gross minus refunds)</p>
+                </header>
+                <div class="chart" data-rpt-chart role="img" aria-label="Revenue chart"></div>
+            </section>
+
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4 flex flex-wrap items-start gap-3">
+                    <div class="min-w-0 flex-1">
+                        <h2 class="card-title">Revenue ledger</h2>
+                        <p class="card-sub">Chronological revenue log with running net balance</p>
+                    </div>
+                    <span class="text-xs text-slate-500 dark:text-slate-400" data-rpt-ledger-count></span>
+                </header>
+
+                <div class="ledger-summary">
+                    <div class="ledger-summary-cell">
+                        <div class="ledger-summary-label">Total revenue</div>
+                        <div class="ledger-summary-value is-debit" data-rpt-total-revenue>$0</div>
+                    </div>
+                    <div class="ledger-summary-cell">
+                        <div class="ledger-summary-label">Total refunds</div>
+                        <div class="ledger-summary-value is-credit" data-rpt-total-refunds>$0</div>
+                    </div>
+                    <div class="ledger-summary-cell">
+                        <div class="ledger-summary-label">Net</div>
+                        <div class="ledger-summary-value" data-rpt-net-total>$0</div>
+                    </div>
+                    <div class="ledger-summary-cell">
+                        <div class="ledger-summary-label">Entries</div>
+                        <div class="ledger-summary-value" data-rpt-entries>0</div>
+                    </div>
+                </div>
+
+                <div class="table-toolbar" style="margin-bottom:.75rem">
+                    <div class="table-toolbar-grid">
+                        <div class="table-search">
+                            <svg class="table-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.5-3.5" />
+                            </svg>
+                            <input class="form-input" type="search" placeholder="Search reference or customer…" data-rpt-search />
+                        </div>
+                        <select class="form-select !py-2 text-xs" data-rpt-type style="grid-column: span 3;">
+                            <option value="">All entries</option>
+                            <option value="sale">Revenue only</option>
+                            <option value="refund">Refunds only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ledger-wrap">
+                    <table class="ledger">
+                        <thead>
+                            <tr>
+                                <th style="width:6.5rem">Date</th>
+                                <th style="width:7.5rem">Invoice</th>
+                                <th>Description</th>
+                                <th class="r" style="width:6.5rem">Revenue</th>
+                                <th class="r" style="width:6.5rem">Refunds</th>
+                                <th class="r" style="width:7.5rem">Net balance</th>
+                            </tr>
+                        </thead>
+                        <tbody data-rpt-ledger></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">Period total</td>
+                                <td class="r" data-rpt-foot-revenue>—</td>
+                                <td class="r" data-rpt-foot-refunds>—</td>
+                                <td class="r" data-rpt-foot-net>—</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div data-rpt-empty hidden></div>
+            </section>
+
+            <footer class="pt-2 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">© 2025 NexusERP · All systems operational</footer>
+        </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html" class="bottom-nav-item" data-nav="dashboard" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+            </svg><span>Home</span></a>
+        <a href="reports.html" class="bottom-nav-item bottom-nav-main active" data-nav="reports" aria-label="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+            </svg></a>
+        <a href="reports-products.html" class="bottom-nav-item" data-nav="products" aria-label="Products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <path d="m3.3 7 8.7 5 8.7-5" />
+                <path d="M12 22V12" />
+            </svg><span>Products</span></a>
+        <a href="reports-customers.html" class="bottom-nav-item" data-nav="customers" aria-label="Customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+            </svg><span>Customers</span></a>
+        <a href="profile.html" class="bottom-nav-item" data-nav="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg><span>Profile</span></a>
+    </nav>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/reports-revenue.js"></script>
+</body>
+
+</html>

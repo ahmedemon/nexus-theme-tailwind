@@ -1,0 +1,14 @@
+{
+  "order": [
+    "core/shell.js",
+    "components/datepicker.js",
+    "components/tabs.js",
+    "components/form-widgets.js",
+    "components/async-select.js",
+    "components/data-table.js",
+    "features/calendar.js",
+    "features/sales-order-create.js",
+    "features/sales-orders.js",
+    "features/inventory.js"
+  ]
+}

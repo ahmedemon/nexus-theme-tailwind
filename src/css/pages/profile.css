@@ -1,0 +1,474 @@
+/* ====================================================================
+   [2/10] profile.css
+   Profile page + shared form controls, tabs (pill), switches, stat tiles, session list
+   ==================================================================== */
+
+/* =========================================================
+   PROFILE PAGE
+   ========================================================= */
+.profile-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.profile-cover {
+  position: relative;
+  height: 7rem;
+  background: linear-gradient(135deg, #30afff 0%, #7c5cff 55%, #22d3ee 100%);
+}
+.profile-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 30%, rgba(255, 255, 255, 0.35), transparent 42%),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.22), transparent 48%);
+}
+@media (min-width: 640px) {
+  .profile-cover {
+    height: 9rem;
+  }
+}
+
+.profile-hero-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 1rem 1.25rem;
+  margin-top: -2.5rem;
+}
+@media (min-width: 640px) {
+  .profile-hero-body {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 1.25rem;
+    padding: 0 1.5rem 1.5rem;
+    margin-top: -3rem;
+  }
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+  border-radius: 1.5rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, #4cc1ff, #1b8fe6);
+  box-shadow:
+    0 12px 28px rgba(48, 175, 255, 0.35),
+    0 0 0 4px var(--glass-bg-strong);
+  z-index: 1;
+}
+@media (min-width: 640px) {
+  .profile-avatar {
+    width: 6rem;
+    height: 6rem;
+    font-size: 1.625rem;
+  }
+}
+
+.profile-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+.dark .profile-name {
+  color: #ffffff;
+}
+.profile-role {
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+.dark .profile-role {
+  color: #94a3b8;
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+.dark .profile-meta {
+  color: #94a3b8;
+}
+.profile-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.profile-meta svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0.7;
+}
+
+/* ---------- Stat tiles ---------- */
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.875rem;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+.stat-tile-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0f172a;
+}
+.dark .stat-tile-value {
+  color: #ffffff;
+}
+.stat-tile-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+.dark .stat-tile-label {
+  color: #94a3b8;
+}
+
+/* ---------- Forms ---------- */
+.form-grid {
+  display: grid;
+  gap: 1rem 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid .col-span-2 {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+.dark .form-label {
+  color: #cbd5e1;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #0f172a;
+  /* Light mode: near-opaque white fill + slate outline so the field
+     reads as a well against the light-blue page. */
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 0.75rem;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.dark .form-input,
+.dark .form-select,
+.dark .form-textarea {
+  color: #f1f5f9;
+  background: var(--glass-bg-soft);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #94a3b8;
+}
+.form-input:hover:not(:disabled),
+.form-select:hover:not(:disabled),
+.form-textarea:hover:not(:disabled) {
+  border-color: rgba(148, 163, 184, 0.7);
+}
+.dark .form-input:hover:not(:disabled),
+.dark .form-select:hover:not(:disabled),
+.dark .form-textarea:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  background: #ffffff;
+  border-color: rgba(48, 175, 255, 0.75);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 0 0 3px rgba(48, 175, 255, 0.2);
+}
+.dark .form-input:focus,
+.dark .form-select:focus,
+.dark .form-textarea:focus {
+  background: var(--glass-bg-soft);
+  border-color: rgba(48, 175, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(48, 175, 255, 0.22);
+}
+.form-input:disabled,
+.form-select:disabled,
+.form-textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.form-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1rem;
+  padding-right: 2.25rem;
+}
+.form-hint {
+  margin-top: 0.375rem;
+  font-size: 0.6875rem;
+  color: #94a3b8;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.dark .btn-ghost {
+  color: #cbd5e1;
+}
+.btn-ghost:hover {
+  background: rgba(48, 175, 255, 0.12);
+  color: #1b8fe6;
+}
+.btn-danger-ghost {
+  color: #e11d48;
+  border-color: rgba(244, 63, 94, 0.3);
+}
+.btn-danger-ghost:hover {
+  background: rgba(244, 63, 94, 0.1);
+  color: #e11d48;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.875rem;
+  background: linear-gradient(
+    135deg,
+    rgba(48, 175, 255, 0.22),
+    rgba(48, 175, 255, 0.1)
+  );
+  border: 1px solid var(--glass-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex-shrink: 0;
+  padding: 0.5rem 0.875rem;
+  border: none;
+  border-radius: 0.625rem;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.dark .tab {
+  color: #94a3b8;
+}
+.tab:hover {
+  color: #1b8fe6;
+}
+.tab.active {
+  background: var(--glass-bg-strong);
+  color: #1b8fe6;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.dark .tab.active {
+  color: #85d7ff;
+}
+
+.tab-panel {
+  display: none;
+  padding-top: 1.5rem;
+}
+.tab-panel.active {
+  display: block;
+}
+
+/* ---------- Setting rows + switch ---------- */
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.setting-row:first-child {
+  padding-top: 0;
+}
+.setting-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.setting-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+.dark .setting-title {
+  color: #f1f5f9;
+}
+.setting-copy {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+.dark .setting-copy {
+  color: #94a3b8;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: auto;
+  cursor: pointer;
+}
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.switch-track {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.4);
+  transition: background 0.2s ease;
+}
+.dark .switch-track {
+  background: rgba(100, 116, 139, 0.5);
+}
+.switch-thumb {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform 0.2s ease;
+}
+.switch input:checked + .switch-track {
+  background: linear-gradient(135deg, #30afff, #1b8fe6);
+}
+.switch input:checked + .switch-track .switch-thumb {
+  transform: translateX(1.125rem);
+}
+.switch input:focus-visible + .switch-track {
+  box-shadow: 0 0 0 3px rgba(48, 175, 255, 0.35);
+}
+
+/* ---------- Session list ---------- */
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+.session-item + .session-item {
+  margin-top: 0.5rem;
+}
+.session-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: rgba(48, 175, 255, 0.12);
+  color: #1b8fe6;
+}
+.dark .session-icon {
+  color: #85d7ff;
+}
+.session-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.session-device {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+.dark .session-device {
+  color: #f1f5f9;
+}
+.session-meta {
+  font-size: 0.6875rem;
+  color: #64748b;
+}
+.dark .session-meta {
+  color: #94a3b8;
+}

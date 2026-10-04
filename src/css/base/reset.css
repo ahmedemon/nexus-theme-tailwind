@@ -1,0 +1,19 @@
+/* ---------- Base ---------- */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--page-bg);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}

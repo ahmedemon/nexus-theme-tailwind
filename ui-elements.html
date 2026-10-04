@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#30AFFF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>NexusERP · UI Elements</title>
+    <meta name="description" content="NexusERP — component library and UI elements" />
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('nexus-theme');
+                var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', isDark);
+            } catch (e) { }
+        })();
+    </script>
+
+    <script src="assets/vendor/tailwind.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: { 50: '#eef9ff', 100: '#d9f1ff', 200: '#b6e6ff', 300: '#85d7ff', 400: '#4cc1ff', 500: '#30AFFF', 600: '#1b8fe6', 700: '#1673bd', 800: '#175d99', 900: '#184e7d' } },
+                    fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="ui-page min-h-screen font-sans antialiased text-slate-700 dark:text-slate-200">
+
+    <div class="bg-decor" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
+    <!-- ================= MOBILE TOP BAR ================= -->
+    <header class="mobile-topbar hide-desktop" role="banner">
+        <button id="menuOpen" type="button" class="btn-icon" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+        </button>
+
+        <a href="index.html" class="mobile-brand" aria-label="NexusERP home">
+            <span class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                </svg>
+            </span>
+            <span>Nexus<span class="brand-accent">ERP</span></span>
+        </a>
+
+        <div class="flex items-center gap-2 shrink-0">
+            <div class="profile-wrap" id="profileWrap">
+                <button type="button" id="profileBtn" class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+                    <span class="avatar grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold shadow-md shadow-primary-500/25">AR</span>
+                </button>
+                <div id="profileMenu" class="profile-menu" role="menu">
+                    <div class="profile-head">
+                        <p class="text-sm font-semibold text-slate-800 dark:text-white">Ayesha Rahim</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">ayesha.r@nexuserp.io</p>
+                    </div>
+                    <a href="profile.html" role="menuitem">My Profile</a>
+                    <a href="tables.html" role="menuitem">Tables</a>
+                    <div class="divider"></div>
+                    <button type="button" class="danger" data-sign-out role="menuitem">Sign out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-panel">
+            <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
+                <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <path d="m3.3 7 8.7 5 8.7-5" />
+                        <path d="M12 22V12" />
+                    </svg>
+                </span>
+                <div class="leading-tight">
+                    <p class="font-bold tracking-tight text-slate-800 dark:text-white">Nexus<span class="text-primary-500">ERP</span></p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p>
+                </div>
+                <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-6">
+                <div>
+                    <p class="nav-title">Main</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="index.html" class="nav-link" data-nav="dashboard">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
+                                </svg>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="calendar.html" class="nav-link" data-nav="calendar">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                                </svg>
+                                <span>Calendar</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tables.html" class="nav-link" data-nav="tables">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>
+                                </svg>
+                                <span>Data Tables</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="orders">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                    <path d="M3 6h18" />
+                                    <path d="M16 10a4 4 0 0 1-8 0" />
+                                </svg>
+                                <span>Sales Orders</span>
+                                <span class="nav-badge">12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="inventory">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                    <path d="m3.3 7 8.7 5 8.7-5" />
+                                    <path d="M12 22V12" />
+                                </svg>
+                                <span>Inventory</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="invoices">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <path d="M14 2v6h6" />
+                                    <path d="M9 13h6M9 17h4" />
+                                </svg>
+                                <span>Invoices</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="customers">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                                <span>Customers</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            
+                <div>
+                    <p class="nav-title">Analytics</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="#" class="nav-link" data-nav="reports">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3v18h18" />
+                                    <path d="m19 9-5 5-4-4-3 3" />
+                                </svg>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="warehouses">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 21h18" />
+                                    <path d="M5 21V7l7-4 7 4v14" />
+                                    <path d="M9 21v-6h6v6" />
+                                </svg>
+                                <span>Warehouses</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="suppliers">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 17h4V5H2v12h3" />
+                                    <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1" />
+                                    <circle cx="7.5" cy="17.5" r="2.5" />
+                                    <circle cx="17.5" cy="17.5" r="2.5" />
+                                </svg>
+                                <span>Suppliers</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            
+                <div>
+                    <p class="nav-title">System</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="profile.html" class="nav-link" data-nav="profile">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+                                </svg>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="forms.html" class="nav-link" data-nav="forms">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/>
+                                </svg>
+                                <span>Form Elements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="form-layouts.html" class="nav-link" data-nav="form-layouts">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" />
+                                    <rect x="14" y="3" width="7" height="7" />
+                                    <rect x="3" y="14" width="7" height="7" />
+                                    <rect x="14" y="14" width="7" height="7" />
+                                </svg>
+                                <span>Form Layouts</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="ui-elements.html" class="nav-link active" data-nav="ui">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>
+                                </svg>
+                                <span>UI Elements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="settings.html" class="nav-link" data-nav="settings">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+                                    <path d="M1 14h6M9 8h6M17 16h6" />
+                                </svg>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="help">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
+                                    <path d="M12 17h.01" />
+                                </svg>
+                                <span>Help Center</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="p-3 border-t border-slate-900/5 dark:border-white/5 sidebar-user">
+                <div class="glass-soft flex items-center gap-3 p-2.5 rounded-xl">
+                    <span class="grid place-items-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">AR</span>
+                    <div class="min-w-0 leading-tight">
+                        <p class="text-sm font-semibold truncate text-slate-800 dark:text-white">Ayesha Rahim</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Operations Manager</p>
+                    </div>
+                    <span class="ml-auto w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,.2)]"></span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <!-- ================= MAIN COLUMN ================= -->
+    <div class="main-col">
+
+        <!-- Desktop topbar -->
+        <header class="glass-bar sticky top-0 z-30 hide-mobile" data-desktop-topbar>
+            <div class="topbar-inner flex items-center gap-3 h-16 px-4 sm:px-6">
+                <div class="min-w-0 flex-1">
+                    <h1 class="truncate text-sm sm:text-base font-semibold text-slate-800 dark:text-white">UI Elements</h1>
+                    <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">Buttons, badges, alerts, modals and more</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                        </svg>
+                    </button>
+                    <div class="profile-wrap" id="profileWrapDesktop">
+                        <button type="button" id="profileBtnDesktop" class="profile-btn">
+                            <span class="avatar grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">AR</span>
+                        </button>
+                        <div id="profileMenuDesktop" class="profile-menu" role="menu">
+                            <div class="profile-head">
+                                <p class="text-sm font-semibold text-slate-800 dark:text-white">Ayesha Rahim</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">ayesha.r@nexuserp.io</p>
+                            </div>
+                            <a href="profile.html" role="menuitem">My Profile</a>
+                            <a href="tables.html" role="menuitem">Tables</a>
+                            <div class="divider"></div>
+                            <button type="button" class="danger" data-sign-out role="menuitem">Sign out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content p-2 sm:p-6 lg:p-4 space-y-4 sm:space-y-5 lg:space-y-6">
+
+            <!-- ================= BUTTONS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Buttons</h2>
+                    <p class="card-sub">Variants, sizes and states</p>
+                </header>
+
+                <p class="ui-label">Variants</p>
+                <div class="ui-row mb-5">
+                    <button class="btn btn-primary">Primary</button>
+                    <button class="btn btn-outline">Outline</button>
+                    <button class="btn btn-ghost">Ghost</button>
+                    <button class="btn btn-success">Success</button>
+                    <button class="btn btn-danger">Danger</button>
+                </div>
+
+                <p class="ui-label">Sizes</p>
+                <div class="ui-row items-center mb-5">
+                    <button class="btn btn-primary btn-sm">Small</button>
+                    <button class="btn btn-primary">Medium</button>
+                    <button class="btn btn-primary btn-lg">Large</button>
+                </div>
+
+                <p class="ui-label">With icons &amp; icon-only</p>
+                <div class="ui-row mb-5">
+                    <button class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        New order
+                    </button>
+                    <button class="btn btn-outline">
+                        Download
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <path d="m7 10 5 5 5-5" />
+                            <path d="M12 15V3" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-icon-only" aria-label="Settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <p class="ui-label">States</p>
+                <div class="ui-row">
+                    <button class="btn btn-primary" disabled>Disabled</button>
+                    <button class="btn btn-primary is-loading" id="demoLoadingBtn">Loading</button>
+                    <button class="btn btn-primary btn-block" style="max-width:16rem">Block button</button>
+                </div>
+            </section>
+
+            <!-- ================= BADGES & CHIPS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Badges &amp; Chips</h2>
+                    <p class="card-sub">Status pills, counts, tags and removable chips</p>
+                </header>
+
+                <p class="ui-label">Badges</p>
+                <div class="ui-row mb-5">
+                    <span class="badge badge-primary">Primary</span>
+                    <span class="badge badge-success">Success</span>
+                    <span class="badge badge-warning">Warning</span>
+                    <span class="badge badge-danger">Danger</span>
+                    <span class="badge badge-neutral">Neutral</span>
+                    <span class="badge badge-outline badge-primary">Outline</span>
+                    <span class="badge badge-solid-primary">Solid</span>
+                </div>
+
+                <p class="ui-label">With dot indicator</p>
+                <div class="ui-row mb-5">
+                    <span class="badge badge-success"><span class="badge-dot"></span>Online</span>
+                    <span class="badge badge-warning"><span class="badge-dot"></span>Away</span>
+                    <span class="badge badge-danger"><span class="badge-dot"></span>Offline</span>
+                </div>
+
+                <p class="ui-label">Chips (removable)</p>
+                <div class="ui-row">
+                    <span class="chip">Design
+                        <button class="chip-remove" type="button" aria-label="Remove">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                                <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </span>
+                    <span class="chip">Engineering
+                        <button class="chip-remove" type="button" aria-label="Remove">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                                <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </span>
+                    <span class="chip">Marketing
+                        <button class="chip-remove" type="button" aria-label="Remove">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                                <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </span>
+                </div>
+            </section>
+
+            <!-- ================= ALERTS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Alerts</h2>
+                    <p class="card-sub">Inline messages with icons and optional dismiss</p>
+                </header>
+
+                <div class="ui-stack">
+                    <div class="alert alert-info">
+                        <button class="alert-close" type="button" aria-label="Dismiss">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+                        <span class="alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 16v-4M12 8h.01" />
+                            </svg></span>
+                        <div>
+                            <p class="alert-title">Heads up</p>Your trial expires in 3 days. Upgrade to keep all features.
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <span class="alert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="m8 12 3 3 5-6" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="alert-title">Payment received</p>Invoice #1042 has been settled.
+                        </div>
+                        <button class="alert-close" type="button" aria-label="Dismiss">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <span class="alert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+                                <path d="M12 9v4M12 17h.01" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="alert-title">Low stock</p>3 items are below their reorder point.
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger">
+                        <span class="alert-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v4M12 16h.01" />
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="alert-title">Sync failed</p>We couldn't reach the payment gateway. Retry in a few minutes.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= AVATARS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Avatars</h2>
+                    <p class="card-sub">Sizes, status indicators and grouped stacks</p>
+                </header>
+
+                <p class="ui-label">Sizes</p>
+                <div class="ui-row items-end mb-5">
+                    <span class="avatar avatar-xs">XS</span>
+                    <span class="avatar avatar-sm">SM</span>
+                    <span class="avatar avatar-md">MD</span>
+                    <span class="avatar avatar-lg">LG</span>
+                    <span class="avatar avatar-xl">XL</span>
+                </div>
+
+                <p class="ui-label">With status</p>
+                <div class="ui-row mb-5">
+                    <span class="avatar avatar-md">AR<span class="avatar-status online"></span></span>
+                    <span class="avatar avatar-md">KM<span class="avatar-status away"></span></span>
+                    <span class="avatar avatar-md">RH<span class="avatar-status offline"></span></span>
+                </div>
+
+                <p class="ui-label">Group</p>
+                <div class="avatar-group">
+                    <span class="avatar avatar-sm">AR</span>
+                    <span class="avatar avatar-sm">KM</span>
+                    <span class="avatar avatar-sm">RH</span>
+                    <span class="avatar avatar-sm">SN</span>
+                    <span class="avatar avatar-sm avatar-more">+8</span>
+                </div>
+            </section>
+
+            <!-- ================= PROGRESS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Progress</h2>
+                    <p class="card-sub">Linear, striped and circular indicators</p>
+                </header>
+
+                <div class="ui-grid">
+                    <div class="ui-stack">
+                        <div>
+                            <p class="ui-label">Primary — 65%</p>
+                            <div class="progress">
+                                <div class="progress-bar" style="width:65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="ui-label">Success — 90%</p>
+                            <div class="progress">
+                                <div class="progress-bar is-success" style="width:90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="ui-label">Warning — 45%</p>
+                            <div class="progress">
+                                <div class="progress-bar is-warning" style="width:45%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="ui-label">Danger — 20%</p>
+                            <div class="progress">
+                                <div class="progress-bar is-danger" style="width:20%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="ui-label">Striped</p>
+                            <div class="progress progress-striped">
+                                <div class="progress-bar" style="width:70%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center">
+                        <div class="progress-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="track" cx="50" cy="50" r="42"></circle>
+                                <circle class="meter" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="66" style="stroke-dashoffset:66"></circle>
+                            </svg>
+                            <span class="progress-ring-label">75%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TOOLTIPS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Tooltips</h2>
+                    <p class="card-sub">Hover or focus to reveal — pure CSS, no JavaScript</p>
+                </header>
+
+                <div class="ui-row">
+                    <span class="tip" data-tip="This is a top tooltip">
+                        <button class="btn btn-outline">Hover me</button>
+                    </span>
+                    <span class="tip tip-bottom" data-tip="This one appears below">
+                        <button class="btn btn-outline">Bottom tooltip</button>
+                    </span>
+                    <span class="tip" data-tip="Saved automatically">
+                        <span class="badge badge-success">Saved</span>
+                    </span>
+                </div>
+            </section>
+
+            <!-- ================= DROPDOWN ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Dropdown</h2>
+                    <p class="card-sub">Click to toggle</p>
+                </header>
+
+                <div class="ui-row" style="align-items:flex-start">
+                    <div class="dd" data-dd>
+                        <button class="btn btn-outline" data-dd-toggle>
+                            Actions
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="dd-menu">
+                            <a href="#" class="dd-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                View
+                            </a>
+                            <a href="#" class="dd-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+                                </svg>
+                                Edit
+                            </a>
+                            <a href="#" class="dd-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                </svg>
+                                Duplicate
+                            </a>
+                            <div class="dd-divider"></div>
+                            <a href="#" class="dd-item danger">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                </svg>
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TABS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Tabs</h2>
+                    <p class="card-sub">Underline and pill styles</p>
+                </header>
+
+                <div class="tabs" data-tabs>
+                    <button class="tab is-active" data-tab="overview">Overview</button>
+                    <button class="tab" data-tab="activity">Activity</button>
+                    <button class="tab" data-tab="settings">Settings</button>
+                </div>
+                <div class="tab-panel is-active" data-panel="overview">
+                    Overview content — KPIs, recent orders and stock alerts live here.
+                </div>
+                <div class="tab-panel" data-panel="activity">
+                    Activity content — audit trail, user actions and system events.
+                </div>
+                <div class="tab-panel" data-panel="settings">
+                    Settings content — preferences, integrations and API keys.
+                </div>
+
+                <div class="divider" style="margin:1.5rem 0"></div>
+
+                <div class="tabs tabs-pills" data-tabs>
+                    <button class="tab is-active" data-tab="day">Day</button>
+                    <button class="tab" data-tab="week">Week</button>
+                    <button class="tab" data-tab="month">Month</button>
+                </div>
+                <div class="tab-panel is-active" data-panel="day">Showing data for today.</div>
+                <div class="tab-panel" data-panel="week">Showing data for this week.</div>
+                <div class="tab-panel" data-panel="month">Showing data for this month.</div>
+            </section>
+
+            <!-- ================= ACCORDION ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Accordion</h2>
+                    <p class="card-sub">Expandable content panels</p>
+                </header>
+
+                <div class="accordion" data-accordion>
+                    <div class="acc-item">
+                        <button class="acc-head" type="button">
+                            What payment methods are supported?
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="acc-body">
+                            <div class="acc-body-inner">
+                                We support all major credit and debit cards, bank transfers and local mobile payment methods.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <button class="acc-head" type="button">
+                            Can I export my data?
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="acc-body">
+                            <div class="acc-body-inner">
+                                Yes. Export any table to CSV or XLSX from the toolbar, or use the API for automated backups.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <button class="acc-head" type="button">
+                            How is my data secured?
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="acc-body">
+                            <div class="acc-body-inner">
+                                All data is encrypted in transit and at rest. We run regular penetration tests and maintain SOC 2 compliance.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= MODALS (LIVE) ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Modals</h2>
+                    <p class="card-sub">Click any button to preview a live modal</p>
+                </header>
+
+                <p class="ui-label">Variants</p>
+                <div class="ui-row">
+                    <button class="btn btn-primary" data-open-modal="m-default">Default modal</button>
+                    <button class="btn btn-danger" data-open-modal="m-danger">Confirm delete</button>
+                    <button class="btn btn-outline" data-open-modal="m-form">Form modal</button>
+                    <button class="btn btn-ghost" data-open-modal="m-slide">Slide-over panel</button>
+                </div>
+
+                <p class="ui-label" style="margin-top:1.25rem">Toasts</p>
+                <div class="ui-row">
+                    <button class="btn btn-outline btn-sm" data-toast="success">Success toast</button>
+                    <button class="btn btn-outline btn-sm" data-toast="info">Info toast</button>
+                    <button class="btn btn-outline btn-sm" data-toast="warning">Warning toast</button>
+                    <button class="btn btn-outline btn-sm" data-toast="danger">Error toast</button>
+                </div>
+            </section>
+
+            <!-- ================= SKELETON ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Skeletons</h2>
+                    <p class="card-sub">Loading placeholders while data fetches</p>
+                </header>
+
+                <div class="ui-grid">
+                    <div class="ui-card">
+                        <div class="ui-card-body">
+                            <div class="skel skel-title"></div>
+                            <div class="skel skel-text"></div>
+                            <div class="skel skel-text" style="width:80%"></div>
+                            <div class="skel skel-text" style="width:60%"></div>
+                        </div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="ui-card-body">
+                            <div class="skel-row">
+                                <div class="skel skel-avatar"></div>
+                                <div style="flex:1">
+                                    <div class="skel skel-text" style="width:40%"></div>
+                                    <div class="skel skel-text" style="width:70%"></div>
+                                </div>
+                            </div>
+                            <div class="skel-row">
+                                <div class="skel skel-avatar"></div>
+                                <div style="flex:1">
+                                    <div class="skel skel-text" style="width:50%"></div>
+                                    <div class="skel skel-text" style="width:65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skel skel-card"></div>
+                </div>
+            </section>
+
+            <!-- ================= BREADCRUMBS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Breadcrumbs</h2>
+                    <p class="card-sub">Shows the current location within the app</p>
+                </header>
+
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span class="sep">/</span>
+                    <a href="#">Inventory</a>
+                    <span class="sep">/</span>
+                    <a href="#">Warehouses</a>
+                    <span class="sep">/</span>
+                    <span class="current">Depot A</span>
+                </nav>
+            </section>
+
+            <!-- ================= CARDS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Cards</h2>
+                    <p class="card-sub">Containers with optional header and footer</p>
+                </header>
+
+                <div class="ui-grid">
+                    <div class="ui-card">
+                        <div class="ui-card-head">
+                            <p class="ui-card-title">Basic card</p>
+                            <p class="ui-card-sub">With header only</p>
+                        </div>
+                        <div class="ui-card-body">
+                            A plain container for arbitrary content. Great for dashboards and side panels.
+                        </div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="ui-card-head">
+                            <p class="ui-card-title">With footer</p>
+                        </div>
+                        <div class="ui-card-body">
+                            Cards can also have a footer with actions, or a status strip.
+                        </div>
+                        <div class="ui-card-foot">
+                            <button class="btn btn-ghost btn-sm">Cancel</button>
+                            <button class="btn btn-primary btn-sm">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= STAT TILES ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Stat tiles</h2>
+                    <p class="card-sub">Compact metric cards with trend indicators</p>
+                </header>
+
+                <div class="ui-grid">
+                    <div class="stat-tile">
+                        <div class="stat-tile-head">
+                            <span class="stat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg></span>
+                            <span class="stat-tile-trend up">+18.2%</span>
+                        </div>
+                        <p class="stat-tile-value">$184,240</p>
+                        <p class="stat-tile-label">Revenue this month</p>
+                    </div>
+
+                    <div class="stat-tile">
+                        <div class="stat-tile-head">
+                            <span class="stat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                    <path d="M3 6h18" />
+                                </svg></span>
+                            <span class="stat-tile-trend up">+8.4%</span>
+                        </div>
+                        <p class="stat-tile-value">1,204</p>
+                        <p class="stat-tile-label">Orders this month</p>
+                    </div>
+
+                    <div class="stat-tile">
+                        <div class="stat-tile-head">
+                            <span class="stat-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                </svg></span>
+                            <span class="stat-tile-trend down">-2.1%</span>
+                        </div>
+                        <p class="stat-tile-value">38</p>
+                        <p class="stat-tile-label">Items below reorder</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SPINNERS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Spinners</h2>
+                    <p class="card-sub">Loading indicators in multiple sizes</p>
+                </header>
+
+                <div class="ui-row items-center" style="gap:1.5rem">
+                    <div class="ui-stack" style="align-items:center">
+                        <span class="spinner spinner-sm"></span>
+                        <span class="ui-label" style="margin:0">Small</span>
+                    </div>
+                    <div class="ui-stack" style="align-items:center">
+                        <span class="spinner"></span>
+                        <span class="ui-label" style="margin:0">Default</span>
+                    </div>
+                    <div class="ui-stack" style="align-items:center">
+                        <span class="spinner spinner-lg"></span>
+                        <span class="ui-label" style="margin:0">Large</span>
+                    </div>
+                    <div class="ui-stack" style="align-items:center">
+                        <span class="spinner-dots"><span></span><span></span><span></span></span>
+                        <span class="ui-label" style="margin:0">Dots</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TIMELINE ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Timeline</h2>
+                    <p class="card-sub">Chronological activity feed</p>
+                </header>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-dot success"></span>
+                        <p class="timeline-title">Order #10842 fulfilled</p>
+                        <p class="timeline-time">2 minutes ago</p>
+                        <p class="timeline-copy">Packed and shipped via FedEx. Tracking: TRK102847.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <p class="timeline-title">Invoice #1042 sent</p>
+                        <p class="timeline-time">1 hour ago</p>
+                        <p class="timeline-copy">Emailed to ayesha.r@nexuserp.io with payment link.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-dot warning"></span>
+                        <p class="timeline-title">Low stock alert — Widget C</p>
+                        <p class="timeline-time">3 hours ago</p>
+                        <p class="timeline-copy">Stock dropped below reorder point of 20 units.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-dot neutral"></span>
+                        <p class="timeline-title">Weekly backup completed</p>
+                        <p class="timeline-time">Yesterday</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= EMPTY STATE ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Empty state</h2>
+                    <p class="card-sub">Shown when there's nothing to display</p>
+                </header>
+
+                <div class="empty-state">
+                    <span class="empty-state-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20 20-3.5-3.5" />
+                        </svg>
+                    </span>
+                    <p class="empty-state-title">No results found</p>
+                    <p class="empty-state-copy">Try adjusting your filters or date range to see more items.</p>
+                    <div class="empty-state-actions">
+                        <button class="btn btn-ghost btn-sm">Clear filters</button>
+                        <button class="btn btn-primary btn-sm">Add new item</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DIVIDERS ================= -->
+            <section class="glass-card p-4 sm:p-6 ui-section">
+                <header class="mb-4">
+                    <h2 class="card-title">Dividers</h2>
+                    <p class="card-sub">Horizontal separation with optional label</p>
+                </header>
+
+                <p style="font-size:.8125rem;color:#64748b">Content above the divider.</p>
+                <div class="divider"></div>
+                <p style="font-size:.8125rem;color:#64748b">Content below the divider.</p>
+
+                <div class="divider-label" style="margin-top:1.25rem">Or</div>
+            </section>
+
+            <footer class="pt-2 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
+                © 2025 NexusERP · All systems operational
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile bottom nav -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html" class="bottom-nav-item" data-nav="dashboard" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="forms.html" class="bottom-nav-item" data-nav="forms" aria-label="Forms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M7 9h10M7 13h6" />
+            </svg>
+            <span>Forms</span>
+        </a>
+        <a href="tables.html" class="bottom-nav-item bottom-nav-main" data-nav="tables" aria-label="Tables">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+            </svg>
+        </a>
+        <a href="ui-elements.html" class="bottom-nav-item active" data-nav="ui" aria-label="UI Elements">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <circle cx="17.5" cy="17.5" r="3.5" />
+            </svg>
+            <span>UI</span>
+        </a>
+        <a href="profile.html" class="bottom-nav-item" data-nav="profile" aria-label="Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- =========================================================
+         MODALS
+         ========================================================= -->
+
+    <!-- Default modal -->
+    <div class="ui-modal" id="m-default" role="dialog" aria-modal="true" aria-labelledby="m-default-title">
+        <div class="ui-modal-dialog">
+            <div class="ui-modal-head">
+                <span class="ui-modal-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 16v-4M12 8h.01" />
+                    </svg>
+                </span>
+                <div>
+                    <p class="ui-modal-title" id="m-default-title">Heads up</p>
+                    <p class="ui-modal-sub">Small, dismissible information dialog</p>
+                </div>
+                <button type="button" class="ui-modal-close" data-close-modal aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="ui-modal-body">
+                This is a default modal. It works on every screen size and closes on Escape or by clicking the backdrop.
+            </div>
+            <div class="ui-modal-foot">
+                <button class="btn btn-ghost btn-sm" data-close-modal>Close</button>
+                <button class="btn btn-primary btn-sm" data-close-modal>Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danger / confirm modal -->
+    <div class="ui-modal" id="m-danger" role="dialog" aria-modal="true" aria-labelledby="m-danger-title">
+        <div class="ui-modal-dialog is-danger">
+            <div class="ui-modal-head">
+                <span class="ui-modal-icon-circle danger">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+                        <path d="M12 9v4M12 17h.01" />
+                    </svg>
+                </span>
+                <div>
+                    <p class="ui-modal-title" id="m-danger-title">Delete this order?</p>
+                    <p class="ui-modal-sub">This action cannot be undone.</p>
+                </div>
+                <button type="button" class="ui-modal-close" data-close-modal aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="ui-modal-body">
+                Deleting <strong>#SO-10842</strong> will permanently remove the order, its line items and any related history. This cannot be reversed.
+            </div>
+            <div class="ui-modal-foot">
+                <button class="btn btn-ghost btn-sm" data-close-modal>Cancel</button>
+                <button class="btn btn-danger btn-sm" data-close-modal data-toast="danger">Yes, delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form modal -->
+    <div class="ui-modal" id="m-form" role="dialog" aria-modal="true" aria-labelledby="m-form-title">
+        <div class="ui-modal-dialog">
+            <div class="ui-modal-head">
+                <span class="ui-modal-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </span>
+                <div>
+                    <p class="ui-modal-title" id="m-form-title">New customer</p>
+                    <p class="ui-modal-sub">Add a customer to your workspace</p>
+                </div>
+                <button type="button" class="ui-modal-close" data-close-modal aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="ui-modal-body">
+                <div class="form-grid">
+                    <div>
+                        <label class="form-label" for="mc-name">Full name</label>
+                        <input class="form-input" id="mc-name" type="text" placeholder="e.g. Ayesha Rahim" />
+                    </div>
+                    <div>
+                        <label class="form-label" for="mc-email">Email</label>
+                        <input class="form-input" id="mc-email" type="email" placeholder="name@company.com" />
+                    </div>
+                    <div class="col-span-2">
+                        <label class="form-label" for="mc-notes">Notes</label>
+                        <textarea class="form-textarea" id="mc-notes" rows="3" placeholder="Optional"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="ui-modal-foot">
+                <button class="btn btn-ghost btn-sm" data-close-modal>Cancel</button>
+                <button class="btn btn-primary btn-sm" data-close-modal data-toast="success">Create customer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-over -->
+    <div class="ui-modal is-slideover" id="m-slide" role="dialog" aria-modal="true" aria-labelledby="m-slide-title">
+        <div class="ui-modal-dialog">
+            <div class="ui-modal-head">
+                <div>
+                    <p class="ui-modal-title" id="m-slide-title">Order details</p>
+                    <p class="ui-modal-sub">#SO-10842 · Delta Manufacturing</p>
+                </div>
+                <button type="button" class="ui-modal-close" data-close-modal aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="ui-modal-body">
+                <div class="ui-stack">
+                    <div class="ui-row" style="justify-content:space-between">
+                        <span class="ui-label" style="margin:0">Status</span>
+                        <span class="badge badge-success">Fulfilled</span>
+                    </div>
+                    <div class="ui-row" style="justify-content:space-between">
+                        <span class="ui-label" style="margin:0">Channel</span>
+                        <span class="badge badge-primary">Web</span>
+                    </div>
+                    <div class="ui-row" style="justify-content:space-between">
+                        <span class="ui-label" style="margin:0">Warehouse</span>
+                        <span>Main Warehouse</span>
+                    </div>
+                    <div class="ui-row" style="justify-content:space-between">
+                        <span class="ui-label" style="margin:0">Amount</span>
+                        <span style="font-weight:700">$12,480</span>
+                    </div>
+                    <div class="ui-row" style="justify-content:space-between">
+                        <span class="ui-label" style="margin:0">Tracking</span>
+                        <span>TRK102847</span>
+                    </div>
+                    <div class="divider"></div>
+                    <p class="ui-label" style="margin:0">Activity</p>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="timeline-dot success"></span>
+                            <p class="timeline-title">Shipped</p>
+                            <p class="timeline-time">2 min ago</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <p class="timeline-title">Packed</p>
+                            <p class="timeline-time">1 hour ago</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-dot neutral"></span>
+                            <p class="timeline-title">Order placed</p>
+                            <p class="timeline-time">Yesterday</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ui-modal-foot">
+                <button class="btn btn-ghost btn-sm" data-close-modal>Close</button>
+                <button class="btn btn-primary btn-sm" data-close-modal>Open in tables</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="ui-toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="assets/js/app.js"></script>
+
+    <!-- ================= PAGE-LOCAL SCRIPT (minimal) ================= -->
+    <script src="assets/js/pages/ui-elements.js"></script>
+</body>
+
+</html>

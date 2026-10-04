@@ -1,0 +1,22 @@
+/* Auth bundle (verify-email.html) */
+@import "../base/tokens.css";
+@import "../base/reset.css";
+@import "../base/background.css";
+@import "../components/glass.css";
+@import "../base/responsive.css";
+@import "../layout/mobile-header.css";
+@import "../layout/sidebar.css";
+@import "../components/buttons.css";
+@import "../components/cards.css";
+@import "../components/chart.css";
+@import "../components/pills.css";
+@import "../components/stock-list.css";
+@import "../components/table.css";
+@import "../components/timeline.css";
+@import "../components/profile-dropdown.css";
+@import "../components/notifications.css";
+@import "../layout/main.css";
+@import "../layout/bottom-nav.css";
+@import "../base/motion.css";
+@import "../components/datepicker.css";
+@import "../pages/auth.css";

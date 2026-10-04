@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#30AFFF" />
+    <title>NexusERP · Enterprise Resource Planning, Reimagined</title>
+    <meta name="description" content="NexusERP unifies sales, inventory, finance, and analytics in one modern platform built for growing businesses." />
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('nexus-theme');
+                var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', isDark);
+            } catch (e) { }
+        })();
+    </script>
+
+    <script src="assets/vendor/tailwind.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: { 50: '#eef9ff', 100: '#d9f1ff', 200: '#b6e6ff', 300: '#85d7ff', 400: '#4cc1ff', 500: '#30AFFF', 600: '#1b8fe6', 700: '#1673bd', 800: '#175d99', 900: '#184e7d' } },
+                    fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+
+<body class="landing-body font-sans antialiased text-slate-700 dark:text-slate-200">
+
+    <div class="bg-decor" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="land-nav" id="landNav">
+        <div class="land-nav-inner">
+
+            <!-- Brand -->
+            <a href="index.html" class="land-brand">
+                <span class="land-brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <path d="m3.3 7 8.7 5 8.7-5" />
+                        <path d="M12 22V12" />
+                    </svg>
+                </span>
+                <span>Nexus<span class="land-brand-accent">ERP</span></span>
+            </a>
+
+            <!-- Primary nav -->
+            <nav class="land-nav-links" aria-label="Primary">
+
+                <div class="land-menu">
+                    <a href="#features" class="land-nav-link">
+                        Platform
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                    </a>
+                    <div class="land-menu-panel" role="menu">
+                        <a href="#" class="land-menu-item" role="menuitem">
+                            <span class="land-menu-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                            </span>
+                            <span>
+                                <span class="land-menu-item-title">Data Tables</span>
+                                <span class="land-menu-item-copy">Filtering, sorting, bulk actions</span>
+                            </span>
+                        </a>
+                        <a href="#" class="land-menu-item" role="menuitem">
+                            <span class="land-menu-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+                            </span>
+                            <span>
+                                <span class="land-menu-item-title">Form Elements</span>
+                                <span class="land-menu-item-copy">Inputs, selects, datepickers</span>
+                            </span>
+                        </a>
+                        <a href="#" class="land-menu-item" role="menuitem">
+                            <span class="land-menu-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                            </span>
+                            <span>
+                                <span class="land-menu-item-title">Analytics</span>
+                                <span class="land-menu-item-copy">Dashboards &amp; reports</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="land-menu">
+                    <a href="#bookmarks" class="land-nav-link">
+                        Solutions
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                    </a>
+                    <div class="land-menu-panel" role="menu">
+                        <a href="#" class="land-menu-item" role="menuitem">
+                            <span class="land-menu-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                            </span>
+                            <span>
+                                <span class="land-menu-item-title">Retail &amp; E-commerce</span>
+                                <span class="land-menu-item-copy">Order management end-to-end</span>
+                            </span>
+                        </a>
+                        <a href="#" class="land-menu-item" role="menuitem">
+                            <span class="land-menu-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                            </span>
+                            <span>
+                                <span class="land-menu-item-title">Warehousing</span>
+                                <span class="land-menu-item-copy">Multi-location inventory</span>
+                            </span>
+                        </a>
+                        <a href="#" class="land-menu-item" role="menuitem">
+                            <span class="land-menu-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                            </span>
+                            <span>
+                                <span class="land-menu-item-title">Finance &amp; Invoicing</span>
+                                <span class="land-menu-item-copy">Automated billing &amp; reports</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="pricing.html" class="land-nav-link">Pricing</a>
+                <a href="#bookmarks" class="land-nav-link">Resources</a>
+                <a href="#" class="land-nav-link">Docs</a>
+            </nav>
+
+            <!-- Right side -->
+            <div class="land-nav-actions">
+                <button type="button" class="land-menu-btn" id="landMenuBtn" aria-label="Open menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+
+                <a href="#" class="land-btn-ghost land-hide-mobile">Sign in</a>
+                <a href="#" class="land-btn-primary">Start free trial</a>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="land-mobile-panel" id="landMobilePanel">
+            <a href="#features">Platform</a>
+            <a href="#bookmarks">Solutions</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="#bookmarks">Resources</a>
+            <a href="#">Docs</a>
+            <a href="#">Sign in</a>
+            <div class="land-mobile-cta">
+                <a href="#" class="land-btn-primary">Start free trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="land-hero">
+        <div class="land-container">
+            <div class="land-hero-grid">
+
+                <div>
+                    <span class="land-eyebrow">
+                        <span class="land-eyebrow-dot"></span>
+                        v4.2 released · AI insights now live
+                    </span>
+
+                    <h1 class="land-h1">
+                        Run your whole business on <span class="accent">one platform</span>.
+                    </h1>
+
+                    <p class="land-lede">
+                        NexusERP brings sales orders, inventory, invoicing, and analytics into a single workspace.
+                        Stop stitching spreadsheets together — start shipping.
+                    </p>
+
+                    <div class="land-hero-cta">
+                        <a href="#" class="land-btn-primary">
+                            Start free 14-day trial
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                        <a href="pricing.html" class="land-btn-outline">See pricing</a>
+                    </div>
+
+                    <div class="land-trust">
+                        <span class="land-trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            No credit card required
+                        </span>
+                        <span class="land-trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            Free migration
+                        </span>
+                        <span class="land-trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            24/7 support
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hero visual -->
+                <div class="land-hero-visual">
+                    <div class="land-hero-card">
+                        <div class="land-hero-card-head">
+                            <span class="land-hero-dot red"></span>
+                            <span class="land-hero-dot amber"></span>
+                            <span class="land-hero-dot green"></span>
+                            <span class="land-hero-card-title">Today · Sales overview</span>
+                        </div>
+
+                        <div class="land-hero-rows">
+                            <div class="land-hero-row">
+                                <span class="land-hero-row-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>
+                                </span>
+                                <span class="land-hero-row-label">Orders processed</span>
+                                <span class="land-hero-row-value">+18.2%</span>
+                            </div>
+                            <div class="land-hero-row">
+                                <span class="land-hero-row-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                </span>
+                                <span class="land-hero-row-label">Revenue</span>
+                                <span class="land-hero-row-value info">$184k</span>
+                            </div>
+                            <div class="land-hero-row">
+                                <span class="land-hero-row-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                                </span>
+                                <span class="land-hero-row-label">Low stock alerts</span>
+                                <span class="land-hero-row-value warn">3 items</span>
+                            </div>
+                        </div>
+
+                        <div class="land-hero-chart" aria-hidden="true">
+                            <span class="land-hero-bar" style="height: 40%"></span>
+                            <span class="land-hero-bar" style="height: 65%"></span>
+                            <span class="land-hero-bar" style="height: 55%"></span>
+                            <span class="land-hero-bar" style="height: 80%"></span>
+                            <span class="land-hero-bar" style="height: 70%"></span>
+                            <span class="land-hero-bar" style="height: 90%"></span>
+                            <span class="land-hero-bar" style="height: 60%"></span>
+                            <span class="land-hero-bar" style="height: 100%"></span>
+                        </div>
+                    </div>
+
+                    <div class="land-hero-float top-right">
+                        <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+                        +24% this month
+                    </div>
+
+                    <div class="land-hero-float bottom-left">
+                        <svg class="bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+                        Auto-synced in 0.4s
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BOOKMARKS / QUICK ACCESS ================= -->
+    <section class="land-section land-bookmarks reveal" id="bookmarks">
+        <div class="land-container">
+            <div class="land-section-head">
+                <span class="land-section-eyebrow">Bookmarked menus</span>
+                <h2 class="land-section-title">Your fastest route to the tools you use every day</h2>
+                <p class="land-section-sub">
+                    Jump straight into any module. Bookmark favourites, pin them to your workspace,
+                    and skip the navigation entirely.
+                </p>
+            </div>
+
+            <!-- Filter tabs -->
+            <div class="bookmark-tabs" role="tablist">
+                <button type="button" class="bookmark-tab is-active" data-bm-tab="all" role="tab" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    All
+                </button>
+                <button type="button" class="bookmark-tab" data-bm-tab="sales" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>
+                    Sales
+                </button>
+                <button type="button" class="bookmark-tab" data-bm-tab="ops" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+                    Operations
+                </button>
+                <button type="button" class="bookmark-tab" data-bm-tab="finance" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Finance
+                </button>
+            </div>
+
+            <!-- Cards -->
+            <div class="bookmark-grid">
+
+                <a href="tables.html" class="bookmark-card" data-bm-cat="sales">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                        </span>
+                        <span class="bookmark-card-badge new">New</span>
+                    </div>
+                    <p class="bookmark-card-title">Sales Orders</p>
+                    <p class="bookmark-card-copy">Every order across channels with filters, bulk actions and sorting.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <a href="#" class="bookmark-card" data-bm-cat="ops">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/></svg>
+                        </span>
+                        <span class="bookmark-card-badge">Live</span>
+                    </div>
+                    <p class="bookmark-card-title">Inventory</p>
+                    <p class="bookmark-card-copy">Multi-warehouse stock levels, reorder points and movement history.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <a href="#" class="bookmark-card" data-bm-cat="finance">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+                        </span>
+                        <span class="bookmark-card-badge hot">Hot</span>
+                    </div>
+                    <p class="bookmark-card-title">Invoices</p>
+                    <p class="bookmark-card-copy">Generate, send and reconcile invoices with automatic reminders.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <a href="#" class="bookmark-card" data-bm-cat="sales">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                        </span>
+                    </div>
+                    <p class="bookmark-card-title">Customers</p>
+                    <p class="bookmark-card-copy">Unified customer profiles with order history and lifetime value.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <a href="#" class="bookmark-card" data-bm-cat="ops">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        </span>
+                    </div>
+                    <p class="bookmark-card-title">Reports</p>
+                    <p class="bookmark-card-copy">Scheduled exports, KPIs and board-ready dashboards.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <a href="#" class="bookmark-card" data-bm-cat="ops">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                        </span>
+                    </div>
+                    <p class="bookmark-card-title">Warehouses</p>
+                    <p class="bookmark-card-copy">Configure depots, transfer stock and track utilisation.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <a href="#" class="bookmark-card" data-bm-cat="finance">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </span>
+                    </div>
+                    <p class="bookmark-card-title">Payments</p>
+                    <p class="bookmark-card-copy">Reconcile incoming payments against invoices in one pass.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <a href="#" class="bookmark-card" data-bm-cat="ops">
+                    <div class="bookmark-card-head">
+                        <span class="bookmark-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                        </span>
+                    </div>
+                    <p class="bookmark-card-title">Suppliers</p>
+                    <p class="bookmark-card-copy">Purchase orders, lead times and supplier scorecards.</p>
+                    <span class="bookmark-card-foot">
+                        Open module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="land-section reveal" id="features">
+        <div class="land-container">
+            <div class="land-section-head">
+                <span class="land-section-eyebrow">Why NexusERP</span>
+                <h2 class="land-section-title">Everything you need, nothing you don't</h2>
+                <p class="land-section-sub">
+                    Built from the ground up for teams who outgrew spreadsheets but don't want enterprise bloat.
+                </p>
+            </div>
+
+            <div class="land-features-grid">
+                <div class="land-feature">
+                    <div class="land-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+                    </div>
+                    <h3 class="land-feature-title">Real-time sync</h3>
+                    <p class="land-feature-copy">Orders, stock and invoices stay consistent across every device within milliseconds.</p>
+                </div>
+
+                <div class="land-feature">
+                    <div class="land-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="land-feature-title">Role-based access</h3>
+                    <p class="land-feature-copy">Granular permissions so every team sees exactly what they need — and nothing else.</p>
+                </div>
+
+                <div class="land-feature">
+                    <div class="land-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                    </div>
+                    <h3 class="land-feature-title">AI-powered insights</h3>
+                    <p class="land-feature-copy">Forecast demand, spot anomalies and get suggested actions before issues escalate.</p>
+                </div>
+
+                <div class="land-feature">
+                    <div class="land-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    </div>
+                    <h3 class="land-feature-title">Built-in compliance</h3>
+                    <p class="land-feature-copy">Pre-configured tax, VAT and audit trails for your region — ready on day one.</p>
+                </div>
+
+                <div class="land-feature">
+                    <div class="land-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>
+                    </div>
+                    <h3 class="land-feature-title">Multi-currency</h3>
+                    <p class="land-feature-copy">Quote, invoice and report in over 130 currencies with live exchange rates.</p>
+                </div>
+
+                <div class="land-feature">
+                    <div class="land-feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg>
+                    </div>
+                    <h3 class="land-feature-title">Open API</h3>
+                    <p class="land-feature-copy">REST + webhooks for everything. Connect your storefront, CRM or data warehouse.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="land-section reveal">
+        <div class="land-container">
+            <div class="land-stats">
+                <div class="land-stats-grid">
+                    <div>
+                        <p class="land-stat-value">12k+</p>
+                        <p class="land-stat-label">Active businesses</p>
+                    </div>
+                    <div>
+                        <p class="land-stat-value">$2.4B</p>
+                        <p class="land-stat-label">Processed annually</p>
+                    </div>
+                    <div>
+                        <p class="land-stat-value">99.98%</p>
+                        <p class="land-stat-label">Uptime SLA</p>
+                    </div>
+                    <div>
+                        <p class="land-stat-value">&lt;1h</p>
+                        <p class="land-stat-label">Avg. support response</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRICING PREVIEW ================= -->
+    <section class="land-section reveal" id="pricing-preview">
+        <div class="land-container">
+            <div class="land-section-head">
+                <span class="land-section-eyebrow">Pricing</span>
+                <h2 class="land-section-title">Plans that scale with you</h2>
+                <p class="land-section-sub">
+                    Start free. Upgrade when you're ready. Cancel anytime.
+                </p>
+            </div>
+
+            <div class="land-price-grid">
+
+                <div class="land-price-card">
+                    <p class="land-price-tier">Starter</p>
+                    <div class="land-price-amount">
+                        <span class="num">$19</span>
+                        <span class="per">/ user / month</span>
+                    </div>
+                    <p class="land-price-desc">For solo founders and small teams getting off spreadsheets.</p>
+                    <ul class="land-price-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Up to 3 users</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sales orders &amp; inventory</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic reports</li>
+                        <li class="is-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>AI insights</li>
+                        <li class="is-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>SSO &amp; audit logs</li>
+                    </ul>
+                    <a href="pricing.html" class="land-btn-outline">Choose Starter</a>
+                </div>
+
+                <div class="land-price-card is-featured">
+                    <p class="land-price-tier">Growth</p>
+                    <div class="land-price-amount">
+                        <span class="num">$49</span>
+                        <span class="per">/ user / month</span>
+                    </div>
+                    <p class="land-price-desc">For scaling teams who need automation and analytics.</p>
+                    <ul class="land-price-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Up to 25 users</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI insights &amp; forecasting</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Multi-warehouse</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority email support</li>
+                    </ul>
+                    <a href="pricing.html" class="land-btn-primary">Choose Growth</a>
+                </div>
+
+                <div class="land-price-card">
+                    <p class="land-price-tier">Enterprise</p>
+                    <div class="land-price-amount">
+                        <span class="num">Custom</span>
+                    </div>
+                    <p class="land-price-desc">For large organisations with dedicated infrastructure needs.</p>
+                    <ul class="land-price-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited users</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>SSO, SCIM &amp; audit logs</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dedicated success manager</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>On-premise option</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Custom SLAs</li>
+                    </ul>
+                    <a href="pricing.html" class="land-btn-outline">Talk to sales</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="land-section reveal">
+        <div class="land-container">
+            <div class="land-cta">
+                <div class="land-cta-inner">
+                    <h2>Ready to ditch the spreadsheets?</h2>
+                    <p>Start your 14-day free trial. No credit card. Full access to every module.</p>
+                    <div class="land-cta-actions">
+                        <a href="#" class="land-btn-primary">Start free trial</a>
+                        <a href="pricing.html" class="land-btn-outline">Compare plans</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="land-footer">
+        <div class="land-container">
+            <div class="land-footer-grid">
+
+                <div class="land-footer-brand">
+                    <a href="index.html" class="land-brand">
+                        <span class="land-brand-mark">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <path d="m3.3 7 8.7 5 8.7-5" />
+                                <path d="M12 22V12" />
+                            </svg>
+                        </span>
+                        <span>Nexus<span class="land-brand-accent">ERP</span></span>
+                    </a>
+                    <p>The modern ERP platform for growing businesses. Sales, inventory, finance and analytics — unified.</p>
+                </div>
+
+                <div>
+                    <p class="land-footer-title">Product</p>
+                    <ul class="land-footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#bookmarks">Modules</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="#">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="land-footer-title">Company</p>
+                    <ul class="land-footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="land-footer-title">Resources</p>
+                    <ul class="land-footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API reference</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="land-footer-title">Legal</p>
+                    <ul class="land-footer-links">
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">DPA</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="land-footer-bottom">
+                <span>© 2025 NexusERP · All rights reserved.</span>
+                <div class="land-footer-social">
+                    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/pages/home.js"></script>
+</body>
+
+</html>

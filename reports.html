@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#30AFFF" />
+<title>NexusERP · Reports</title>
+<script>
+(function(){try{var s=localStorage.getItem('nexus-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();
+</script>
+<script src="assets/vendor/tailwind.min.js"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:{50:'#eef9ff',100:'#d9f1ff',200:'#b6e6ff',300:'#85d7ff',400:'#4cc1ff',500:'#30AFFF',600:'#1b8fe6',700:'#1673bd',800:'#175d99',900:'#184e7d'}},fontFamily:{sans:['Inter','ui-sans-serif','system-ui','sans-serif']}}}};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="min-h-screen font-sans antialiased text-slate-700 dark:text-slate-200">
+
+<div class="bg-decor" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
+
+<header class="mobile-topbar hide-desktop" role="banner">
+  <button id="menuOpen" type="button" class="btn-icon" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a href="index.html" class="mobile-brand" aria-label="NexusERP home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span>Nexus<span class="brand-accent">ERP</span></span></a>
+  <div class="flex items-center gap-2 shrink-0"><button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</header>
+
+<aside id="sidebar" class="sidebar" aria-label="Main navigation"><div class="sidebar-panel">
+  <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
+    <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+    <div class="leading-tight"><p class="font-bold tracking-tight text-slate-800 dark:text-white">Nexus<span class="text-primary-500">ERP</span></p><p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p></div>
+    <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-6">
+    <div><p class="nav-title">Main</p><ul class="space-y-1">
+      <li><a href="index.html" class="nav-link" data-nav="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg><span>Dashboard</span></a></li>
+      <li><a href="sales-orders.html" class="nav-link" data-nav="orders"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Sales Orders</span></a></li>
+      <li><a href="invoices.html" class="nav-link" data-nav="invoices"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg><span>Invoices</span></a></li>
+      <li><a href="customers.html" class="nav-link" data-nav="customers"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Customers</span></a></li>
+      <li><a href="inventory.html" class="nav-link" data-nav="inventory"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Inventory</span></a></li>
+    </ul></div>
+    <div><p class="nav-title">Analytics</p><ul class="space-y-1">
+      <li><a href="reports.html" class="nav-link active" data-nav="reports"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>Reports</span></a></li>
+    </ul></div>
+  </nav>
+  <div class="p-3 border-t border-slate-900/5 dark:border-white/5 sidebar-user"><div class="glass-soft flex items-center gap-3 p-2.5 rounded-xl"><span class="grid place-items-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">AR</span><div class="min-w-0 leading-tight"><p class="text-sm font-semibold truncate text-slate-800 dark:text-white">Ayesha Rahim</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Operations Manager</p></div></div></div>
+</div></aside>
+
+<div id="overlay" class="overlay"></div>
+
+<div class="main-col">
+  <header class="glass-bar sticky top-0 z-30 hide-mobile" data-desktop-topbar>
+    <div class="topbar-inner flex items-center gap-3 h-16 px-4 sm:px-6">
+      <div class="min-w-0 flex-1"><h1 class="truncate text-sm sm:text-base font-semibold text-slate-800 dark:text-white">Reports</h1><p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">Financial and operational analytics</p></div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content p-2 sm:p-6 lg:p-4 space-y-4 sm:space-y-5 lg:space-y-6">
+
+    <section class="grid gap-3 sm:gap-4 grid-cols-2 xl:grid-cols-4">
+      <div class="stat-tile"><span class="stat-tile-value">$482.9k</span><span class="stat-tile-label">Revenue YTD</span></div>
+      <div class="stat-tile"><span class="stat-tile-value">$127.4k</span><span class="stat-tile-label">Outstanding AR</span></div>
+      <div class="stat-tile"><span class="stat-tile-value">42.8%</span><span class="stat-tile-label">Gross margin</span></div>
+      <div class="stat-tile"><span class="stat-tile-value">1,284</span><span class="stat-tile-label">Active accounts</span></div>
+    </section>
+
+    <section class="glass-card p-4 sm:p-6">
+      <header class="mb-4">
+        <h2 class="card-title">Available reports</h2>
+        <p class="card-sub">Each report includes a full transaction ledger with a running balance</p>
+      </header>
+
+      <div class="report-card-grid">
+        <a href="reports-sales.html" class="report-card">
+          <div class="report-card-head">
+            <span class="report-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+            <span class="report-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="report-card-title">Sales Report</div>
+          <p class="report-card-copy">Every sale with running ledger, breakdown by channel and warehouse.</p>
+          <div class="report-card-foot"><span class="report-card-value">$482.9k</span><span class="report-card-delta up">▲ 12.4%</span></div>
+        </a>
+
+        <a href="reports-revenue.html" class="report-card">
+          <div class="report-card-head">
+            <span class="report-card-icon violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3"/></svg></span>
+            <span class="report-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="report-card-title">Revenue Report</div>
+          <p class="report-card-copy">Gross to net revenue with tax, discounts and returns broken out.</p>
+          <div class="report-card-foot"><span class="report-card-value">$482.9k</span><span class="report-card-delta up">▲ 8.2%</span></div>
+        </a>
+
+        <a href="reports-products.html" class="report-card">
+          <div class="report-card-head">
+            <span class="report-card-icon emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <span class="report-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="report-card-title">Products Report</div>
+          <p class="report-card-copy">Movement ledger per SKU — units in, units out, and running stock.</p>
+          <div class="report-card-foot"><span class="report-card-value">$1.92M</span><span class="report-card-delta down">▼ 1.8%</span></div>
+        </a>
+
+        <a href="reports-customers.html" class="report-card">
+          <div class="report-card-head">
+            <span class="report-card-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="report-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="report-card-title">Customers Report</div>
+          <p class="report-card-copy">Per-customer ledger of orders, payments and wallet movements.</p>
+          <div class="report-card-foot"><span class="report-card-value">1,284</span><span class="report-card-delta up">▲ 4.1%</span></div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="pt-2 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">© 2025 NexusERP · All systems operational</footer>
+  </main>
+</div>
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="index.html" class="bottom-nav-item" data-nav="dashboard" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+  <a href="sales-orders.html" class="bottom-nav-item" data-nav="orders" aria-label="Orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Orders</span></a>
+  <a href="reports.html" class="bottom-nav-item bottom-nav-main active" data-nav="reports" aria-label="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></a>
+  <a href="inventory.html" class="bottom-nav-item" data-nav="inventory" aria-label="Inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Stock</span></a>
+  <a href="profile.html" class="bottom-nav-item" data-nav="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

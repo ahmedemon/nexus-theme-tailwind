@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#30AFFF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>NexusERP · Form Elements</title>
+    <meta name="description" content="NexusERP — form elements and controls" />
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('nexus-theme');
+                var isDark = saved
+                    ? saved === 'dark'
+                    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', isDark);
+            } catch (e) { }
+        })();
+    </script>
+
+    <script src="assets/vendor/tailwind.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eef9ff', 100: '#d9f1ff', 200: '#b6e6ff', 300: '#85d7ff',
+                            400: '#4cc1ff', 500: '#30AFFF', 600: '#1b8fe6', 700: '#1673bd',
+                            800: '#175d99', 900: '#184e7d'
+                        }
+                    },
+                    fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="min-h-screen font-sans antialiased text-slate-700 dark:text-slate-200">
+
+    <div class="bg-decor" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
+    <!-- ================= MOBILE TOP BAR ================= -->
+    <header class="mobile-topbar hide-desktop" role="banner">
+        <button id="menuOpen" type="button" class="btn-icon" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+        </button>
+
+        <a href="index.html" class="mobile-brand" aria-label="NexusERP home">
+            <span class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                </svg>
+            </span>
+            <span>Nexus<span class="brand-accent">ERP</span></span>
+        </a>
+
+        <div class="flex items-center gap-2 shrink-0">
+            <div class="profile-wrap" id="profileWrap">
+                <button type="button" id="profileBtn" class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+                    <span class="avatar grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold shadow-md shadow-primary-500/25">
+                        AR
+                    </span>
+                    <svg class="hidden sm:block w-4 h-4 opacity-60 transition-transform duration-200" data-chevron viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+
+                <div id="profileMenu" class="profile-menu" role="menu" aria-labelledby="profileBtn">
+                    <div class="profile-head">
+                        <p class="text-sm font-semibold text-slate-800 dark:text-white">Ayesha Rahim</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">ayesha.r@nexuserp.io</p>
+                    </div>
+
+                    <a href="#" role="menuitem" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+                        <svg class="icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                        <svg class="icon-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                        </svg>
+                        <span class="text-sm font-medium icon-moon">Dark</span>
+                        <span class="text-sm font-medium icon-sun">Light</span>
+                    </a>
+
+                    <a href="profile.html" role="menuitem">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                        </svg>
+                        My Profile
+                    </a>
+
+                    <a href="forms.html" role="menuitem">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <path d="M7 9h10M7 13h6" />
+                        </svg>
+                        Form Elements
+                    </a>
+
+                    <a href="#" role="menuitem">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
+                            <path d="M12 17h.01" />
+                        </svg>
+                        Help &amp; Support
+                    </a>
+
+                    <div class="divider"></div>
+
+                    <button type="button" class="danger" data-sign-out role="menuitem">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <path d="m16 17 5-5-5-5" />
+                            <path d="M21 12H9" />
+                        </svg>
+                        Sign out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-panel">
+
+            <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
+                <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <path d="m3.3 7 8.7 5 8.7-5" />
+                        <path d="M12 22V12" />
+                    </svg>
+                </span>
+                <div class="leading-tight">
+                    <p class="font-bold tracking-tight text-slate-800 dark:text-white">
+                        Nexus<span class="text-primary-500">ERP</span>
+                    </p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p>
+                </div>
+
+                <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-6">
+                <div>
+                    <p class="nav-title">Main</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="index.html" class="nav-link" data-nav="dashboard">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
+                                </svg>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="calendar.html" class="nav-link" data-nav="calendar">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                                </svg>
+                                <span>Calendar</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tables.html" class="nav-link" data-nav="tables">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>
+                                </svg>
+                                <span>Data Tables</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="orders">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                    <path d="M3 6h18" />
+                                    <path d="M16 10a4 4 0 0 1-8 0" />
+                                </svg>
+                                <span>Sales Orders</span>
+                                <span class="nav-badge">12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="inventory">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                    <path d="m3.3 7 8.7 5 8.7-5" />
+                                    <path d="M12 22V12" />
+                                </svg>
+                                <span>Inventory</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="invoices">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <path d="M14 2v6h6" />
+                                    <path d="M9 13h6M9 17h4" />
+                                </svg>
+                                <span>Invoices</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="customers">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                                <span>Customers</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            
+                <div>
+                    <p class="nav-title">Analytics</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="#" class="nav-link" data-nav="reports">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3v18h18" />
+                                    <path d="m19 9-5 5-4-4-3 3" />
+                                </svg>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="warehouses">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 21h18" />
+                                    <path d="M5 21V7l7-4 7 4v14" />
+                                    <path d="M9 21v-6h6v6" />
+                                </svg>
+                                <span>Warehouses</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="suppliers">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 17h4V5H2v12h3" />
+                                    <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1" />
+                                    <circle cx="7.5" cy="17.5" r="2.5" />
+                                    <circle cx="17.5" cy="17.5" r="2.5" />
+                                </svg>
+                                <span>Suppliers</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            
+                <div>
+                    <p class="nav-title">System</p>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="profile.html" class="nav-link" data-nav="profile">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+                                </svg>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="forms.html" class="nav-link active" data-nav="forms">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/>
+                                </svg>
+                                <span>Form Elements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="form-layouts.html" class="nav-link" data-nav="form-layouts">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" />
+                                    <rect x="14" y="3" width="7" height="7" />
+                                    <rect x="3" y="14" width="7" height="7" />
+                                    <rect x="14" y="14" width="7" height="7" />
+                                </svg>
+                                <span>Form Layouts</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="ui-elements.html" class="nav-link" data-nav="ui">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>
+                                </svg>
+                                <span>UI Elements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="settings.html" class="nav-link" data-nav="settings">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+                                    <path d="M1 14h6M9 8h6M17 16h6" />
+                                </svg>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-nav="help">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
+                                    <path d="M12 17h.01" />
+                                </svg>
+                                <span>Help Center</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="p-3 border-t border-slate-900/5 dark:border-white/5 sidebar-user">
+                <div class="glass-soft flex items-center gap-3 p-2.5 rounded-xl">
+                    <span class="grid place-items-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">
+                        AR
+                    </span>
+                    <div class="min-w-0 leading-tight">
+                        <p class="text-sm font-semibold truncate text-slate-800 dark:text-white">Ayesha Rahim</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Operations Manager</p>
+                    </div>
+                    <span class="ml-auto w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,.2)]"></span>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <!-- ================= MAIN COLUMN ================= -->
+    <div class="main-col">
+
+        <!-- Desktop topbar -->
+        <header class="glass-bar sticky top-0 z-30 hide-mobile" data-desktop-topbar>
+            <div class="topbar-inner flex items-center gap-3 h-16 px-4 sm:px-6">
+
+                <div class="min-w-0 flex-1">
+                    <h1 class="truncate text-sm sm:text-base font-semibold text-slate-800 dark:text-white">Form Elements</h1>
+                    <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">Every input, select and control in one place</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+
+                    <label class="search hidden md:flex" aria-label="Search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-4 h-4 opacity-60">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20 20-3.5-3.5" />
+                        </svg>
+                        <input type="search" placeholder="Search components…" />
+                        <kbd class="kbd">⌘K</kbd>
+                    </label>
+
+                    <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                        </svg>
+                    </button>
+
+                    <div class="notification-wrap" id="notificationWrap">
+                        <button type="button" id="notificationWrapBtn" class="btn-icon relative" aria-label="Notifications">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                                <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+                            </svg>
+                            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary-500 ring-2 ring-white/70 dark:ring-slate-900/70"></span>
+                        </button>
+
+                        <div id="notificationMenu" class="notification-menu" role="menu" aria-labelledby="notificationWrapBtn">
+                            <div class="notification-head">
+                                <p class="text-sm font-semibold text-slate-800 dark:text-white">Notifications</p>
+                            </div>
+
+                            <a href="javascript:void(0);" class="notification-item" role="menuitem">
+                                <span class="notification-icon bg-primary-500/10 text-primary-600 dark:text-primary-400">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="8" r="4" />
+                                        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                                    </svg>
+                                </span>
+                                <span class="notification-body">
+                                    <span class="notification-title">New order received</span>
+                                    <span class="notification-copy">Ayesha placed an order for 12 premium notebooks.</span>
+                                    <span class="notification-meta"><b>Unread</b> · 2 mins ago</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="profile-wrap" id="profileWrapDesktop">
+                        <button type="button" id="profileBtnDesktop" class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenuDesktop">
+                            <span class="avatar grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold shadow-md shadow-primary-500/25">
+                                AR
+                            </span>
+                            <svg class="hidden sm:block w-4 h-4 opacity-60 transition-transform duration-200" data-chevron viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+
+                        <div id="profileMenuDesktop" class="profile-menu" role="menu" aria-labelledby="profileBtnDesktop">
+                            <div class="profile-head">
+                                <p class="text-sm font-semibold text-slate-800 dark:text-white">Ayesha Rahim</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">ayesha.r@nexuserp.io</p>
+                            </div>
+
+                            <a href="profile.html" role="menuitem">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                                </svg>
+                                My Profile
+                            </a>
+
+                            <a href="forms.html" role="menuitem">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                                    <path d="M7 9h10M7 13h6" />
+                                </svg>
+                                Form Elements
+                            </a>
+
+                            <a href="#" role="menuitem">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
+                                    <path d="M12 17h.01" />
+                                </svg>
+                                Help &amp; Support
+                            </a>
+
+                            <div class="divider"></div>
+
+                            <button type="button" class="danger" data-sign-out role="menuitem">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <path d="m16 17 5-5-5-5" />
+                                    <path d="M21 12H9" />
+                                </svg>
+                                Sign out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content p-2 sm:p-6 lg:p-4 space-y-4 sm:space-y-5 lg:space-y-6">
+
+            <!-- ================= TEXT INPUTS ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Text inputs</h2>
+                    <p class="card-sub">Standard single-line fields for text, email, password, phone and URLs</p>
+                </header>
+
+                <div class="form-grid">
+                    <div>
+                        <label class="form-label" for="f-text">Text</label>
+                        <input class="form-input" id="f-text" type="text" placeholder="e.g. Aluminium Sheet 2mm" />
+                        <p class="form-message form-message-hint">Generic text field with a placeholder.</p>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-email">Email</label>
+                        <input class="form-input" id="f-email" type="email" placeholder="name@company.com" autocomplete="email" />
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-password">Password</label>
+                        <div class="input-wrap has-suffix">
+                            <input class="form-input" id="f-password" type="password" value="hunter2secret" autocomplete="new-password" />
+                            <span class="input-suffix">
+                                <button type="button" class="btn-icon" data-pw-toggle="f-password" aria-label="Show password">
+                                    <svg data-eye-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <svg data-eye-closed viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+                                        <path d="M3 3l18 18" />
+                                        <path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3.4 4" />
+                                        <path d="M6.6 6.6A15.7 15.7 0 0 0 2 12s3.5 7 10 7a10.9 10.9 0 0 0 4.2-.8" />
+                                    </svg>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-tel">Phone</label>
+                        <input class="form-input" id="f-tel" type="tel" placeholder="+1 (415) 555-0182" autocomplete="tel" />
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-url">URL</label>
+                        <input class="form-input" id="f-url" type="url" placeholder="https://nexuserp.io" />
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-number">Number</label>
+                        <input class="form-input" id="f-number" type="number" value="128" min="0" max="9999" step="1" />
+                    </div>
+
+                    <div class="col-span-2">
+                        <label class="form-label" for="f-search">Search</label>
+                        <div class="input-wrap has-prefix">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-3.5-3.5" />
+                                </svg>
+                            </span>
+                            <input class="form-input" id="f-search" type="search" placeholder="Search inventory, orders, customers…" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TEXTAREA ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Textarea</h2>
+                    <p class="card-sub">Multi-line input with an optional live character counter</p>
+                </header>
+
+                <div class="form-grid">
+                    <div class="col-span-2">
+                        <label class="form-label" for="f-notes">Order notes</label>
+                        <textarea class="form-textarea" id="f-notes" rows="4" placeholder="Add handling instructions, delivery window or special requests…"></textarea>
+                    </div>
+
+                    <div class="col-span-2">
+                        <div class="flex items-baseline justify-between gap-3 mb-1.5">
+                            <label class="form-label !mb-0" for="f-counter">Internal comment</label>
+                            <span class="text-[11px] text-slate-400 dark:text-slate-500">
+                                <span data-counter-for="f-counter">0</span> / 240
+                            </span>
+                        </div>
+                        <textarea class="form-textarea" id="f-counter" rows="3" maxlength="240" data-counter data-counter-max="240" placeholder="Visible only to your team…"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SELECTS ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Selects</h2>
+                    <p class="card-sub">Native dropdowns plus a searchable async select with fetch-on-type</p>
+                </header>
+
+                <div class="form-grid">
+                    <div>
+                        <label class="form-label" for="f-native">Native single select</label>
+                        <select class="form-select" id="f-native">
+                            <option value="">Choose a warehouse…</option>
+                            <option>Main Warehouse</option>
+                            <option>Depot A</option>
+                            <option>Depot B</option>
+                            <option>Overflow Yard</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-multi">Native multi-select</label>
+                        <select class="form-select" id="f-multi" multiple size="5">
+                            <option selected>Main Warehouse</option>
+                            <option>Depot A</option>
+                            <option selected>Depot B</option>
+                            <option>Overflow Yard</option>
+                            <option>Cold Storage</option>
+                        </select>
+                        <p class="form-message form-message-hint">Hold ⌘ / Ctrl to pick multiple.</p>
+                    </div>
+
+                    <!-- Async select — Select2-style -->
+                    <div class="col-span-2" id="assignee-select">
+                        <label class="form-label" id="assignee-label">Assign to teammate</label>
+                        <div class="async-select" data-async-select data-placeholder="Search by name or role…" aria-labelledby="assignee-label">
+                            <button type="button" class="async-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="async-select-value is-placeholder">Search by name or role…</span>
+                                <span class="async-select-clear" aria-label="Clear selection">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                        <path d="M18 6 6 18M6 6l12 12" />
+                                    </svg>
+                                </span>
+                                <svg class="async-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
+
+                            <div class="async-select-panel" role="listbox">
+                                <div class="async-select-search">
+                                    <input type="search" placeholder="Type to filter…" autocomplete="off" spellcheck="false" />
+                                </div>
+                                <ul class="async-select-options"></ul>
+                                <div class="async-select-status" hidden></div>
+                            </div>
+
+                            <input type="hidden" name="assignee" />
+                        </div>
+                        <p class="form-message form-message-hint">Fetches results after you stop typing. Arrow keys navigate, Enter selects.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= CHECKBOXES / RADIOS / SWITCHES ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Checkboxes, radios &amp; switches</h2>
+                    <p class="card-sub">Boolean, exclusive and toggle controls</p>
+                </header>
+
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                    <div>
+                        <p class="form-label mb-3">Checkboxes</p>
+                        <div class="space-y-2.5">
+                            <label class="check">
+                                <input type="checkbox" checked />
+                                <span class="check-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                </span>
+                                <span class="check-label">Send invoice by email</span>
+                            </label>
+
+                            <label class="check">
+                                <input type="checkbox" />
+                                <span class="check-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                </span>
+                                <span class="check-label">Require signature on delivery</span>
+                            </label>
+
+                            <label class="check">
+                                <input type="checkbox" disabled />
+                                <span class="check-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                </span>
+                                <span class="check-label">Priority handling (disabled)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="form-label mb-3">Radios</p>
+                        <div class="space-y-2.5">
+                            <label class="check check-radio">
+                                <input type="radio" name="f-ship" value="standard" checked />
+                                <span class="check-box"></span>
+                                <span class="check-label">Standard shipping</span>
+                            </label>
+
+                            <label class="check check-radio">
+                                <input type="radio" name="f-ship" value="express" />
+                                <span class="check-box"></span>
+                                <span class="check-label">Express (2–3 days)</span>
+                            </label>
+
+                            <label class="check check-radio">
+                                <input type="radio" name="f-ship" value="overnight" />
+                                <span class="check-box"></span>
+                                <span class="check-label">Overnight</span>
+                            </label>
+
+                            <label class="check check-radio">
+                                <input type="radio" name="f-ship" value="pickup" disabled />
+                                <span class="check-box"></span>
+                                <span class="check-label">Local pickup (unavailable)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="form-label mb-3">Switches</p>
+                        <div class="space-y-3">
+                            <div class="setting-row !py-0 !border-0">
+                                <div class="min-w-0">
+                                    <p class="setting-title">Email notifications</p>
+                                    <p class="setting-copy">Send a copy of every order confirmation.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked />
+                                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-row !py-0 !border-0">
+                                <div class="min-w-0">
+                                    <p class="setting-title">Auto-archive</p>
+                                    <p class="setting-copy">Move completed orders after 30 days.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" />
+                                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-row !py-0 !border-0">
+                                <div class="min-w-0">
+                                    <p class="setting-title">Beta features</p>
+                                    <p class="setting-copy">Opt into unreleased functionality.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" disabled />
+                                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ================= DATE & TIME ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Date &amp; time</h2>
+                    <p class="card-sub">Custom glassmorphic datepicker with keyboard navigation and a date-range mode</p>
+                </header>
+
+                <div class="form-grid">
+
+                    <!-- Single date -->
+                    <div>
+                        <label class="form-label" id="dp-order-label" for="dp-order-input">Order date</label>
+
+                        <div class="datepicker" data-datepicker data-placeholder="Pick a date…" aria-labelledby="dp-order-label">
+                            <div class="datepicker-field">
+                                <svg class="datepicker-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                </svg>
+
+                                <input type="text" class="datepicker-input" id="dp-order-input" placeholder="Pick a date…" autocomplete="off" spellcheck="false" readonly aria-haspopup="dialog" aria-expanded="false" />
+
+                                <button type="button" class="datepicker-clear" aria-label="Clear date" tabindex="-1">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                        <path d="M18 6 6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="datepicker-panel" role="dialog">
+                                <div class="dp-head">
+                                    <button type="button" class="dp-nav" data-dp-prev aria-label="Previous month">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m15 18-6-6 6-6" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="dp-title" data-dp-title aria-label="Choose month and year"></button>
+                                    <button type="button" class="dp-nav" data-dp-next aria-label="Next month">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="dp-view dp-view-days is-active">
+                                    <div class="dp-weekdays" aria-hidden="true"></div>
+                                    <div class="dp-grid" role="grid"></div>
+                                </div>
+
+                                <div class="dp-view dp-view-months">
+                                    <div class="dp-months"></div>
+                                </div>
+                                <div class="dp-view dp-view-years">
+                                    <div class="dp-years"></div>
+                                </div>
+
+                                <div class="dp-foot">
+                                    <button type="button" class="dp-foot-btn is-muted" data-dp-clear>Clear</button>
+                                    <button type="button" class="dp-foot-btn" data-dp-today>Today</button>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="orderDate" />
+                        </div>
+
+                        <p class="form-message form-message-hint">Click the field to open the calendar. Arrow keys move, Enter selects.</p>
+                    </div>
+
+                    <!-- Date range -->
+                    <div>
+                        <label class="form-label" id="dp-range-label" for="dp-range-input">Delivery window</label>
+
+                        <div class="datepicker" data-datepicker data-mode="range" data-placeholder="Start – End" aria-labelledby="dp-range-label">
+                            <div class="datepicker-field">
+                                <svg class="datepicker-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                </svg>
+
+                                <input type="text" class="datepicker-input" id="dp-range-input" placeholder="Start – End" autocomplete="off" spellcheck="false" readonly aria-haspopup="dialog" aria-expanded="false" />
+
+                                <button type="button" class="datepicker-clear" aria-label="Clear range" tabindex="-1">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                        <path d="M18 6 6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="datepicker-panel" role="dialog">
+                                <div class="dp-head">
+                                    <button type="button" class="dp-nav" data-dp-prev aria-label="Previous month">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m15 18-6-6 6-6" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="dp-title" data-dp-title aria-label="Choose month and year"></button>
+                                    <button type="button" class="dp-nav" data-dp-next aria-label="Next month">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="dp-view dp-view-days is-active">
+                                    <div class="dp-weekdays" aria-hidden="true"></div>
+                                    <div class="dp-grid" role="grid"></div>
+                                </div>
+
+                                <div class="dp-view dp-view-months">
+                                    <div class="dp-months"></div>
+                                </div>
+                                <div class="dp-view dp-view-years">
+                                    <div class="dp-years"></div>
+                                </div>
+
+                                <div class="dp-foot">
+                                    <button type="button" class="dp-foot-btn is-muted" data-dp-clear>Clear</button>
+                                    <button type="button" class="dp-foot-btn" data-dp-today>Today</button>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="deliveryWindow" />
+                        </div>
+
+                        <p class="form-message form-message-hint">Pick a start date, then an end date. Click the same day to reset.</p>
+                    </div>
+
+                    <!-- Time (native) -->
+                    <div>
+                        <label class="form-label" for="f-time">Time</label>
+                        <input class="form-input" id="f-time" type="time" value="14:30" />
+                        <p class="form-message form-message-hint">Native control — best cross-device UX for time.</p>
+                    </div>
+
+                    <!-- Datetime local (native) -->
+                    <div>
+                        <label class="form-label" for="f-dt">Date &amp; time</label>
+                        <input class="form-input" id="f-dt" type="datetime-local" value="2025-09-16T14:30" />
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ================= FILE UPLOAD ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">File upload</h2>
+                    <p class="card-sub">Dropzone with drag-and-drop support and a selected-files list</p>
+                </header>
+
+                <label class="file-drop" id="fileDrop">
+                    <input type="file" id="fileInput" multiple />
+                    <span class="file-drop-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <path d="m17 8-5-5-5 5" />
+                            <path d="M12 3v12" />
+                        </svg>
+                    </span>
+                    <span class="file-drop-title">Drop files here or <span class="file-drop-link">browse</span></span>
+                    <span class="file-drop-hint">PDF, XLSX or CSV · up to 25&nbsp;MB each</span>
+                </label>
+
+                <div class="file-list" id="fileList" aria-live="polite"></div>
+            </section>
+
+            <!-- ================= RANGE + COLOR ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Range &amp; colour</h2>
+                    <p class="card-sub">Continuous numeric input and a colour well with hex readout</p>
+                </header>
+
+                <div class="form-grid">
+                    <div>
+                        <label class="form-label" for="f-range">
+                            Reorder threshold — <span data-range-value="f-range">45</span>%
+                        </label>
+                        <input class="range" id="f-range" type="range" min="0" max="100" value="45" data-range-output="f-range" />
+                        <p class="form-message form-message-hint">Alerts fire when stock drops below this level.</p>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-color-text">Accent colour</label>
+                        <div class="color-input">
+                            <input type="color" id="f-color" value="#30afff" data-color-picker />
+                            <input class="color-input-text" id="f-color-text" type="text" value="#30AFFF" maxlength="7" data-color-text />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= INPUT ADORNMENTS ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Input adornments</h2>
+                    <p class="card-sub">Icons, unit suffixes, and attached addons or buttons</p>
+                </header>
+
+                <div class="form-grid">
+                    <div>
+                        <label class="form-label" for="f-prefix">With leading icon</label>
+                        <div class="input-wrap has-prefix">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </span>
+                            <input class="form-input" id="f-prefix" type="text" placeholder="Customer name" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-suffix">With unit suffix</label>
+                        <div class="input-wrap has-suffix">
+                            <input class="form-input" id="f-suffix" type="number" value="240" />
+                            <span class="input-suffix">kg</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-group-text">Input group (text addon)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">https://</span>
+                            <input class="form-input" id="f-group-text" type="text" value="nexuserp.io" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-group-btn">Input group (with button)</label>
+                        <div class="input-group">
+                            <input class="form-input" id="f-group-btn" type="text" value="INV-7721" />
+                            <button type="button" class="btn-primary">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VALIDATION ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Validation states</h2>
+                    <p class="card-sub">Success, warning, error, and neutral hint messages</p>
+                </header>
+
+                <div class="form-grid">
+                    <div>
+                        <label class="form-label" for="f-ok">Valid</label>
+                        <input class="form-input is-valid" id="f-ok" type="text" value="SKU-4471" />
+                        <p class="form-message form-message-success">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="m8 12 3 3 5-6" />
+                            </svg>
+                            SKU is available.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-warn">Warning</label>
+                        <input class="form-input is-warning" id="f-warn" type="number" value="8" />
+                        <p class="form-message form-message-warning">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 9v4M12 17h.01" />
+                                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+                            </svg>
+                            Below reorder point of 20.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-err">Error</label>
+                        <input class="form-input is-invalid" id="f-err" type="email" value="not-an-email" />
+                        <p class="form-message form-message-error">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v4M12 16h.01" />
+                            </svg>
+                            Enter a valid email address.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="f-hint">Neutral hint</label>
+                        <input class="form-input" id="f-hint" type="text" placeholder="PT-4471-A" />
+                        <p class="form-message form-message-hint">Format: two letters, dash, six digits, optional revision.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DISABLED / READONLY ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Disabled &amp; read-only</h2>
+                    <p class="card-sub">Disabled fields are skipped by forms; read-only fields submit their value</p>
+                </header>
+
+                <div class="form-grid">
+                    <div>
+                        <label class="form-label" for="f-disabled">Disabled</label>
+                        <input class="form-input" id="f-disabled" type="text" value="System managed" disabled />
+                    </div>
+                    <div>
+                        <label class="form-label" for="f-readonly">Read-only</label>
+                        <input class="form-input" id="f-readonly" type="text" value="SO-10842" readonly />
+                    </div>
+                    <div>
+                        <label class="form-label" for="f-disabled-select">Disabled select</label>
+                        <select class="form-select" id="f-disabled-select" disabled>
+                            <option>Locked after creation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label" for="f-disabled-textarea">Disabled textarea</label>
+                        <textarea class="form-textarea" id="f-disabled-textarea" rows="2" disabled>Auto-generated by the system.</textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= LAYOUTS ================= -->
+            <section class="glass-card p-4 sm:p-6">
+                <header class="mb-4">
+                    <h2 class="card-title">Form layouts</h2>
+                    <p class="card-sub">Inline filter bar and a stacked form with actions</p>
+                </header>
+
+                <div class="form-section">
+                    <p class="form-section-title">Inline filter bar</p>
+                    <p class="form-section-copy">Collapses to a stacked layout below 640&nbsp;px.</p>
+
+                    <div class="form-inline">
+                        <div class="form-inline-field">
+                            <label class="form-label" for="fl-q">Search</label>
+                            <input class="form-input" id="fl-q" type="search" placeholder="Order or customer…" />
+                        </div>
+                        <div class="form-inline-field">
+                            <label class="form-label" for="fl-status">Status</label>
+                            <select class="form-select" id="fl-status">
+                                <option>Any status</option>
+                                <option>Fulfilled</option>
+                                <option>Processing</option>
+                                <option>Pending</option>
+                                <option>Delayed</option>
+                            </select>
+                        </div>
+                        <div class="form-inline-field">
+                            <label class="form-label" for="fl-from">From</label>
+                            <input class="form-input" id="fl-from" type="date" />
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" class="btn-primary">Filter</button>
+                            <button type="button" class="btn-ghost">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <p class="form-section-title">Stacked form with actions</p>
+                    <p class="form-section-copy">Standard two-column layout that becomes single-column on mobile.</p>
+
+                    <form onsubmit="event.preventDefault();">
+                        <div class="form-grid">
+                            <div>
+                                <label class="form-label" for="fl-name">Full name</label>
+                                <input class="form-input" id="fl-name" type="text" required />
+                            </div>
+                            <div>
+                                <label class="form-label" for="fl-email">Work email</label>
+                                <input class="form-input" id="fl-email" type="email" required />
+                            </div>
+                            <div class="col-span-2">
+                                <label class="check">
+                                    <input type="checkbox" required />
+                                    <span class="check-box">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M20 6 9 17l-5-5" />
+                                        </svg>
+                                    </span>
+                                    <span class="check-label">I agree to the terms of service</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Create account</button>
+                            <button type="reset" class="btn-ghost">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <footer class="pt-2 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
+                © 2025 NexusERP · All systems operational
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile bottom navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html" class="bottom-nav-item" data-nav="dashboard" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-nav="sales" aria-label="Sales">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
+            </svg>
+            <span>Sales</span>
+        </a>
+        <a href="#" class="bottom-nav-item bottom-nav-main" data-nav="orders" aria-label="Orders">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+        </a>
+        <a href="forms.html" class="bottom-nav-item" data-nav="forms" aria-label="Forms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M7 9h10M7 13h6" />
+            </svg>
+            <span>Forms</span>
+        </a>
+        <a href="profile.html" class="bottom-nav-item" data-nav="profile" aria-label="Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+
+    <script src="assets/js/app.js"></script>
+
+    <!-- ================= PAGE-LOCAL BEHAVIOR ================= -->
+    <script>
+
+    </script>
+</body>
+
+</html>

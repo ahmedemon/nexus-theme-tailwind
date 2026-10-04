@@ -1,0 +1,36 @@
+/* ---------- Stock list ---------- */
+.stock-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.stock-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+.dark .stock-name {
+  color: #f1f5f9;
+}
+.stock-meta {
+  font-size: 0.6875rem;
+  color: #64748b;
+}
+.dark .stock-meta {
+  color: #94a3b8;
+}
+.stock-bar {
+  grid-column: 1 / -1;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+.stock-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #30afff, #1b8fe6);
+  transition: width 0.6s ease;
+}

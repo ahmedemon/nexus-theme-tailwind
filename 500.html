@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#30AFFF" />
+    <title>500 · NexusERP</title>
+    <meta name="description" content="Something went wrong on our end." />
+
+    <script>
+        (function () {
+            try {
+                var s = localStorage.getItem('nexus-theme');
+                var d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', d);
+            } catch (e) {}
+        })();
+    </script>
+
+    <script src="assets/vendor/tailwind.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] } } }
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="assets/css/error.css" />
+</head>
+
+<body class="error-body font-sans antialiased text-slate-700 dark:text-slate-200">
+
+    <div class="bg-decor" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
+    <button type="button" class="error-theme" id="themeBtn" aria-label="Toggle theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+    </button>
+
+    <main class="error-shell">
+
+        <div class="error-visual" aria-hidden="true">
+            <span class="error-ring"></span>
+            <span class="error-ring"></span>
+            <span class="error-ring"></span>
+
+            <svg viewBox="0 0 200 200">
+                <defs>
+                    <linearGradient id="rackGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#4cc1ff"/>
+                        <stop offset="1" stop-color="#1b8fe6"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- smoke -->
+                <circle class="rack-smoke" cx="76"  cy="46" r="6"/>
+                <circle class="rack-smoke" cx="94"  cy="38" r="8"/>
+                <circle class="rack-smoke" cx="114" cy="44" r="5"/>
+
+                <!-- rack -->
+                <rect class="rack-body" x="58" y="52" width="84" height="112" rx="12"/>
+
+                <!-- slots -->
+                <rect class="rack-slot" x="72" y="68"  width="56" height="20" rx="4"/>
+                <rect class="rack-slot" x="72" y="98"  width="56" height="20" rx="4"/>
+                <rect class="rack-slot" x="72" y="128" width="56" height="20" rx="4"/>
+
+                <!-- LEDs -->
+                <circle class="rack-led danger"  cx="82" cy="78" r="3"/>
+                <circle class="rack-led warning" cx="94" cy="78" r="3"/>
+                <circle class="rack-led ok"      cx="82" cy="108" r="3"/>
+                <circle class="rack-led ok"      cx="94" cy="108" r="3"/>
+                <circle class="rack-led danger"  cx="82" cy="138" r="3"/>
+                <circle class="rack-led ok"      cx="94" cy="138" r="3"/>
+            </svg>
+        </div>
+
+        <p class="error-code" data-code="500">500</p>
+        <h1 class="error-title">Something broke on our side</h1>
+        <p class="error-copy">
+            Our servers hit an unexpected error while processing this request. The team has been notified — please try again in a moment.
+        </p>
+
+        <div class="error-actions">
+            <button type="button" class="err-btn err-btn-primary" id="reloadBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+                    <path d="M21 3v5h-5"/>
+                    <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+                    <path d="M3 21v-5h5"/>
+                </svg>
+                Retry
+            </button>
+            <a href="index.html" class="err-btn err-btn-outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                </svg>
+                Dashboard
+            </a>
+        </div>
+
+        <ul class="error-hints">
+            <li>Refresh the page — most errors clear on a retry</li>
+            <li>Clear your browser cache if it persists</li>
+            <li>Check our status page for ongoing incidents</li>
+        </ul>
+
+        <p class="error-foot">NexusERP · Error 500</p>
+    </main>
+
+    <script>
+        document.getElementById('themeBtn').addEventListener('click', function () {
+            var dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('nexus-theme', dark ? 'dark' : 'light'); } catch (e) {}
+        });
+        document.getElementById('reloadBtn').addEventListener('click', function () {
+            location.reload();
+        });
+    </script>
+</body>
+
+</html>
