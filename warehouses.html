@@ -76,96 +76,201 @@
     </header>
 
     <!-- ================= SIDEBAR ================= -->
-    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
-        <div class="sidebar-panel">
-            <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
-                <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                        <path d="m3.3 7 8.7 5 8.7-5" />
-                        <path d="M12 22V12" />
-                    </svg>
-                </span>
-                <div class="leading-tight">
-                    <p class="font-bold tracking-tight text-slate-800 dark:text-white">Nexus<span class="text-primary-500">ERP</span></p>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p>
-                </div>
-                <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5">
-                        <path d="M18 6 6 18M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
+  <!-- ================= SIDEBAR ================= -->
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-panel">
 
-            <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-6">
-                <div>
-                    <p class="nav-title">Main</p>
-                    <ul class="space-y-1">
-                        <li><a href="index.html" class="nav-link" data-nav="dashboard">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
-                                </svg>
-                                <span>Dashboard</span></a></li>
-                        <li><a href="sales-orders.html" class="nav-link" data-nav="orders">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                                    <path d="M3 6h18" />
-                                    <path d="M16 10a4 4 0 0 1-8 0" />
-                                </svg>
-                                <span>Sales Orders</span></a></li>
-                        <li><a href="invoices.html" class="nav-link" data-nav="invoices">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                    <path d="M14 2v6h6" />
-                                    <path d="M9 13h6M9 17h4" />
-                                </svg>
-                                <span>Invoices</span></a></li>
-                        <li><a href="customers.html" class="nav-link" data-nav="customers">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                    <circle cx="9" cy="7" r="4" />
-                                </svg>
-                                <span>Customers</span></a></li>
-                        <li><a href="inventory.html" class="nav-link" data-nav="inventory">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                                    <path d="m3.3 7 8.7 5 8.7-5" />
-                                    <path d="M12 22V12" />
-                                </svg>
-                                <span>Inventory</span></a></li>
-                        <li><a href="warehouses.html" class="nav-link active" data-nav="warehouses">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
-                                </svg>
-                                <span>Warehouses</span></a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <p class="nav-title">Analytics</p>
-                    <ul class="space-y-1">
-                        <li><a href="reports.html" class="nav-link" data-nav="reports">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M3 3v18h18" />
-                                    <path d="m19 9-5 5-4-4-3 3" />
-                                </svg>
-                                <span>Reports</span></a></li>
-                    </ul>
-                </div>
-            </nav>
-
-            <div class="p-3 border-t border-slate-900/5 dark:border-white/5 sidebar-user">
-                <div class="glass-soft flex items-center gap-3 p-2.5 rounded-xl">
-                    <span class="grid place-items-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">AR</span>
-                    <div class="min-w-0 leading-tight">
-                        <p class="text-sm font-semibold truncate text-slate-800 dark:text-white">Ayesha Rahim</p>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Operations Manager</p>
-                    </div>
-                    <span class="ml-auto w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,.2)]"></span>
-                </div>
-            </div>
+      <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <p class="font-bold tracking-tight text-slate-800 dark:text-white">Nexus<span class="text-primary-500">ERP</span></p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p>
         </div>
-    </aside>
+        <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-5" aria-label="Sections">
+        <div>
+          <p class="nav-title">Overview</p>
+          <ul class="space-y-0.5">
+            <li><a href="index.html" class="nav-link" data-nav="dashboard">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+              <span>Dashboard</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Sales</p>
+          <ul class="space-y-0.5">
+            <li><a href="invoices.html" class="nav-link" data-nav="invoices">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+              <span>Invoices</span>
+            </a></li>
+            <li><a href="sales-orders.html" class="nav-link" data-nav="orders">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h2l2.4 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21 7H5"/></svg>
+              <span>Sales Orders</span> <span class="nav-badge">12</span>
+            </a></li>
+            <li><a href="sales-returns.html" class="nav-link" data-nav="sales-returns">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h13a4 4 0 0 1 0 8H8"/><path d="m7 5-4 4 4 4"/></svg>
+              <span>Sales Returns</span>
+            </a></li>
+            <li><a href="customers.html" class="nav-link" data-nav="customers">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Customers</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Purchasing</p>
+          <ul class="space-y-0.5">
+            <li><a href="purchases.html" class="nav-link" data-nav="purchases">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              <span>Purchasing</span>
+            </a></li>
+            <li><a href="suppliers.html" class="nav-link" data-nav="suppliers">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Suppliers</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Catalog & stock</p>
+          <ul class="space-y-0.5">
+            <li><a href="products.html" class="nav-link" data-nav="products">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <span>Products</span>
+            </a></li>
+            <li><a href="inventory.html" class="nav-link" data-nav="inventory">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <span>Inventory</span>
+            </a></li>
+            <li><a href="warehouses.html" class="nav-link active" data-nav="warehouses" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+              <span>Warehouses</span>
+            </a></li>
+            <li><a href="stock.html" class="nav-link" data-nav="stock">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg>
+              <span>Stock Operations</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Accounting</p>
+          <ul class="space-y-0.5">
+            <li><a href="accounts.html" class="nav-link" data-nav="accounts">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span>Accounting</span>
+            </a></li>
+            <li><a href="treasury.html" class="nav-link" data-nav="treasury">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M19 10v8M9 10v8M15 10v8"/><path d="M3 21h18"/></svg>
+              <span>Treasury</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">People</p>
+          <ul class="space-y-0.5">
+            <li><a href="employees.html" class="nav-link" data-nav="employees">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Employees</span>
+            </a></li>
+            <li><a href="payroll.html" class="nav-link" data-nav="payroll">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3"/></svg>
+              <span>Payroll</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Operations</p>
+          <ul class="space-y-0.5">
+            <li><a href="projects.html" class="nav-link" data-nav="projects">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2 13h20"/></svg>
+              <span>Projects</span>
+            </a></li>
+            <li><a href="calendar.html" class="nav-link" data-nav="calendar">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Calendar</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Insights</p>
+          <ul class="space-y-0.5">
+            <li><a href="reports.html" class="nav-link" data-nav="reports">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Reports</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Communication</p>
+          <ul class="space-y-0.5">
+            <li><a href="sms.html" class="nav-link" data-nav="sms">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg>
+              <span>SMS Center</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Administration</p>
+          <ul class="space-y-0.5">
+            <li><a href="admin.html" class="nav-link" data-nav="admin">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Administration</span>
+            </a></li>
+            <li><a href="settings.html" class="nav-link" data-nav="settings">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg>
+              <span>Settings</span>
+            </a></li>
+            <li><a href="help.html" class="nav-link" data-nav="help">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+              <span>Help Center</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Design system</p>
+          <ul class="space-y-0.5">
+            <li><a href="ui-elements.html" class="nav-link" data-nav="ui">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+              <span>UI Elements</span>
+            </a></li>
+            <li><a href="forms.html" class="nav-link" data-nav="forms">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+              <span>Form Elements</span>
+            </a></li>
+            <li><a href="form-layouts.html" class="nav-link" data-nav="form-layouts">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <span>Form Layouts</span>
+            </a></li>
+            <li><a href="tables.html" class="nav-link" data-nav="tables">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+              <span>Data Tables</span>
+            </a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="p-3 border-t border-slate-900/5 dark:border-white/5 sidebar-user">
+        <div class="glass-soft flex items-center gap-3 p-2.5 rounded-xl">
+          <span class="grid place-items-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">AR</span>
+          <div class="min-w-0 leading-tight">
+            <p class="text-sm font-semibold truncate text-slate-800 dark:text-white">Ayesha Rahim</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Operations Manager</p>
+          </div>
+          <span class="ml-auto w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,.2)]" aria-label="Online"></span>
+        </div>
+      </div>
+
+    </div>
+  </aside>
 
     <div id="overlay" class="overlay"></div>
 
@@ -323,7 +428,7 @@
             </section>
 
             <footer class="pt-2 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
-                © 2025 NexusERP · All systems operational
+                © 2026 NexusERP · All systems operational
             </footer>
         </main>
     </div>
@@ -430,6 +535,85 @@
         </div>
     </aside>
 
+    <!-- ================= WAREHOUSE MODAL ================= -->
+    <div class="nx-modal" id="warehouseModal" role="dialog" aria-modal="true" aria-labelledby="warehouseModalTitle" aria-hidden="true">
+        <div class="nx-modal-dialog">
+            <div class="nx-modal-head">
+                <div class="min-w-0">
+                    <h3 class="nx-modal-title" id="warehouseModalTitle">New warehouse</h3>
+                    <p class="nx-modal-sub" data-wh-modal-sub>Add a facility to your network.</p>
+                </div>
+                <button type="button" class="nx-modal-close" data-modal-close aria-label="Close dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="warehouseForm" novalidate>
+                <div class="nx-modal-body">
+                    <div class="nx-form-grid two">
+                        <label class="block span-2">
+                            <span class="form-label">Warehouse name</span>
+                            <input class="form-input" type="text" name="name" placeholder="e.g. Central Distribution" required data-modal-autofocus />
+                        </label>
+                        <label class="block">
+                            <span class="form-label">City</span>
+                            <input class="form-input" type="text" name="city" placeholder="City, State" required />
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Region</span>
+                            <select class="form-select" name="region" required>
+                                <option value="">Select a region…</option>
+                                <option>North America</option>
+                                <option>Europe</option>
+                                <option>Asia Pacific</option>
+                                <option>LATAM</option>
+                                <option>Middle East</option>
+                            </select>
+                        </label>
+                        <label class="block span-2">
+                            <span class="form-label">Address</span>
+                            <input class="form-input" type="text" name="address" placeholder="Street address" required />
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Manager</span>
+                            <input class="form-input" type="text" name="manager" placeholder="Full name" required />
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Contact email</span>
+                            <input class="form-input" type="email" name="contact" placeholder="name@nexuserp.io" required />
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Capacity (units)</span>
+                            <input class="form-input" type="number" name="capacity" min="1" step="1" required />
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Currently used</span>
+                            <input class="form-input" type="number" name="used" min="0" step="1" value="0" />
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Status</span>
+                            <select class="form-select" name="status">
+                                <option>Active</option>
+                                <option>Maintenance</option>
+                                <option>Inactive</option>
+                            </select>
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Opened</span>
+                            <input class="form-input" type="date" name="opened" required />
+                        </label>
+                    </div>
+                    <p class="nx-error" data-wh-form-error hidden></p>
+                </div>
+
+                <div class="nx-modal-foot">
+                    <button type="button" class="btn-ghost" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn-primary" data-wh-modal-submit>Create warehouse</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ================= MOBILE BOTTOM NAV ================= -->
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
         <a href="index.html" class="bottom-nav-item" data-nav="dashboard" aria-label="Home">
@@ -468,7 +652,8 @@
         </a>
     </nav>
 
-    <script src="assets/js/app.js"></script>
+    <script src="assets/vendor/jquery.min.js"></script>
+  <script src="assets/js/app.js"></script>
 
     <!-- =========================================================
      Warehouses — self-contained inline script.

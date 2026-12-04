@@ -42,6 +42,36 @@
         });
     }
     function fmtMoney(n) { return '$' + n.toLocaleString('en-US'); }
+    function downloadFile(filename, content, mime) {
+        var blob = new Blob([content], { type: mime || 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+    }
+    function exportOrders(ids) {
+        var header = ['Order', 'Customer', 'Channel', 'Warehouse', 'Date', 'Amount', 'Status', 'Items', 'Fulfilled'];
+        var rows = [header];
+        ORDERS.forEach(function (o) {
+            if (ids && ids.length && ids.indexOf(o.id) === -1) return;
+            rows.push([o.id, o.customer, o.channel, o.warehouse, o.date, o.amount, o.status, o.items, o.fulfilled]);
+        });
+        var csv = rows.map(function (row) {
+            return row.map(function (cell) {
+                return '"' + String(cell).replace(/"/g, '""') + '"';
+            }).join(',');
+        }).join('\r\n');
+
+        downloadFile('nexus-sales-orders.csv', csv);
+        if (window.NexusUI) {
+            var count = Math.max(0, rows.length - 1);
+            window.NexusUI.toast('Exported ' + count + ' order' + (count === 1 ? '' : 's') + ' to CSV.', 'success', 'Export ready');
+        }
+    }
 
     var ORDERS = [];
     (function build() {
@@ -460,8 +490,13 @@
                     if (state.selected.has(o.id)) { o.status = 'Fulfilled'; o.fulfilled = o.items; }
                 });
                 state.selected.clear();
-            } else {
-                window.alert(action.charAt(0).toUpperCase() + action.slice(1) + ': ' + n + ' order' + (n === 1 ? '' : 's') + '.');
+            } else if (action === 'invoice') {
+                var count = state.selected.size;
+                state.selected.clear();
+                if (window.NexusUI) window.NexusUI.toast('Generated ' + count + ' invoice' + (count === 1 ? '' : 's') + ' from the selected orders.', 'success', 'Invoices created');
+            } else if (action === 'export') {
+                exportOrders(Array.from(state.selected));
+                return;
             }
             render();
         });

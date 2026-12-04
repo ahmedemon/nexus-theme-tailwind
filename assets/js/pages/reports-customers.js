@@ -163,7 +163,7 @@
                 var tr = document.createElement('tr');
                 tr.innerHTML =
                     '<td data-label="Date">' + fmtDate(s.date) + '</td>' +
-                    '<td data-label="Reference"><a class="ref" href="#">' + esc(s.ref) + '</a></td>' +
+                    '<td data-label="Reference"><span class="ref">' + esc(s.ref) + '</span></td>' +
                     '<td data-label="Description">' +
                     '<div class="desc-title">' + esc(s.channel) + ' order</div>' +
                     '<div class="desc-sub">' + s.items + ' item' + (s.items === 1 ? '' : 's') + ' · ' + esc(s.warehouse) + '</div>' +

@@ -1,6 +1,7 @@
 {
   "order": [
     "core/shell.js",
+    "core/ui.js",
     "components/datepicker.js",
     "components/tabs.js",
     "components/form-widgets.js",

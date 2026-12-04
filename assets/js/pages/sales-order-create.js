@@ -10,8 +10,6 @@
     var group = document.querySelector('.so-pay-methods');
     if (!group) return;
 
-    console.log('[payment] switcher initialised');
-
     var panels = document.querySelectorAll('[data-so-pay-panel]');
 
     function applyMethod(value) {
@@ -24,7 +22,6 @@
         p.hidden = !match;
         p.style.display = match ? '' : 'none';
       });
-      console.log('[payment] switched to', value);
     }
 
     // Delegated click — catches every click inside the group,

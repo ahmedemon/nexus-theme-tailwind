@@ -361,7 +361,9 @@
                 categories: state.categories.slice(),
                 tags: state.tags.slice()
             }));
-            window.alert('Draft saved locally.');
+            if (window.NexusUI) {
+                window.NexusUI.toast('Draft saved locally. It will be restored next time you open this page.', 'success', 'Draft saved');
+            }
         } catch (e) { }
     });
 

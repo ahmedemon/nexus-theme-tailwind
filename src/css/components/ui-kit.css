@@ -1,0 +1,437 @@
+/* =========================================================
+   SHARED UI KIT
+   Toasts, modals, command palette and small layout helpers.
+   Used by the jQuery-powered core/ui.js layer.
+   ========================================================= */
+
+/* ---------- Toast stack ---------- */
+.nx-toast-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(22rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.nx-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-lg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: #334155;
+  animation: nx-toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .nx-toast {
+  color: #e2e8f0;
+}
+.nx-toast.is-out {
+  animation: nx-toast-out 0.18s ease forwards;
+}
+.nx-toast-icon {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 0.55rem;
+  background: rgba(48, 175, 255, 0.14);
+  color: #1b8fe6;
+}
+.nx-toast-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.nx-toast.success .nx-toast-icon {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+.nx-toast.warning .nx-toast-icon {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+.nx-toast.danger .nx-toast-icon {
+  background: rgba(225, 29, 72, 0.14);
+  color: #e11d48;
+}
+.nx-toast-body {
+  min-width: 0;
+  flex: 1;
+}
+.nx-toast-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.nx-toast-copy {
+  margin-top: 0.12rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+.dark .nx-toast-copy {
+  color: #94a3b8;
+}
+.nx-toast-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+.nx-toast-close:hover {
+  background: rgba(148, 163, 184, 0.16);
+  color: #475569;
+}
+.nx-toast-close svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+@keyframes nx-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes nx-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.98);
+  }
+}
+
+/* ---------- Modal ---------- */
+.nx-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.18s ease,
+    visibility 0.18s ease;
+}
+.nx-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.nx-modal-dialog {
+  width: min(34rem, 100%);
+  max-height: min(88vh, 46rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.15rem;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-lg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  transform: translateY(0.6rem) scale(0.985);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nx-modal.is-open .nx-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+.nx-modal-dialog.is-wide {
+  width: min(48rem, 100%);
+}
+.nx-modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+.nx-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+}
+.dark .nx-modal-title {
+  color: #f1f5f9;
+}
+.nx-modal-sub {
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+.dark .nx-modal-sub {
+  color: #94a3b8;
+}
+.nx-modal-close {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  background: rgba(148, 163, 184, 0.12);
+  color: #64748b;
+  cursor: pointer;
+}
+.nx-modal-close:hover {
+  background: rgba(148, 163, 184, 0.22);
+  color: #334155;
+}
+.dark .nx-modal-close:hover {
+  color: #f1f5f9;
+}
+.nx-modal-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+.nx-modal-body {
+  padding: 1.1rem 1.25rem;
+  overflow-y: auto;
+}
+.nx-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.9rem 1.25rem 1.1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+.nx-form-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+@media (min-width: 540px) {
+  .nx-form-grid.two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nx-form-grid .span-2 {
+    grid-column: 1 / -1;
+  }
+}
+.nx-field-hint {
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  color: #64748b;
+}
+.dark .nx-field-hint {
+  color: #94a3b8;
+}
+.nx-error {
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e11d48;
+}
+.nx-input-error {
+  border-color: rgba(225, 29, 72, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12) !important;
+}
+
+/* ---------- Command palette ---------- */
+.nx-command {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: min(12vh, 6rem) 1rem 1rem;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.16s ease,
+    visibility 0.16s ease;
+}
+.nx-command.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.nx-command-dialog {
+  width: min(38rem, 100%);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-lg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  transform: translateY(-0.5rem) scale(0.985);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nx-command.is-open .nx-command-dialog {
+  transform: translateY(0) scale(1);
+}
+.nx-command-search {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+.nx-command-search svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+.nx-command-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+}
+.nx-command-input::placeholder {
+  color: #94a3b8;
+}
+.nx-command-kbd {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.35rem;
+  background: rgba(148, 163, 184, 0.16);
+  color: #64748b;
+}
+.nx-command-list {
+  max-height: min(55vh, 24rem);
+  overflow-y: auto;
+  padding: 0.45rem;
+}
+.nx-command-group {
+  padding: 0.55rem 0.65rem 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.nx-command-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.7rem;
+  border-radius: 0.6rem;
+  color: #475569;
+  text-decoration: none;
+  cursor: pointer;
+}
+.dark .nx-command-item {
+  color: #cbd5e1;
+}
+.nx-command-item:hover,
+.nx-command-item.is-active {
+  background: rgba(48, 175, 255, 0.12);
+  color: #1b8fe6;
+}
+.dark .nx-command-item:hover,
+.dark .nx-command-item.is-active {
+  background: rgba(48, 175, 255, 0.16);
+  color: #85d7ff;
+}
+.nx-command-item-icon {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: rgba(148, 163, 184, 0.12);
+}
+.nx-command-item-icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.nx-command-item-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.nx-command-item-hint {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+.nx-command-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+.nx-command-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 0.65rem;
+  color: #94a3b8;
+}
+
+/* ---------- Small shared helpers ---------- */
+.nx-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.nx-empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+body.nx-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .nx-toast-stack {
+    top: auto;
+    bottom: 5.2rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+  }
+  .nx-modal {
+    padding: 0.5rem;
+  }
+  .nx-modal-dialog {
+    max-height: 92vh;
+    border-radius: 1rem;
+  }
+  .nx-modal-head,
+  .nx-modal-body {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .nx-modal-foot {
+    padding: 0.8rem 1rem 1rem;
+  }
+}

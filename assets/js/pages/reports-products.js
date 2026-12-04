@@ -164,7 +164,7 @@
             var tr = document.createElement('tr');
             tr.innerHTML =
                 '<td data-label="Date">' + fmtDate(m.date) + '</td>' +
-                '<td data-label="Reference"><a class="ref" href="#">' + esc(m.ref) + '</a></td>' +
+                '<td data-label="Reference"><span class="ref">' + esc(m.ref) + '</span></td>' +
                 '<td data-label="Product">' +
                 '<div class="desc-title">' + esc(m.product) + '</div>' +
                 '<div class="desc-sub font-mono">' + esc(m.sku) + ' · ' + esc(m.warehouse) + '</div>' +

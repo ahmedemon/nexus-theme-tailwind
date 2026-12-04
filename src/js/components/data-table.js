@@ -35,6 +35,17 @@
         var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
+    function downloadFile(filename, content, mime) {
+        var blob = new Blob([content], { type: mime || 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+    }
 
     // Deterministic pseudo-random so the dataset is stable across reloads
     var seed = 42;
@@ -75,6 +86,26 @@
         Delayed: 'pill-danger',
         Cancelled: 'pill-danger'
     };
+
+    function exportOrders(ids) {
+        var header = ['Order', 'Customer', 'Channel', 'Warehouse', 'Date', 'Amount', 'Status', 'Carrier', 'Payment', 'Items', 'Tracking'];
+        var rows = [header];
+        ORDERS.forEach(function (o) {
+            if (ids && ids.length && ids.indexOf(o.id) === -1) return;
+            rows.push([o.id, o.customer, o.channel, o.warehouse, o.date, o.amount, o.status, o.carrier, o.payment, o.items, o.tracking]);
+        });
+        var csv = rows.map(function (row) {
+            return row.map(function (cell) {
+                return '"' + String(cell).replace(/"/g, '""') + '"';
+            }).join(',');
+        }).join('\r\n');
+
+        downloadFile('nexus-orders.csv', csv);
+        if (window.NexusUI) {
+            var count = Math.max(0, rows.length - 1);
+            window.NexusUI.toast('Exported ' + count + ' order' + (count === 1 ? '' : 's') + ' to CSV.', 'success', 'Export ready');
+        }
+    }
 
     /* ============ State ============ */
     var state = {
@@ -586,8 +617,12 @@
                     if (state.selected.has(o.id)) o.status = 'Cancelled';
                 });
                 state.selected.clear();
-            } else {
-                window.alert(action.charAt(0).toUpperCase() + action.slice(1) + ': ' + n + ' order' + (n === 1 ? '' : 's') + ' selected.');
+            } else if (action === 'export') {
+                exportOrders(Array.from(state.selected));
+                return;
+            } else if (action === 'assign') {
+                state.selected.clear();
+                if (window.NexusUI) window.NexusUI.toast('Assigned ' + n + ' order' + (n === 1 ? '' : 's') + ' to the fulfillment team.', 'info', 'Orders assigned');
             }
 
             render();
@@ -623,10 +658,74 @@
             state.selected.delete(id);
             state.expanded.delete(id);
             render();
-        } else {
-            window.alert(action.charAt(0).toUpperCase() + action.slice(1) + ' order #' + id);
+        } else if (action === 'view') {
+            if (state.expanded.has(id)) state.expanded.delete(id);
+            else state.expanded.add(id);
+            render();
+        } else if (action === 'edit') {
+            openOrderModal(id);
         }
     });
+
+    /* ============ Order edit modal ============ */
+    var orderModal = document.getElementById('orderModal');
+    var orderForm = document.getElementById('orderForm');
+    var orderSub = document.querySelector('[data-order-modal-sub]');
+    var orderError = orderForm ? orderForm.querySelector('[data-order-form-error]') : null;
+    var editingOrder = null;
+
+    function openOrderModal(id) {
+        if (!orderForm) return;
+        var order = ORDERS.find(function (o) { return o.id === id; });
+        if (!order) return;
+
+        editingOrder = order;
+        orderForm.reset();
+        orderError.hidden = true;
+        orderSub.textContent = id + ' · ' + order.customer;
+        orderForm.elements.status.value = order.status;
+        orderForm.elements.warehouse.value = order.warehouse;
+        orderForm.elements.carrier.value = order.carrier;
+        orderForm.elements.payment.value = order.payment;
+        orderForm.elements.amount.value = order.amount;
+
+        if (window.NexusUI) window.NexusUI.openModal(orderModal);
+    }
+
+    if (orderForm) {
+        orderForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!editingOrder) return;
+
+            var amount = Number(orderForm.elements.amount.value);
+            if (!isFinite(amount) || amount <= 0) {
+                orderForm.elements.amount.classList.add('nx-input-error');
+                orderError.textContent = 'Enter an order value greater than zero.';
+                orderError.hidden = false;
+                return;
+            }
+
+            editingOrder.status = orderForm.elements.status.value;
+            editingOrder.warehouse = orderForm.elements.warehouse.value;
+            editingOrder.carrier = orderForm.elements.carrier.value;
+            editingOrder.payment = orderForm.elements.payment.value;
+            editingOrder.amount = amount;
+
+            render();
+
+            if (window.NexusUI) {
+                window.NexusUI.toast(editingOrder.id + ' updated.', 'success', 'Order saved');
+                window.NexusUI.closeModal(orderModal);
+            }
+        });
+
+        orderForm.addEventListener('input change', function (e) {
+            if (e.target.matches('input, select')) {
+                e.target.classList.remove('nx-input-error');
+                orderError.hidden = true;
+            }
+        });
+    }
 
     /* ============ Event: page size ============ */
     pageSizeSel.addEventListener('change', function () {

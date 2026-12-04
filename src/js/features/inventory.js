@@ -6,7 +6,9 @@
   'use strict';
 
   var tbody = document.querySelector('[data-inv-tbody]');
-  if (!tbody) return;
+  /* The invoices table also uses [data-inv-tbody]; require the inventory-only
+     warehouse filter strip so this module never runs on the invoices page. */
+  if (!tbody || !document.querySelector('[data-inv-warehouses]')) return;
 
   /* ---------- Catalog data ---------- */
   var CATEGORIES = {
@@ -66,6 +68,17 @@
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+  }
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 500);
   }
   function itemValue(it) { return it.qty * it.cost; }
   function stockStatus(it) {
@@ -516,11 +529,11 @@
         }
         state.selected.clear();
       } else if (action === 'reorder') {
-        window.alert('Creating ' + n + ' purchase order line' + (n === 1 ? '' : 's') + '.');
+        if (window.NexusUI) window.NexusUI.toast('Draft purchase orders created for ' + n + ' item' + (n === 1 ? '' : 's') + '.', 'success', 'Reorder started');
       } else if (action === 'transfer') {
-        window.alert('Transferring ' + n + ' item' + (n === 1 ? '' : 's') + ' between warehouses.');
+        if (window.NexusUI) window.NexusUI.toast('Transfer request created for ' + n + ' item' + (n === 1 ? '' : 's') + '.', 'info', 'Transfer queued');
       } else if (action === 'export') {
-        window.alert('Exporting ' + n + ' item' + (n === 1 ? '' : 's') + '.');
+        exportInventory(Array.from(state.selected));
       }
       render();
     });
@@ -536,7 +549,10 @@
     if (action === 'adjust') {
       openAdjustModal(sku);
     } else if (action === 'history') {
-      window.alert('Stock history for ' + sku);
+      var item = findItem(sku);
+      if (item && window.NexusUI) {
+        window.NexusUI.toast(item.name + ': ' + item.qty + ' on hand, reorder at ' + item.reorder + ', value ' + fmtMoney(itemValue(item)) + '.', 'info', 'Stock summary');
+      }
     } else if (action === 'archive') {
       if (!window.confirm('Archive ' + sku + '?')) return;
       for (var i = ITEMS.length - 1; i >= 0; i--) {
@@ -554,15 +570,132 @@
     render();
   });
 
-  /* Header buttons — placeholders */
+  /* Header buttons */
+  function exportInventory(skus) {
+    var rows = [['SKU', 'Name', 'Category', 'Warehouse', 'On hand', 'Reorder point', 'Unit cost', 'Stock value', 'Status']];
+    ITEMS.forEach(function (it) {
+      if (skus && skus.length && skus.indexOf(it.sku) === -1) return;
+      var wh = WAREHOUSES.find(function (w) { return w.key === it.warehouse; });
+      rows.push([
+        it.sku, it.name, CATEGORIES[it.category] ? CATEGORIES[it.category].label : it.category,
+        wh ? wh.name : it.warehouse, it.qty, it.reorder, it.cost, itemValue(it), statusLabel(stockStatus(it))
+      ]);
+    });
+    var csv = rows.map(function (row) {
+      return row.map(function (cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      }).join(',');
+    }).join('\r\n');
+
+    downloadFile('nexus-inventory.csv', csv);
+    if (window.NexusUI) {
+      var count = Math.max(0, rows.length - 1);
+      window.NexusUI.toast('Exported ' + count + ' item' + (count === 1 ? '' : 's') + ' to CSV.', 'success', 'Export ready');
+    }
+  }
+
   var exportBtn = document.querySelector('[data-inv-export]');
   if (exportBtn) exportBtn.addEventListener('click', function () {
-    window.alert('Exporting full inventory to CSV.');
+    exportInventory(null);
   });
+
+  /* ---------- New item modal ---------- */
+  var newItemModal = document.getElementById('newItemModal');
+  var newItemForm = document.getElementById('newItemForm');
+  var newItemError = newItemForm ? newItemForm.querySelector('[data-inv-form-error]') : null;
+
+  function openNewItemModal() {
+    if (!newItemForm) return;
+    newItemForm.reset();
+    newItemError.hidden = true;
+
+    var suggestion = 'SKU-' + String(Math.floor(1000 + Math.random() * 9000));
+    while (ITEMS.some(function (it) { return it.sku === suggestion; })) {
+      suggestion = 'SKU-' + String(Math.floor(1000 + Math.random() * 9000));
+    }
+    newItemForm.elements.sku.value = suggestion;
+    newItemForm.elements.qty.value = 0;
+    newItemForm.elements.reorder.value = 0;
+
+    if (window.NexusUI) window.NexusUI.openModal(newItemModal);
+  }
+
+  if (newItemForm) {
+    newItemForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var sku = String(newItemForm.elements.sku.value || '').trim().toUpperCase();
+      var name = String(newItemForm.elements.name.value || '').trim();
+      var category = newItemForm.elements.category.value;
+      var warehouse = newItemForm.elements.warehouse.value;
+      var qty = Number(newItemForm.elements.qty.value);
+      var reorder = Number(newItemForm.elements.reorder.value);
+      var cost = Number(newItemForm.elements.cost.value);
+      var valid = true;
+
+      if (!sku || ITEMS.some(function (it) { return it.sku.toUpperCase() === sku; })) {
+        newItemForm.elements.sku.classList.add('nx-input-error');
+        newItemError.textContent = sku ? 'That SKU already exists. Choose a unique code.' : 'Enter a SKU.';
+        newItemError.hidden = false;
+        valid = false;
+      } else {
+        newItemForm.elements.sku.classList.remove('nx-input-error');
+      }
+
+      if (!name) {
+        newItemForm.elements.name.classList.add('nx-input-error');
+        valid = false;
+      }
+      if (!isFinite(qty) || qty < 0) {
+        newItemForm.elements.qty.classList.add('nx-input-error');
+        valid = false;
+      }
+      if (!isFinite(reorder) || reorder < 0) {
+        newItemForm.elements.reorder.classList.add('nx-input-error');
+        valid = false;
+      }
+      if (!isFinite(cost) || cost <= 0) {
+        newItemForm.elements.cost.classList.add('nx-input-error');
+        valid = false;
+      }
+
+      if (!valid) {
+        if (newItemError.hidden) {
+          newItemError.textContent = 'Complete every field with valid values.';
+          newItemError.hidden = false;
+        }
+        return;
+      }
+
+      ITEMS.unshift({
+        sku: sku,
+        name: name,
+        category: category,
+        warehouse: warehouse,
+        qty: qty,
+        reorder: reorder,
+        cost: cost
+      });
+
+      state.page = 1;
+      render();
+
+      if (window.NexusUI) {
+        window.NexusUI.toast(name + ' (' + sku + ') added to inventory.', 'success', 'Item created');
+        window.NexusUI.closeModal(newItemModal);
+      }
+    });
+
+    newItemForm.addEventListener('input change', function (e) {
+      if (e.target.matches('input, select')) {
+        e.target.classList.remove('nx-input-error');
+        newItemError.hidden = true;
+      }
+    });
+  }
+
   var newBtn = document.querySelector('[data-inv-new]');
-  if (newBtn) newBtn.addEventListener('click', function () {
-    window.alert('New item form not implemented yet.');
-  });
+  if (newBtn) newBtn.addEventListener('click', openNewItemModal);
 
   /* ---------- Adjustment modal ---------- */
   var modal       = document.querySelector('[data-inv-modal]');

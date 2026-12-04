@@ -45,6 +45,14 @@
         });
     });
 
+    // Choosing an item closes its dropdown.
+    document.querySelectorAll('.dd-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+            var dd = item.closest('.dd');
+            if (dd) dd.classList.remove('is-open');
+        });
+    });
+
     /* ---------- Tabs ---------- */
     document.querySelectorAll('[data-tabs]').forEach(function (group) {
         var tabs = group.querySelectorAll('.tab');

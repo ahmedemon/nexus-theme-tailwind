@@ -1,6 +1,7 @@
 /* Landing page bundle (home.html) */
 @import "../base/tokens.css";
 @import "../base/reset.css";
+@import "../base/accessibility.css";
 @import "../base/background.css";
 @import "../components/glass.css";
 @import "../base/responsive.css";

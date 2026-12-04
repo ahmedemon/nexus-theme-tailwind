@@ -19,6 +19,17 @@
   function fmtMoney(n) {
     return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+  }
   function daysBetween(a, b) {
     return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
   }
@@ -508,7 +519,9 @@
         });
         state.selected = {};
       } else {
-        window.alert(action.charAt(0).toUpperCase() + action.slice(1) + ': ' + n + ' invoice' + (n === 1 ? '' : 's') + '.');
+        if (window.NexusUI) {
+          window.NexusUI.toast(n + ' invoice' + (n === 1 ? '' : 's') + ' updated.', 'success', 'Bulk action complete');
+        }
       }
       render();
     });
@@ -527,7 +540,10 @@
       delete state.selected[id];
       render();
     } else if (action === 'send') {
-      window.alert('Sending ' + id + ' to customer.');
+      var sent = INVOICES.find(function (inv) { return inv.id === id; });
+      if (sent && sent.status === 'Draft') sent.status = 'Sent';
+      render();
+      if (window.NexusUI) window.NexusUI.toast(id + ' sent to ' + (sent ? sent.customer : 'the customer') + '.', 'success', 'Invoice sent');
     }
   });
 
@@ -543,12 +559,132 @@
   /* ============ Topbar actions ============ */
   var exportBtn = document.querySelector('[data-inv-export]');
   if (exportBtn) exportBtn.addEventListener('click', function () {
-    window.alert('Exporting invoices to CSV.');
+    var header = ['Invoice', 'Customer', 'Issue date', 'Due date', 'Amount', 'Paid', 'Balance', 'Status', 'PO reference'];
+    var rows = INVOICES.map(function (inv) {
+      return [inv.id, inv.customer, inv.issueDate, inv.dueDate, inv.amount, inv.paid, balance(inv), inv.status, inv.poRef];
+    });
+    var csv = [header].concat(rows).map(function (row) {
+      return row.map(function (cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      }).join(',');
+    }).join('\r\n');
+
+    downloadFile('nexus-invoices.csv', csv);
+    if (window.NexusUI) window.NexusUI.toast('Exported ' + INVOICES.length + ' invoices to CSV.', 'success', 'Export ready');
   });
+
+  /* ============ New invoice modal ============ */
+  var newInvoiceModal = document.getElementById('newInvoiceModal');
+  var newInvoiceForm = document.getElementById('newInvoiceForm');
+  var modalCustomer = document.querySelector('[data-inv-modal-customer]');
+  var invFormError = newInvoiceForm ? newInvoiceForm.querySelector('[data-inv-form-error]') : null;
+  var customerOptionsBuilt = false;
+
+  function buildModalCustomers() {
+    if (!modalCustomer || customerOptionsBuilt) return;
+    CUSTOMERS.forEach(function (name) {
+      var o = document.createElement('option');
+      o.value = name;
+      o.textContent = name;
+      modalCustomer.appendChild(o);
+    });
+    customerOptionsBuilt = true;
+  }
+
+  function nextInvoiceId() {
+    var max = 1000;
+    INVOICES.forEach(function (inv) {
+      var m = inv.id.match(/(\d+)$/);
+      if (m) max = Math.max(max, Number(m[1]));
+    });
+    return 'INV-2025-' + (max + 1);
+  }
+
+  function openNewInvoice() {
+    if (!newInvoiceForm) return;
+    buildModalCustomers();
+    newInvoiceForm.reset();
+    var issue = newInvoiceForm.querySelector('[name="issueDate"]');
+    var due = newInvoiceForm.querySelector('[name="dueDate"]');
+    issue.value = toISO(TODAY);
+    issue.max = toISO(TODAY);
+    due.value = toISO(addDays(TODAY, 30));
+    due.min = toISO(TODAY);
+    invFormError.hidden = true;
+    if (window.NexusUI) window.NexusUI.openModal(newInvoiceModal);
+  }
+
+  if (newInvoiceForm) {
+    newInvoiceForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var customer = newInvoiceForm.querySelector('[name="customer"]');
+      var issue = newInvoiceForm.querySelector('[name="issueDate"]');
+      var due = newInvoiceForm.querySelector('[name="dueDate"]');
+      var amount = newInvoiceForm.querySelector('[name="amount"]');
+      var poRef = newInvoiceForm.querySelector('[name="poRef"]');
+      var status = newInvoiceForm.querySelector('[name="status"]');
+      var amt = Number(amount.value);
+      var valid = true;
+
+      [customer, issue, due, amount].forEach(function (field) {
+        var ok = String(field.value || '').trim().length > 0;
+        field.classList.toggle('nx-input-error', !ok);
+        if (!ok) valid = false;
+      });
+
+      if (valid && (!isFinite(amt) || amt <= 0)) {
+        amount.classList.add('nx-input-error');
+        valid = false;
+      }
+      if (valid && due.value < issue.value) {
+        due.classList.add('nx-input-error');
+        invFormError.textContent = 'The due date cannot be earlier than the issue date.';
+        invFormError.hidden = false;
+        return;
+      }
+
+      if (!valid) {
+        invFormError.textContent = 'Please complete the customer, dates and amount.';
+        invFormError.hidden = false;
+        return;
+      }
+
+      var id = nextInvoiceId();
+      INVOICES.push({
+        id: id,
+        customer: customer.value,
+        issueDate: issue.value,
+        dueDate: due.value,
+        amount: amt,
+        paid: 0,
+        status: status.value || 'Draft',
+        poRef: (poRef.value || '').trim() || '—'
+      });
+
+      state.page = 1;
+      state.query = '';
+      state.status = '';
+      state.customer = '';
+      state.aging = '';
+      render();
+
+      if (window.NexusUI) {
+        window.NexusUI.toast(id + ' created for ' + customer.value + ' (' + fmtMoney(amt) + ').', 'success', 'Invoice created');
+        window.NexusUI.closeModal(newInvoiceModal);
+      }
+    });
+
+    newInvoiceForm.addEventListener('input change', function (e) {
+      if (e.target.matches('input, select')) {
+        e.target.classList.remove('nx-input-error');
+        invFormError.hidden = true;
+      }
+    });
+  }
+
   var newBtn = document.querySelector('[data-inv-new]');
-  if (newBtn) newBtn.addEventListener('click', function () {
-    window.alert('New invoice form not implemented yet.');
-  });
+  if (newBtn) newBtn.addEventListener('click', openNewInvoice);
 
   /* ============ Boot ============ */
   render();

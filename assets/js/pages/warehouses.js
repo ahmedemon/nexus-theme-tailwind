@@ -566,7 +566,7 @@
         if (actionBtn) {
             var action = actionBtn.dataset.whAction;
             if (action === 'open') openDrawer(w);
-            else if (action === 'edit') window.alert('Edit warehouse: ' + w.name);
+            else if (action === 'edit') openWarehouseModal(w);
             return;
         }
 
@@ -603,8 +603,142 @@
 
     var newBtn = document.querySelector('[data-wh-new]');
     if (newBtn) newBtn.addEventListener('click', function () {
-        window.alert('New warehouse form not implemented yet.');
+        openWarehouseModal(null);
     });
+
+    /* ============ Warehouse create / edit modal ============ */
+    var whModal = document.getElementById('warehouseModal');
+    var whForm = document.getElementById('warehouseForm');
+    var whTitle = document.getElementById('warehouseModalTitle');
+    var whSub = document.querySelector('[data-wh-modal-sub]');
+    var whSubmit = document.querySelector('[data-wh-modal-submit]');
+    var whError = whForm ? whForm.querySelector('[data-wh-form-error]') : null;
+    var editingWarehouse = null;
+
+    function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function nextWarehouseId() {
+        var max = 0;
+        WAREHOUSES.forEach(function (w) {
+            var m = w.id.match(/(\d+)$/);
+            if (m) max = Math.max(max, Number(m[1]));
+        });
+        return 'WH-' + String(max + 1).padStart(3, '0');
+    }
+
+    function openWarehouseModal(w) {
+        if (!whForm) return;
+        editingWarehouse = w || null;
+        whForm.reset();
+        whError.hidden = true;
+
+        if (w) {
+            whTitle.textContent = 'Edit warehouse';
+            whSub.textContent = w.id + ' · ' + w.city;
+            whSubmit.textContent = 'Save changes';
+            whForm.elements.name.value = w.name;
+            whForm.elements.city.value = w.city;
+            whForm.elements.region.value = w.region;
+            whForm.elements.address.value = w.address;
+            whForm.elements.manager.value = w.manager;
+            whForm.elements.contact.value = w.contact;
+            whForm.elements.capacity.value = w.capacity;
+            whForm.elements.used.value = w.used;
+            whForm.elements.status.value = w.status;
+            whForm.elements.opened.value = w.opened;
+        } else {
+            whTitle.textContent = 'New warehouse';
+            whSub.textContent = 'Add a facility to your network.';
+            whSubmit.textContent = 'Create warehouse';
+            whForm.elements.opened.value = todayISO();
+            whForm.elements.used.value = 0;
+            whForm.elements.status.value = 'Active';
+        }
+
+        if (window.NexusUI) window.NexusUI.openModal(whModal);
+    }
+
+    if (whForm) {
+        whForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var fields = ['name', 'city', 'region', 'address', 'manager', 'contact', 'capacity', 'opened'];
+            var valid = true;
+            fields.forEach(function (key) {
+                var field = whForm.elements[key];
+                var value = String(field.value || '').trim();
+                var ok = value.length > 0;
+                if (ok && key === 'contact') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+                field.classList.toggle('nx-input-error', !ok);
+                if (!ok) valid = false;
+            });
+
+            var capacity = Number(whForm.elements.capacity.value);
+            var used = Number(whForm.elements.used.value || 0);
+
+            if (valid && (!isFinite(capacity) || capacity <= 0)) {
+                whForm.elements.capacity.classList.add('nx-input-error');
+                valid = false;
+            }
+            if (valid && (!isFinite(used) || used < 0 || used > capacity)) {
+                whForm.elements.used.classList.add('nx-input-error');
+                whError.textContent = 'Used units must be between zero and the total capacity.';
+                whError.hidden = false;
+                return;
+            }
+
+            if (!valid) {
+                whError.textContent = 'Please complete every required field with valid details.';
+                whError.hidden = false;
+                return;
+            }
+
+            var data = {
+                name: whForm.elements.name.value.trim(),
+                city: whForm.elements.city.value.trim(),
+                region: whForm.elements.region.value,
+                address: whForm.elements.address.value.trim(),
+                manager: whForm.elements.manager.value.trim(),
+                contact: whForm.elements.contact.value.trim(),
+                capacity: capacity,
+                used: used,
+                status: whForm.elements.status.value,
+                opened: whForm.elements.opened.value
+            };
+
+            if (editingWarehouse) {
+                Object.keys(data).forEach(function (key) { editingWarehouse[key] = data[key]; });
+                if (window.NexusUI) window.NexusUI.toast(editingWarehouse.name + ' updated.', 'success', 'Warehouse saved');
+            } else {
+                var created = {
+                    id: nextWarehouseId(),
+                    colorIdx: WAREHOUSES.length % 5,
+                    zones: [],
+                    activity: [{ title: 'Warehouse created', time: 'Just now' }]
+                };
+                Object.keys(data).forEach(function (key) { created[key] = data[key]; });
+                WAREHOUSES.unshift(created);
+                editingWarehouse = created;
+                if (window.NexusUI) window.NexusUI.toast(created.name + ' added to your network.', 'success', 'Warehouse created');
+            }
+
+            render();
+            if (current && editingWarehouse && current.id === editingWarehouse.id && drawer && drawer.classList.contains('is-open')) {
+                openDrawer(editingWarehouse);
+            }
+            if (window.NexusUI) window.NexusUI.closeModal(whModal);
+        });
+
+        whForm.addEventListener('input change', function (e) {
+            if (e.target.matches('input, select')) {
+                e.target.classList.remove('nx-input-error');
+                whError.hidden = true;
+            }
+        });
+    }
 
     /* ============ Drawer ============ */
     function openDrawer(w) {

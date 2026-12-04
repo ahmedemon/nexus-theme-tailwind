@@ -117,7 +117,19 @@
         amount: Math.round((200 + rand() * 3500)) * (k.kind === 'credit' ? 1 : -1)
       });
     }
-    return txns;
+    return (cust.extraTxns || []).concat(txns);
+  }
+
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 500);
   }
 
   /* ============ State ============ */
@@ -516,16 +528,12 @@
         }
         state.selected = {};
       } else if (action === 'credit') {
-        var amount = window.prompt('Add wallet credit to ' + n + ' customer' + (n === 1 ? '' : 's') + '.\nAmount per customer ($):', '100');
-        if (amount === null) return;
-        var amt = Number(amount);
-        if (!isFinite(amt) || amt <= 0) return;
-        CUSTOMERS.forEach(function (c) {
-          if (state.selected[c.id]) c.balance += amt;
-        });
-        state.selected = {};
+        openWalletAction('add', n);
+        return;
       } else {
-        window.alert(action.charAt(0).toUpperCase() + action.slice(1) + ': ' + n + ' customer' + (n === 1 ? '' : 's') + '.');
+        if (window.NexusUI) {
+          window.NexusUI.toast(n + ' customer' + (n === 1 ? '' : 's') + ' updated.', 'success', 'Bulk action complete');
+        }
         return;
       }
       render();
@@ -547,7 +555,7 @@
     if (actionBtn) {
       var action = actionBtn.dataset.custAction;
       if (action === 'wallet') openWallet(customer);
-      else if (action === 'view') window.alert('Customer profile for ' + customer.name);
+      else if (action === 'view') openWallet(customer);
       return;
     }
 
@@ -569,11 +577,22 @@
   /* ============ Topbar actions ============ */
   var exportBtn = document.querySelector('[data-cust-export]');
   if (exportBtn) exportBtn.addEventListener('click', function () {
-    window.alert('Exporting customers to CSV.');
+    var header = ['ID', 'Name', 'Email', 'Status', 'Lifetime value', 'Orders', 'Balance', 'Credit limit', 'On hold'];
+    var rows = CUSTOMERS.map(function (c) {
+      return [c.id, c.name, c.email, c.status, c.ltv, c.orders, c.balance, c.creditLimit, c.onHold];
+    });
+    var csv = [header].concat(rows).map(function (row) {
+      return row.map(function (cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      }).join(',');
+    }).join('\r\n');
+
+    downloadFile('nexus-customers.csv', csv, 'text/csv;charset=utf-8');
+    if (window.NexusUI) window.NexusUI.toast('Exported ' + CUSTOMERS.length + ' customer records to CSV.', 'success', 'Export ready');
   });
   var newBtn = document.querySelector('[data-cust-new]');
   if (newBtn) newBtn.addEventListener('click', function () {
-    window.alert('New customer form not implemented yet.');
+    window.location.href = 'add-customer.html';
   });
 
   /* ============ WALLET DRAWER ============ */
@@ -672,21 +691,110 @@
   });
 
   /* Drawer actions */
+  var walletModal = document.getElementById('walletActionModal');
+  var walletForm = document.getElementById('walletActionForm');
+  var walletTitle = document.getElementById('walletActionTitle');
+  var walletSub = document.querySelector('[data-wallet-action-sub]');
+  var walletSubmit = document.querySelector('[data-wallet-action-submit]');
+  var walletError = walletForm ? walletForm.querySelector('[data-wallet-form-error]') : null;
+  var walletMode = 'add';
+  var walletBulk = 0;
+
+  function openWalletAction(mode, bulkCount) {
+    if (!walletForm) return;
+    walletMode = mode;
+    walletBulk = bulkCount || 0;
+    var isRefund = mode === 'refund';
+
+    if (walletBulk) {
+      walletTitle.textContent = 'Add credit to ' + walletBulk + ' customer' + (walletBulk === 1 ? '' : 's');
+      walletSub.textContent = 'Apply the same wallet top-up to every selected account.';
+      walletSubmit.textContent = 'Add credit';
+    } else {
+      if (!current) return;
+      walletTitle.textContent = isRefund ? 'Issue a refund' : 'Add wallet credit';
+      walletSub.textContent = isRefund
+        ? 'Refund ' + current.name + ' from their wallet balance.'
+        : 'Top up the wallet for ' + current.name + '.';
+      walletSubmit.textContent = isRefund ? 'Issue refund' : 'Add credit';
+    }
+
+    walletForm.reset();
+    walletError.hidden = true;
+    if (window.NexusUI && window.NexusUI.openModal) window.NexusUI.openModal(walletModal);
+  }
+
+  if (walletForm) {
+    walletForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var amountField = walletForm.querySelector('[name="amount"]');
+      var noteField = walletForm.querySelector('[name="note"]');
+      var amt = Number(amountField.value);
+
+      if (!isFinite(amt) || amt <= 0) {
+        walletError.textContent = 'Enter an amount greater than zero.';
+        walletError.hidden = false;
+        amountField.focus();
+        return;
+      }
+
+      var note = (noteField.value || '').trim();
+
+      if (walletBulk) {
+        var count = 0;
+        CUSTOMERS.forEach(function (c) {
+          if (!state.selected[c.id]) return;
+          if (!c.extraTxns) c.extraTxns = [];
+          c.balance += amt;
+          c.extraTxns.unshift({
+            kind: 'credit', title: 'Wallet top-up',
+            desc: note || 'Bulk manual credit', date: toISO(TODAY), amount: amt
+          });
+          count += 1;
+        });
+        state.selected = {};
+        render();
+        if (window.NexusUI) {
+          window.NexusUI.toast('Added ' + fmtMoney(amt) + ' to ' + count + ' customer wallet' + (count === 1 ? '' : 's') + '.', 'success', 'Bulk credit applied');
+          window.NexusUI.closeModal(walletModal);
+        }
+        walletBulk = 0;
+        return;
+      }
+
+      if (!current) return;
+      if (!current.extraTxns) current.extraTxns = [];
+
+      if (walletMode === 'refund') {
+        current.balance -= amt;
+        current.extraTxns.unshift({
+          kind: 'debit', title: 'Refund issued',
+          desc: note || 'Customer refund', date: toISO(TODAY), amount: -amt
+        });
+        if (window.NexusUI) window.NexusUI.toast('Refunded ' + fmtMoney(amt) + ' to ' + current.name + '.', 'success', 'Refund issued');
+      } else {
+        current.balance += amt;
+        current.extraTxns.unshift({
+          kind: 'credit', title: 'Wallet top-up',
+          desc: note || 'Manual credit', date: toISO(TODAY), amount: amt
+        });
+        if (window.NexusUI) window.NexusUI.toast('Added ' + fmtMoney(amt) + ' to ' + current.name + "'s wallet.", 'success', 'Credit added');
+      }
+
+      render();
+      openWallet(current);
+      if (window.NexusUI) window.NexusUI.closeModal(walletModal);
+    });
+  }
+
   document.querySelectorAll('[data-wallet-action]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (!current) return;
       var action = btn.dataset.walletAction;
 
-      if (action === 'add') {
-        var amount = window.prompt('Add wallet credit to ' + current.name + '.\nAmount ($):', '100');
-        if (amount === null) return;
-        var amt = Number(amount);
-        if (!isFinite(amt) || amt <= 0) return;
-        current.balance += amt;
-        render();
-        openWallet(current);
-      } else if (action === 'refund') {
-        window.alert('Refund flow not implemented yet.');
+      if (action === 'add' || action === 'refund') {
+        openWalletAction(action);
       } else if (action === 'hold') {
         if (current.onHold > 0) {
           current.onHold = 0;
@@ -697,18 +805,39 @@
         }
         render();
         openWallet(current);
+        if (window.NexusUI) {
+          window.NexusUI.toast(current.onHold > 0 ? 'A hold was placed on the wallet.' : 'The wallet hold was released.', 'info', 'Wallet updated');
+        }
       } else if (action === 'statement') {
-        window.alert('Statement for ' + current.name + ' queued for email.');
+        var lines = [
+          'NexusERP - Customer statement',
+          'Generated: ' + fmtDate(toISO(TODAY)),
+          '',
+          'Customer: ' + current.name,
+          'Account:  ' + current.id,
+          'Email:    ' + current.email,
+          'Status:   ' + current.status,
+          'Balance:  ' + fmtMoney(current.balance),
+          'Limit:    ' + fmtMoney(current.creditLimit),
+          '',
+          'Recent activity'
+        ];
+        txnsFor(current).forEach(function (t) {
+          lines.push(fmtDate(t.date) + '  ' + t.title + '  ' + (t.amount >= 0 ? '+' : '-') + fmtMoney(Math.abs(t.amount)) + '  (' + t.desc + ')');
+        });
+        downloadFile('statement-' + current.id + '.txt', lines.join('\r\n'));
+        if (window.NexusUI) window.NexusUI.toast('Statement for ' + current.name + ' downloaded.', 'success', 'Statement ready');
       }
     });
   });
 
   var txnAllLink = document.querySelector('[data-wallet-txn-all]');
   if (txnAllLink) {
-    txnAllLink.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (!current) return;
-      window.alert('Full transaction history for ' + current.name);
+    txnAllLink.addEventListener('click', function () {
+      /* Real navigation to the full customer ledger; let the browser handle it. */
+      if (current) {
+        try { sessionStorage.setItem('nexus-customer-focus', current.id); } catch (e) { }
+      }
     });
   }
 

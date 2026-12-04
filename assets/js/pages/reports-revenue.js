@@ -144,7 +144,7 @@
             var tr = document.createElement('tr');
             tr.innerHTML =
                 '<td data-label="Date">' + fmtDate(s.date) + '</td>' +
-                '<td data-label="Invoice"><a class="ref" href="#">' + esc(s.ref) + '</a></td>' +
+                '<td data-label="Invoice"><span class="ref">' + esc(s.ref) + '</span></td>' +
                 '<td data-label="Description">' +
                 '<div class="desc-title">' + esc(s.customer) + '</div>' +
                 '<div class="desc-sub">' + esc(s.channel) + ' · ' + esc(s.warehouse) + ' · tax ' + fmtMoney(Math.abs(s.tax)) + '</div>' +

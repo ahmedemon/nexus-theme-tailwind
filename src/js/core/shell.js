@@ -43,7 +43,12 @@
     /* ---------- Nav sync (sidebar + any element with [data-nav]) ---------- */
     const allNavItems = document.querySelectorAll('[data-nav]');
     function setActiveNav(key) {
-        allNavItems.forEach(el => el.classList.toggle('active', el.dataset.nav === key));
+        allNavItems.forEach(el => {
+            const isActive = el.dataset.nav === key;
+            el.classList.toggle('active', isActive);
+            if (isActive) el.setAttribute('aria-current', 'page');
+            else el.removeAttribute('aria-current');
+        });
     }
     allNavItems.forEach(el => {
         el.addEventListener('click', (e) => {
@@ -52,6 +57,49 @@
             if (el.closest('.sidebar') && !isDesktop()) closeSidebar();
         });
     });
+
+    /* Keep the sidebar in sync with the current document even if a page
+       was copied from another template and its active class drifted. */
+    const PAGE_NAV = {
+        'index.html': 'dashboard',
+        'calendar.html': 'calendar',
+        'tables.html': 'tables',
+        'sales-orders.html': 'orders',
+        'sales-order-create.html': 'orders',
+        'sales-returns.html': 'sales-returns',
+        'inventory.html': 'inventory',
+        'invoices.html': 'invoices',
+        'invoice-view.html': 'invoices',
+        'customers.html': 'customers',
+        'add-customer.html': 'customers',
+        'purchases.html': 'purchases',
+        'products.html': 'products',
+        'stock.html': 'stock',
+        'accounts.html': 'accounts',
+        'treasury.html': 'treasury',
+        'employees.html': 'employees',
+        'payroll.html': 'payroll',
+        'projects.html': 'projects',
+        'sms.html': 'sms',
+        'admin.html': 'admin',
+        'reports.html': 'reports',
+        'reports-customers.html': 'reports',
+        'reports-products.html': 'reports',
+        'reports-revenue.html': 'reports',
+        'reports-sales.html': 'reports',
+        'warehouses.html': 'warehouses',
+        'suppliers.html': 'suppliers',
+        'add-supplier.html': 'suppliers',
+        'profile.html': 'profile',
+        'forms.html': 'forms',
+        'form-layouts.html': 'form-layouts',
+        'ui-elements.html': 'ui',
+        'settings.html': 'settings',
+        'help.html': 'help',
+        'legal.html': 'help',
+    };
+    const pageFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (PAGE_NAV[pageFile]) setActiveNav(PAGE_NAV[pageFile]);
 
     /* Auto-close drawer when crossing the desktop breakpoint */
     let wasDesktop = isDesktop();
@@ -68,7 +116,12 @@
     }
     applyTheme(root.classList.contains('dark'));
     themeBtns.forEach(btn => {
-        btn.addEventListener('click', () => applyTheme(!root.classList.contains('dark')));
+        btn.addEventListener('click', (e) => {
+            // Theme toggles are often menu anchors with href="#"; keep the
+            // page position instead of jumping back to the top.
+            e.preventDefault();
+            applyTheme(!root.classList.contains('dark'));
+        });
     });
 
     /* =========================================================

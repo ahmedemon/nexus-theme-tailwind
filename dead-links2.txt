@@ -1,0 +1,42 @@
+﻿### customers.html
+   'Dark Light' | role=menuitem
+   'View all' | 
+### form-layouts.html
+   'Dark Light' | role=menuitem
+### forms.html
+   'Dark Light' | role=menuitem aria-label=Toggle theme
+   'Help & Support' | role=menuitem
+   'Help & Support' | role=menuitem
+### index.html
+   'Dark Light' | role=menuitem aria-label=Toggle theme
+   'Account Settings' | role=menuitem
+   'Help & Support' | role=menuitem
+   'Create Purchase Order' | class=btn-primary mt-5 sm:mt-6 w-full
+### inventory.html
+   'Dark Light' | role=menuitem
+### invoice-view.html
+   'Dark Light' | role=menuitem
+### invoices.html
+   'Dark Light' | role=menuitem
+### profile.html
+   'Dark Light' | role=menuitem aria-label=Toggle theme
+   'Account Settings' | role=menuitem
+   'Help & Support' | role=menuitem
+   'Account Settings' | role=menuitem
+   'Help & Support' | role=menuitem
+### sales-order-create.html
+   'Dark Light' | role=menuitem
+### sales-orders.html
+   'Dark Light' | role=menuitem
+### signup.html
+   'Terms of Service' | 
+   'Privacy Policy' | 
+### tables.html
+   'Dark Light' | role=menuitem
+### ui-elements.html
+   'View' | class=dd-item
+   'Edit' | class=dd-item
+   'Duplicate' | class=dd-item
+   'Delete' | class=dd-item danger
+   'Inventory' | 
+   'Warehouses' | 

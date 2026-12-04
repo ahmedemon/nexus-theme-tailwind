@@ -23,6 +23,21 @@
             month: 'short', day: 'numeric', year: 'numeric'
         });
     }
+    function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function downloadFile(filename, content, mime) {
+        var blob = new Blob([content], { type: mime || 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+    }
 
     /* ============ Categories ============ */
     var CATEGORIES = {
@@ -636,7 +651,8 @@
     document.querySelectorAll('[data-sup-bulk]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var action = btn.dataset.supBulk;
-            var n = Object.keys(state.selected).length;
+            var ids = Object.keys(state.selected);
+            var n = ids.length;
             if (!n) return;
 
             if (action === 'archive') {
@@ -645,19 +661,51 @@
                     if (state.selected[SUPPLIERS[i].id]) SUPPLIERS.splice(i, 1);
                 }
                 state.selected = {};
+                if (window.NexusUI) window.NexusUI.toast(n + ' supplier' + (n === 1 ? '' : 's') + ' archived.', 'success', 'Suppliers archived');
             } else if (action === 'po') {
-                window.alert('Creating ' + n + ' purchase order draft' + (n === 1 ? '' : 's') + '.');
+                ids.forEach(function (id) {
+                    var s = SUPPLIERS.find(function (x) { return x.id === id; });
+                    if (!s) return;
+                    if (!s.pos) s.pos = [];
+                    s.pos.unshift({
+                        ref: 'PO-' + String(5000 + Math.floor(Math.random() * 4999)),
+                        status: 'Draft', date: todayISO(),
+                        amount: Math.round(500 + Math.random() * 9000)
+                    });
+                    s.openPOs = (s.openPOs || 0) + 1;
+                });
                 state.selected = {};
+                if (window.NexusUI) window.NexusUI.toast('Created ' + n + ' purchase order draft' + (n === 1 ? '' : 's') + '.', 'success', 'Purchase orders created');
             } else if (action === 'rfq') {
-                window.alert('Sending RFQ to ' + n + ' supplier' + (n === 1 ? '' : 's') + '.');
                 state.selected = {};
+                if (window.NexusUI) window.NexusUI.toast('RFQ sent to ' + n + ' supplier' + (n === 1 ? '' : 's') + '.', 'info', 'RFQ sent');
             } else {
-                window.alert('Exporting ' + n + ' supplier record' + (n === 1 ? '' : 's') + '.');
+                exportSuppliers(ids);
                 return;
             }
             render();
         });
     });
+
+    function exportSuppliers(ids) {
+        var header = ['ID', 'Name', 'Country', 'Email', 'Phone', 'Contact', 'Terms', 'Currency', 'Rating', 'Orders', 'Spend', 'Open POs'];
+        var rows = [header];
+        SUPPLIERS.forEach(function (s) {
+            if (ids && ids.length && ids.indexOf(s.id) === -1) return;
+            rows.push([s.id, s.name, s.country, s.email, s.phone, s.contact, s.terms, s.currency, s.rating, s.orders, s.spend, s.openPOs]);
+        });
+        var csv = rows.map(function (row) {
+            return row.map(function (cell) {
+                return '"' + String(cell).replace(/"/g, '""') + '"';
+            }).join(',');
+        }).join('\r\n');
+
+        downloadFile('nexus-suppliers.csv', csv);
+        if (window.NexusUI) {
+            var count = Math.max(0, rows.length - 1);
+            window.NexusUI.toast('Exported ' + count + ' supplier record' + (count === 1 ? '' : 's') + ' to CSV.', 'success', 'Export ready');
+        }
+    }
 
     /* ============ Card / row clicks ============ */
     if (cardsEl) {
@@ -679,7 +727,7 @@
         if (actionBtn) {
             var action = actionBtn.dataset.supAction;
             if (action === 'open') openDrawer(s);
-            else if (action === 'edit') window.alert('Edit supplier: ' + s.name);
+            else if (action === 'edit') openSupplierModal(s);
             else if (action === 'archive') {
                 if (!window.confirm('Archive ' + s.name + '?')) return;
                 var idx = SUPPLIERS.indexOf(s);
@@ -836,9 +884,153 @@
     document.querySelectorAll('[data-sup-action="newpo"]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             if (!current) return;
-            window.alert('Creating a purchase order for ' + current.name + '.');
+            openPurchaseOrderModal();
         });
     });
+
+    /* ============ Supplier edit modal ============ */
+    var supplierModal = document.getElementById('supplierModal');
+    var supplierForm = document.getElementById('supplierForm');
+    var supplierSub = document.querySelector('[data-sup-modal-sub]');
+    var supplierError = supplierForm ? supplierForm.querySelector('[data-sup-form-error]') : null;
+    var editingSupplier = null;
+
+    function openSupplierModal(s) {
+        if (!supplierForm) return;
+        editingSupplier = s;
+        supplierForm.reset();
+        supplierError.hidden = true;
+        supplierSub.textContent = s.id + ' · ' + s.country;
+        supplierForm.elements.name.value = s.name;
+        supplierForm.elements.email.value = s.email;
+        supplierForm.elements.phone.value = s.phone;
+        supplierForm.elements.contact.value = s.contact;
+        supplierForm.elements.country.value = s.country;
+        supplierForm.elements.address.value = s.address;
+        supplierForm.elements.terms.value = s.terms;
+        supplierForm.elements.currency.value = s.currency;
+        if (window.NexusUI) window.NexusUI.openModal(supplierModal);
+    }
+
+    if (supplierForm) {
+        supplierForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!editingSupplier) return;
+
+            var name = String(supplierForm.elements.name.value || '').trim();
+            var email = String(supplierForm.elements.email.value || '').trim();
+            var valid = true;
+
+            if (!name) {
+                supplierForm.elements.name.classList.add('nx-input-error');
+                valid = false;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                supplierForm.elements.email.classList.add('nx-input-error');
+                valid = false;
+            }
+
+            if (!valid) {
+                supplierError.textContent = 'Enter a supplier name and a valid email address.';
+                supplierError.hidden = false;
+                return;
+            }
+
+            editingSupplier.name = name;
+            editingSupplier.email = email;
+            editingSupplier.phone = String(supplierForm.elements.phone.value || '').trim();
+            editingSupplier.contact = String(supplierForm.elements.contact.value || '').trim();
+            editingSupplier.country = String(supplierForm.elements.country.value || '').trim();
+            editingSupplier.address = String(supplierForm.elements.address.value || '').trim();
+            editingSupplier.terms = supplierForm.elements.terms.value;
+            editingSupplier.currency = supplierForm.elements.currency.value;
+
+            render();
+            if (drawer && drawer.classList.contains('is-open') && current && current.id === editingSupplier.id) {
+                openDrawer(editingSupplier);
+            }
+            if (window.NexusUI) {
+                window.NexusUI.toast(editingSupplier.name + ' updated.', 'success', 'Supplier saved');
+                window.NexusUI.closeModal(supplierModal);
+            }
+        });
+
+        supplierForm.addEventListener('input change', function (e) {
+            if (e.target.matches('input, select')) {
+                e.target.classList.remove('nx-input-error');
+                supplierError.hidden = true;
+            }
+        });
+    }
+
+    /* ============ Purchase order modal ============ */
+    var poModal = document.getElementById('purchaseOrderModal');
+    var poForm = document.getElementById('purchaseOrderForm');
+    var poSub = document.querySelector('[data-po-modal-sub]');
+    var poError = poForm ? poForm.querySelector('[data-po-form-error]') : null;
+
+    function openPurchaseOrderModal() {
+        if (!poForm || !current) return;
+        poForm.reset();
+        poError.hidden = true;
+        poSub.textContent = 'Raise an order with ' + current.name + '.';
+        poForm.elements.date.value = todayISO();
+        poForm.elements.date.min = todayISO();
+        if (window.NexusUI) window.NexusUI.openModal(poModal);
+    }
+
+    if (poForm) {
+        poForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!current) return;
+
+            var amount = Number(poForm.elements.amount.value);
+            var date = poForm.elements.date.value;
+            var valid = true;
+
+            if (!isFinite(amount) || amount <= 0) {
+                poForm.elements.amount.classList.add('nx-input-error');
+                valid = false;
+            }
+            if (!date) {
+                poForm.elements.date.classList.add('nx-input-error');
+                valid = false;
+            }
+
+            if (!valid) {
+                poError.textContent = 'Enter an order value and expected date.';
+                poError.hidden = false;
+                return;
+            }
+
+            var ref = String(poForm.elements.ref.value || '').trim() ||
+                'PO-' + String(5000 + Math.floor(Math.random() * 4999));
+
+            if (!current.pos) current.pos = [];
+            current.pos.unshift({
+                ref: ref,
+                status: poForm.elements.status.value,
+                date: date,
+                amount: amount
+            });
+            current.openPOs = (current.openPOs || 0) + 1;
+
+            openDrawer(current);
+            render();
+
+            if (window.NexusUI) {
+                window.NexusUI.toast(ref + ' created for ' + fmtMoney(amount) + '.', 'success', 'Purchase order created');
+                window.NexusUI.closeModal(poModal);
+            }
+        });
+
+        poForm.addEventListener('input change', function (e) {
+            if (e.target.matches('input, select')) {
+                e.target.classList.remove('nx-input-error');
+                poError.hidden = true;
+            }
+        });
+    }
 
     /* ============ Boot ============ */
     render();

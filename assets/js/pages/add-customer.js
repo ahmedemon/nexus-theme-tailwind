@@ -427,9 +427,13 @@
                 tags: state.tags.slice()
             };
             localStorage.setItem('nexus-customer-draft', JSON.stringify(draft));
-            window.alert('Draft saved locally. It will be restored next time you open this page.');
+            if (window.NexusUI) {
+                window.NexusUI.toast('Draft saved locally. It will be restored next time you open this page.', 'success', 'Draft saved');
+            }
         } catch (e) {
-            window.alert('Could not save draft.');
+            if (window.NexusUI) {
+                window.NexusUI.toast('Could not save the draft in this browser.', 'danger', 'Draft not saved');
+            }
         }
     });
 

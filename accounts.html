@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#30AFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NexusERP · Accounting</title>
+  <meta name="description" content="NexusERP — accounting, chart of accounts, journal entries, fiscal years and tax rates" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nexus-theme');
+        var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="assets/vendor/tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: { primary: { 50:'#eef9ff',100:'#d9f1ff',200:'#b6e6ff',300:'#85d7ff',400:'#4cc1ff',500:'#30AFFF',600:'#1b8fe6',700:'#1673bd',800:'#175d99',900:'#184e7d' } },
+        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+      } }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+
+<body class="min-h-screen font-sans antialiased text-slate-700 dark:text-slate-200">
+
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- ================= MOBILE TOP BAR ================= -->
+  <header class="mobile-topbar hide-desktop" role="banner">
+    <button id="menuOpen" type="button" class="btn-icon" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <a href="index.html" class="mobile-brand" aria-label="NexusERP home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+        </svg>
+      </span>
+      <span>Nexus<span class="brand-accent">ERP</span></span>
+    </a>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="profile-wrap" id="profileWrap">
+        <button type="button" id="profileBtn" class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+          <span class="avatar grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold shadow-md shadow-primary-500/25">AR</span>
+        </button>
+        <div id="profileMenu" class="profile-menu" role="menu">
+          <div class="profile-head">
+            <p class="text-sm font-semibold text-slate-800 dark:text-white">Ayesha Rahim</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">ayesha.r@nexuserp.io</p>
+          </div>
+          <a href="profile.html" role="menuitem"><span class="text-sm font-medium">My profile</span></a>
+          <a href="#" role="menuitem" data-theme-toggle aria-pressed="false">
+            <span class="text-sm font-medium icon-moon">Dark</span>
+            <span class="text-sm font-medium icon-sun">Light</span>
+          </a>
+          <div class="divider"></div>
+          <button type="button" class="danger" data-sign-out role="menuitem">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ================= SIDEBAR ================= -->
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-panel">
+
+      <div class="sidebar-head flex items-center gap-3 px-5 border-b border-slate-900/5 dark:border-white/5">
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/30">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <p class="font-bold tracking-tight text-slate-800 dark:text-white">Nexus<span class="text-primary-500">ERP</span></p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Enterprise Suite</p>
+        </div>
+        <button id="sidebarClose" type="button" class="btn-icon hide-desktop ml-auto" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto nice-scroll px-3 py-5 space-y-5" aria-label="Sections">
+        <div>
+          <p class="nav-title">Overview</p>
+          <ul class="space-y-0.5">
+            <li><a href="index.html" class="nav-link" data-nav="dashboard">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+              <span>Dashboard</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Sales</p>
+          <ul class="space-y-0.5">
+            <li><a href="invoices.html" class="nav-link" data-nav="invoices">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+              <span>Invoices</span>
+            </a></li>
+            <li><a href="sales-orders.html" class="nav-link" data-nav="orders">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h2l2.4 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21 7H5"/></svg>
+              <span>Sales Orders</span> <span class="nav-badge">12</span>
+            </a></li>
+            <li><a href="sales-returns.html" class="nav-link" data-nav="sales-returns">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h13a4 4 0 0 1 0 8H8"/><path d="m7 5-4 4 4 4"/></svg>
+              <span>Sales Returns</span>
+            </a></li>
+            <li><a href="customers.html" class="nav-link" data-nav="customers">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Customers</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Purchasing</p>
+          <ul class="space-y-0.5">
+            <li><a href="purchases.html" class="nav-link" data-nav="purchases">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              <span>Purchasing</span>
+            </a></li>
+            <li><a href="suppliers.html" class="nav-link" data-nav="suppliers">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Suppliers</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Catalog & stock</p>
+          <ul class="space-y-0.5">
+            <li><a href="products.html" class="nav-link" data-nav="products">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <span>Products</span>
+            </a></li>
+            <li><a href="inventory.html" class="nav-link" data-nav="inventory">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <span>Inventory</span>
+            </a></li>
+            <li><a href="warehouses.html" class="nav-link" data-nav="warehouses">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+              <span>Warehouses</span>
+            </a></li>
+            <li><a href="stock.html" class="nav-link" data-nav="stock">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg>
+              <span>Stock Operations</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Accounting</p>
+          <ul class="space-y-0.5">
+            <li><a href="accounts.html" class="nav-link active" data-nav="accounts" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span>Accounting</span>
+            </a></li>
+            <li><a href="treasury.html" class="nav-link" data-nav="treasury">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M19 10v8M9 10v8M15 10v8"/><path d="M3 21h18"/></svg>
+              <span>Treasury</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">People</p>
+          <ul class="space-y-0.5">
+            <li><a href="employees.html" class="nav-link" data-nav="employees">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Employees</span>
+            </a></li>
+            <li><a href="payroll.html" class="nav-link" data-nav="payroll">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3"/></svg>
+              <span>Payroll</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Operations</p>
+          <ul class="space-y-0.5">
+            <li><a href="projects.html" class="nav-link" data-nav="projects">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2 13h20"/></svg>
+              <span>Projects</span>
+            </a></li>
+            <li><a href="calendar.html" class="nav-link" data-nav="calendar">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Calendar</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Insights</p>
+          <ul class="space-y-0.5">
+            <li><a href="reports.html" class="nav-link" data-nav="reports">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Reports</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Communication</p>
+          <ul class="space-y-0.5">
+            <li><a href="sms.html" class="nav-link" data-nav="sms">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg>
+              <span>SMS Center</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Administration</p>
+          <ul class="space-y-0.5">
+            <li><a href="admin.html" class="nav-link" data-nav="admin">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Administration</span>
+            </a></li>
+            <li><a href="settings.html" class="nav-link" data-nav="settings">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg>
+              <span>Settings</span>
+            </a></li>
+            <li><a href="help.html" class="nav-link" data-nav="help">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+              <span>Help Center</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-title">Design system</p>
+          <ul class="space-y-0.5">
+            <li><a href="ui-elements.html" class="nav-link" data-nav="ui">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+              <span>UI Elements</span>
+            </a></li>
+            <li><a href="forms.html" class="nav-link" data-nav="forms">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+              <span>Form Elements</span>
+            </a></li>
+            <li><a href="form-layouts.html" class="nav-link" data-nav="form-layouts">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <span>Form Layouts</span>
+            </a></li>
+            <li><a href="tables.html" class="nav-link" data-nav="tables">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+              <span>Data Tables</span>
+            </a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="p-3 border-t border-slate-900/5 dark:border-white/5 sidebar-user">
+        <div class="glass-soft flex items-center gap-3 p-2.5 rounded-xl">
+          <span class="grid place-items-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold">AR</span>
+          <div class="min-w-0 leading-tight">
+            <p class="text-sm font-semibold truncate text-slate-800 dark:text-white">Ayesha Rahim</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Operations Manager</p>
+          </div>
+          <span class="ml-auto w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,.2)]" aria-label="Online"></span>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+  <!-- ================= MAIN COLUMN ================= -->
+  <div class="main-col">
+    <header class="glass-bar sticky top-0 z-30 hide-mobile" data-desktop-topbar>
+      <div class="topbar-inner flex items-center gap-3 h-16 px-4 sm:px-6">
+        <div class="min-w-0 flex-1">
+          <h1 class="truncate text-sm sm:text-base font-semibold text-slate-800 dark:text-white">Accounting</h1>
+          <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">Chart of accounts, journals, fiscal controls and tax</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="search hidden md:flex" aria-label="Search">
+            <svg class="w-4 h-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="Search modules…" aria-label="Open command palette" />
+            <kbd class="kbd">⌘K</kbd>
+          </label>
+
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+            <svg class="w-4 h-4 icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="w-4 h-4 icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+
+                    <button type="button" class="btn-ghost !py-2 !px-3 text-xs" data-demo-toast="Export TB queued. The file will be generated from the current filter." data-demo-title="Export">
+            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span class="hidden sm:inline">Export TB</span>
+          </button>
+          <button type="button" class="btn-primary" data-modal-open="moduleModal">
+            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="hidden sm:inline">New entry</span>
+          </button>
+
+          <div class="profile-wrap" id="profileWrapDesktop">
+            <button type="button" id="profileBtnDesktop" class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenuDesktop">
+              <span class="avatar grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 text-white text-xs font-bold shadow-md shadow-primary-500/25">AR</span>
+              <svg class="hidden sm:block w-4 h-4 opacity-60 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="profileMenuDesktop" class="profile-menu" role="menu">
+              <div class="profile-head">
+                <p class="text-sm font-semibold text-slate-800 dark:text-white">Ayesha Rahim</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">ayesha.r@nexuserp.io</p>
+              </div>
+              <div class="divider"></div>
+              <button type="button" class="danger" data-sign-out role="menuitem">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content p-2 sm:p-6 lg:p-4 space-y-4 sm:space-y-5 lg:space-y-6">
+      <!-- KPI strip -->
+      <section class="module-kpis">
+        <article class="glass-card module-kpi">
+          <div class="module-kpi-top">
+            <div class="min-w-0">
+              <p class="module-kpi-label">Cash &amp; bank</p>
+              <p class="module-kpi-value">$284,120</p>
+            </div>
+            <span class="module-kpi-icon blue"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M19 10v8M9 10v8M15 10v8"/><path d="M3 21h18"/></svg></span>
+          </div>
+          <div class="module-kpi-foot"><span class="trend-up">↑ 4.2%</span> <span class="muted">vs last month</span></div>
+        </article>
+        <article class="glass-card module-kpi">
+          <div class="module-kpi-top">
+            <div class="min-w-0">
+              <p class="module-kpi-label">Accounts receivable</p>
+              <p class="module-kpi-value">$96,480</p>
+            </div>
+            <span class="module-kpi-icon green"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+          </div>
+          <div class="module-kpi-foot"><span class="muted">14 invoices open</span></div>
+        </article>
+        <article class="glass-card module-kpi">
+          <div class="module-kpi-top">
+            <div class="min-w-0">
+              <p class="module-kpi-label">Accounts payable</p>
+              <p class="module-kpi-value">$58,320</p>
+            </div>
+            <span class="module-kpi-icon amber"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          </div>
+          <div class="module-kpi-foot"><span class="muted">9 bills due this week</span></div>
+        </article>
+        <article class="glass-card module-kpi">
+          <div class="module-kpi-top">
+            <div class="min-w-0">
+              <p class="module-kpi-label">Net profit YTD</p>
+              <p class="module-kpi-value">$212,940</p>
+            </div>
+            <span class="module-kpi-icon violet"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          </div>
+          <div class="module-kpi-foot"><span class="trend-up">↑ 8.7%</span> <span class="muted">margin 16.6%</span></div>
+        </article>
+      </section>
+
+      <section class="glass-card p-4 sm:p-6">
+        <div class="tabs" role="tablist" aria-label="Module sections">
+          <button type="button" class="tab active" role="tab" data-tab="coa" aria-selected="true" aria-controls="panel-coa">Chart of accounts</button>
+          <button type="button" class="tab" role="tab" data-tab="journals" aria-selected="false" aria-controls="panel-journals">Journal entries</button>
+          <button type="button" class="tab" role="tab" data-tab="fiscal" aria-selected="false" aria-controls="panel-fiscal">Fiscal years</button>
+          <button type="button" class="tab" role="tab" data-tab="tax" aria-selected="false" aria-controls="panel-tax">Tax rates</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-coa" role="tabpanel" data-panel="coa">
+          <div class="module-split">
+            <div class="rounded-xl border border-slate-900/5 dark:border-white/10 p-3 sm:p-4">
+              <div class="module-card-head">
+                <div class="min-w-0 flex-1">
+                  <h2 class="card-title">Chart of accounts</h2>
+                  <p class="card-sub">Tree of ledger accounts for Acme Retail · FY 2026–27</p>
+                </div>
+                <button type="button" class="btn-ghost !py-2 !px-3 text-xs" data-demo-toast="New ledger account form opened." data-demo-title="Accounts">
+                  <svg class="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  Add account
+                </button>
+              </div>
+
+              <div class="acct-tree">
+                <div class="acct-row is-group">
+                  <span class="acct-code">1000</span>
+                  <span class="acct-name">Assets</span>
+                  <span class="acct-type">Group</span>
+                  <span class="acct-balance">$893,080</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">1010</span>
+                  <span class="acct-name">Cash on hand</span>
+                  <span class="acct-type">Current asset</span>
+                  <span class="acct-balance">$42,680</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">1020</span>
+                  <span class="acct-name">Bank — HBL Current</span>
+                  <span class="acct-type">Current asset</span>
+                  <span class="acct-balance">$241,440</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">1100</span>
+                  <span class="acct-name">Accounts receivable</span>
+                  <span class="acct-type">Current asset</span>
+                  <span class="acct-balance">$96,480</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">1200</span>
+                  <span class="acct-name">Inventory</span>
+                  <span class="acct-type">Current asset</span>
+                  <span class="acct-balance">$512,480</span>
+                </div>
+                <div class="acct-row level-2">
+                  <span class="acct-code">1210</span>
+                  <span class="acct-name">Inventory — Main Warehouse</span>
+                  <span class="acct-type">Sub-account</span>
+                  <span class="acct-balance">$388,120</span>
+                </div>
+
+                <div class="acct-row is-group">
+                  <span class="acct-code">2000</span>
+                  <span class="acct-name">Liabilities</span>
+                  <span class="acct-type">Group</span>
+                  <span class="acct-balance neg">$134,860</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">2010</span>
+                  <span class="acct-name">Accounts payable</span>
+                  <span class="acct-type">Current liability</span>
+                  <span class="acct-balance neg">$58,320</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">2020</span>
+                  <span class="acct-name">Tax payable</span>
+                  <span class="acct-type">Current liability</span>
+                  <span class="acct-balance neg">$12,860</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">2030</span>
+                  <span class="acct-name">Payroll payable</span>
+                  <span class="acct-type">Current liability</span>
+                  <span class="acct-balance neg">$63,680</span>
+                </div>
+
+                <div class="acct-row is-group">
+                  <span class="acct-code">3000</span>
+                  <span class="acct-name">Equity</span>
+                  <span class="acct-type">Group</span>
+                  <span class="acct-balance neg">$545,280</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">3010</span>
+                  <span class="acct-name">Owner's equity</span>
+                  <span class="acct-type">Equity</span>
+                  <span class="acct-balance neg">$420,000</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">3020</span>
+                  <span class="acct-name">Retained earnings</span>
+                  <span class="acct-type">Equity</span>
+                  <span class="acct-balance neg">$125,280</span>
+                </div>
+
+                <div class="acct-row is-group">
+                  <span class="acct-code">4000</span>
+                  <span class="acct-name">Income</span>
+                  <span class="acct-type">Group</span>
+                  <span class="acct-balance neg">$1,284,900</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">4010</span>
+                  <span class="acct-name">Sales revenue</span>
+                  <span class="acct-type">Revenue</span>
+                  <span class="acct-balance neg">$1,238,400</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">4020</span>
+                  <span class="acct-name">Service income</span>
+                  <span class="acct-type">Revenue</span>
+                  <span class="acct-balance neg">$46,500</span>
+                </div>
+
+                <div class="acct-row is-group">
+                  <span class="acct-code">5000</span>
+                  <span class="acct-name">Expenses</span>
+                  <span class="acct-type">Group</span>
+                  <span class="acct-balance">$1,071,960</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">5010</span>
+                  <span class="acct-name">Cost of goods sold</span>
+                  <span class="acct-type">Expense</span>
+                  <span class="acct-balance">$842,300</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">5020</span>
+                  <span class="acct-name">Salaries &amp; wages</span>
+                  <span class="acct-type">Expense</span>
+                  <span class="acct-balance">$186,420</span>
+                </div>
+                <div class="acct-row level-1">
+                  <span class="acct-code">5030</span>
+                  <span class="acct-name">Rent &amp; utilities</span>
+                  <span class="acct-type">Expense</span>
+                  <span class="acct-balance">$43,240</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="module-rail">
+              <div class="rounded-xl border border-slate-900/5 dark:border-white/10 p-3 sm:p-4">
+                <div class="module-card-head">
+                  <div class="min-w-0 flex-1">
+                    <h3 class="card-title">Trial balance</h3>
+                    <p class="card-sub">As at 30 Nov 2026</p>
+                  </div>
+                  <span class="badge badge-success">Balanced</span>
+                </div>
+                <div class="ledger-wrap">
+                  <table class="ledger">
+                    <thead>
+                      <tr><th>Account</th><th class="r">Debit</th><th class="r">Credit</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Cash &amp; bank</td><td class="r">$284,120</td><td class="r">—</td></tr>
+                      <tr><td>Receivables</td><td class="r">$96,480</td><td class="r">—</td></tr>
+                      <tr><td>Inventory</td><td class="r">$512,480</td><td class="r">—</td></tr>
+                      <tr><td>Payables</td><td class="r">—</td><td class="r">$58,320</td></tr>
+                      <tr><td>Tax payable</td><td class="r">—</td><td class="r">$12,860</td></tr>
+                      <tr><td>Payroll payable</td><td class="r">—</td><td class="r">$63,680</td></tr>
+                      <tr><td>Equity</td><td class="r">—</td><td class="r">$545,280</td></tr>
+                      <tr><td>Revenue</td><td class="r">—</td><td class="r">$1,284,900</td></tr>
+                      <tr><td>Expenses</td><td class="r">$1,071,960</td><td class="r">—</td></tr>
+                    </tbody>
+                    <tfoot>
+                      <tr><td>Total</td><td class="r">$1,965,040</td><td class="r">$1,965,040</td></tr>
+                    </tfoot>
+                  </table>
+                </div>
+                <p class="row-sub mt-3">Pre-closing trial balance. Current-period profit of $212,940 transfers to retained earnings at year end.</p>
+              </div>
+
+              <div class="glass-card p-4">
+                <p class="module-kpi-label">Working capital</p>
+                <p class="module-kpi-value">$758,220</p>
+                <div class="progress green mt-3"><span style="width:78%"></span></div>
+                <p class="row-sub mt-2">Quick ratio 2.8 · Healthy</p>
+              </div>
+
+              <div class="module-note">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <span>Accounts are locked when a fiscal year is closed. Adjustments must be posted through a reopening entry.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-journals" role="tabpanel" data-panel="journals">
+          <div data-module-scope>
+            <div class="module-card-head">
+              <div class="min-w-0 flex-1">
+                <h2 class="card-title">Journal entries</h2>
+                <p class="card-sub">Double-entry ledger · 248 posted this period</p>
+              </div>
+              <span class="badge badge-neutral">Auto-posted from sales, purchasing &amp; payroll</span>
+            </div>
+            <div class="module-toolbar">
+          <div class="table-search">
+            <svg class="table-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="form-input" type="search" placeholder="Search entry, reference or description…" data-module-search aria-label="Search entry, reference or description…" />
+          </div>
+          <select class="form-select !py-2 text-xs" data-module-status>
+            <option value="">Any status</option>
+            <option value="posted">Posted</option>
+            <option value="draft">Draft</option>
+            <option value="pending">Pending approval</option>
+          </select>
+          <select class="form-select !py-2 text-xs" data-module-type>
+            <option value="">All sources</option>
+            <option value="sales">Sales</option>
+            <option value="purchase">Purchasing</option>
+            <option value="payroll">Payroll</option>
+            <option value="manual">Manual</option>
+          </select>
+              <span class="spacer"></span>
+          <button type="button" class="btn-ghost !py-2 !px-3 text-xs" data-module-clear>
+            <svg class="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Clear
+          </button>
+            </div>
+            <div class="table-wrap nice-scroll">
+              <table class="data-table" data-module-table>
+                <thead>
+                  <tr><th>Entry</th><th>Date</th><th>Reference</th><th>Description</th><th class="text-right">Amount</th><th>Status</th><th style="width:4rem"></th></tr>
+                </thead>
+                <tbody>
+                  <tr data-status="posted" data-type="sales">
+                    <td class="row-strong">JE-2048</td><td>02 Dec 2026</td>
+                    <td><a href="invoice-view.html" class="text-primary-600 dark:text-primary-400 hover:underline">INV-1042</a></td>
+                    <td>Accounts receivable / Sales revenue</td><td class="text-right money">$4,820.00</td>
+                    <td><span class="badge badge-success">Posted</span></td>
+                    <td><button type="button" class="row-action" data-demo-toast="Journal JE-2048 opened in the design preview." aria-label="View entry"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                  </tr>
+                  <tr data-status="posted" data-type="purchase">
+                    <td class="row-strong">JE-2047</td><td>02 Dec 2026</td>
+                    <td><a href="purchases.html" class="text-primary-600 dark:text-primary-400 hover:underline">BILL-332</a></td>
+                    <td>Inventory / Accounts payable</td><td class="text-right money">$2,140.00</td>
+                    <td><span class="badge badge-success">Posted</span></td>
+                    <td><button type="button" class="row-action" data-demo-toast="Journal JE-2047 opened in the design preview." aria-label="View entry"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                  </tr>
+                  <tr data-status="posted" data-type="payroll">
+                    <td class="row-strong">JE-2046</td><td>01 Dec 2026</td>
+                    <td><a href="payroll.html" class="text-primary-600 dark:text-primary-400 hover:underline">PR-2026-11</a></td>
+                    <td>Salaries / Payroll payable</td><td class="text-right money">$186,420.00</td>
+                    <td><span class="badge badge-success">Posted</span></td>
+                    <td><button type="button" class="row-action" data-demo-toast="Journal JE-2046 opened in the design preview." aria-label="View entry"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                  </tr>
+                  <tr data-status="draft" data-type="manual">
+                    <td class="row-strong">JE-2045</td><td>30 Nov 2026</td>
+                    <td>BANK-CHARGE</td><td>Bank charges / Cash</td><td class="text-right money">$45.00</td>
+                    <td><span class="badge badge-neutral">Draft</span></td>
+                    <td><button type="button" class="row-action" data-demo-toast="Draft JE-2045 opened in the design preview." aria-label="Edit entry"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                  </tr>
+                  <tr data-status="posted" data-type="purchase">
+                    <td class="row-strong">JE-2044</td><td>29 Nov 2026</td>
+                    <td>CHQ-1042</td><td>Cash / Accounts receivable</td><td class="text-right money">$8,200.00</td>
+                    <td><span class="badge badge-success">Posted</span></td>
+                    <td><button type="button" class="row-action" data-demo-toast="Journal JE-2044 opened in the design preview." aria-label="View entry"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                  </tr>
+                  <tr data-status="pending" data-type="manual">
+                    <td class="row-strong">JE-2043</td><td>28 Nov 2026</td>
+                    <td>ADJ-042</td><td>Inventory / Stock variance</td><td class="text-right money">$1,180.00</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td><button type="button" class="row-action" data-demo-toast="Journal JE-2043 opened in the design preview." aria-label="View entry"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                  </tr>
+                  <tr data-status="posted" data-type="sales">
+                    <td class="row-strong">JE-2042</td><td>27 Nov 2026</td>
+                    <td><a href="invoice-view.html" class="text-primary-600 dark:text-primary-400 hover:underline">INV-1039</a></td>
+                    <td>Cash / Sales revenue</td><td class="text-right money">$3,240.00</td>
+                    <td><span class="badge badge-success">Posted</span></td>
+                    <td><button type="button" class="row-action" data-demo-toast="Journal JE-2042 opened in the design preview." aria-label="View entry"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+                  </tr>
+                </tbody>
+              </table>
+          <div class="tbl-empty" data-module-empty hidden>
+            <span class="tbl-empty-icon"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <p class="tbl-empty-title">No journal entries match</p>
+            <p class="tbl-empty-copy">Adjust the search term or status filter to see more entries.</p>
+          </div>
+            </div>
+        <div class="table-foot">
+          <p class="table-foot-info">Showing <b>1–7</b> of <b>248</b> entries</p>
+          <div class="table-foot-right">
+            <div class="pagination">
+              <button type="button" class="page-btn" disabled aria-label="Previous page">‹</button>
+              <button type="button" class="page-btn is-active">1</button>
+              <button type="button" class="page-btn">2</button>
+              <button type="button" class="page-btn">3</button>
+              <button type="button" class="page-btn" aria-label="Next page">›</button>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-fiscal" role="tabpanel" data-panel="fiscal">
+          <div class="module-split">
+            <div class="rounded-xl border border-slate-900/5 dark:border-white/10 p-3 sm:p-4">
+              <div class="module-card-head">
+                <div class="min-w-0 flex-1">
+                  <h2 class="card-title">Fiscal years</h2>
+                  <p class="card-sub">Close the books, lock periods and carry forward balances</p>
+                </div>
+                <button type="button" class="btn-primary !py-2 !px-3 text-xs" data-demo-toast="New fiscal year wizard opened." data-demo-title="Fiscal years"><svg class="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New year</button>
+              </div>
+              <div class="table-wrap nice-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Fiscal year</th><th>Period</th><th>Status</th><th class="text-right">Entries</th><th>Closed by</th><th style="width:3rem"></th></tr></thead>
+                  <tbody>
+                    <tr><td class="row-strong">FY 2026–27</td><td>01 Jul 2026 – 30 Jun 2027</td><td><span class="badge badge-success">Open</span></td><td class="text-right">248</td><td>—</td><td><button type="button" class="row-action" data-demo-toast="Fiscal year FY 2026–27 opened." aria-label="Open year"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+                    <tr><td class="row-strong">FY 2025–26</td><td>01 Jul 2025 – 30 Jun 2026</td><td><span class="badge badge-warning">Closing</span></td><td class="text-right">1,842</td><td>Ayesha Rahim</td><td><button type="button" class="row-action" data-demo-toast="Closing checklist opened." aria-label="View year"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+                    <tr><td class="row-strong">FY 2024–25</td><td>01 Jul 2024 – 30 Jun 2025</td><td><span class="badge badge-neutral">Closed</span></td><td class="text-right">1,604</td><td>Bilal Khan</td><td><button type="button" class="row-action" data-demo-toast="Closed year is read-only in the design preview." aria-label="View year"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+                    <tr><td class="row-strong">FY 2023–24</td><td>01 Jul 2023 – 30 Jun 2024</td><td><span class="badge badge-neutral">Closed</span></td><td class="text-right">1,388</td><td>Bilal Khan</td><td><button type="button" class="row-action" data-demo-toast="Closed year is read-only in the design preview." aria-label="View year"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="module-rail">
+              <div class="glass-card p-4">
+                <div class="module-card-head">
+                  <div class="min-w-0 flex-1"><h3 class="card-title">Year-end checklist</h3><p class="card-sub">FY 2025–26 closing</p></div>
+                  <span class="badge badge-warning">3 of 6</span>
+                </div>
+                <div class="pay-steps">
+                  <div class="pay-step done"><span class="pay-step-dot">✓</span><div class="pay-step-body"><p class="pay-step-title">Bank reconciliation</p><p class="pay-step-sub">All 4 accounts reconciled</p></div></div>
+                  <div class="pay-step done"><span class="pay-step-dot">✓</span><div class="pay-step-body"><p class="pay-step-title">Inventory valuation</p><p class="pay-step-sub">Weighted average posted</p></div></div>
+                  <div class="pay-step done"><span class="pay-step-dot">✓</span><div class="pay-step-body"><p class="pay-step-title">Payroll accrual</p><p class="pay-step-sub">November run posted</p></div></div>
+                  <div class="pay-step current"><span class="pay-step-dot">4</span><div class="pay-step-body"><p class="pay-step-title">Depreciation schedule</p><p class="pay-step-sub">2 assets awaiting review</p></div></div>
+                  <div class="pay-step"><span class="pay-step-dot">5</span><div class="pay-step-body"><p class="pay-step-title">Tax provision</p><p class="pay-step-sub">Not started</p></div></div>
+                  <div class="pay-step"><span class="pay-step-dot">6</span><div class="pay-step-body"><p class="pay-step-title">Close &amp; lock</p><p class="pay-step-sub">Requires owner approval</p></div></div>
+                </div>
+              </div>
+              <div class="module-note"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>A closed year becomes read-only. Reopen it only with an audit reason, which is written to the audit log.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-tax" role="tabpanel" data-panel="tax">
+          <div class="module-split">
+            <div class="rounded-xl border border-slate-900/5 dark:border-white/10 p-3 sm:p-4">
+              <div class="module-card-head">
+                <div class="min-w-0 flex-1"><h2 class="card-title">Tax rates</h2><p class="card-sub">Rates applied to invoices, bills and services</p></div>
+                <button type="button" class="btn-primary !py-2 !px-3 text-xs" data-demo-toast="New tax rate form opened." data-demo-title="Tax"><svg class="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New rate</button>
+              </div>
+              <div class="table-wrap nice-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Tax</th><th class="text-right">Rate</th><th>Scope</th><th>Ledger account</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="row-strong">Standard VAT</td><td class="text-right">15.00%</td><td>Sales &amp; purchases</td><td>2020 Tax payable</td><td><span class="badge badge-success">Active</span></td></tr>
+                    <tr><td class="row-strong">Zero-rated VAT</td><td class="text-right">0.00%</td><td>Exports</td><td>2020 Tax payable</td><td><span class="badge badge-success">Active</span></td></tr>
+                    <tr><td class="row-strong">Withholding tax</td><td class="text-right">3.00%</td><td>Services</td><td>2021 WHT payable</td><td><span class="badge badge-success">Active</span></td></tr>
+                    <tr><td class="row-strong">Retail sales tax</td><td class="text-right">5.00%</td><td>Retail counter</td><td>2020 Tax payable</td><td><span class="badge badge-neutral">Draft</span></td></tr>
+                    <tr><td class="row-strong">Exempt supplies</td><td class="text-right">—</td><td>Essential goods</td><td>—</td><td><span class="badge badge-neutral">Archived</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="module-rail">
+              <div class="glass-card p-4">
+                <div class="module-card-head"><div class="min-w-0 flex-1"><h3 class="card-title">Next filing</h3><p class="card-sub">VAT return · Nov 2026</p></div><span class="badge badge-warning">Due 20 Dec</span></div>
+                <div class="metric-list">
+                  <div class="metric-row"><div class="metric-row-body"><p class="metric-row-title">Output tax</p><p class="metric-row-sub">Sales invoices</p></div><span class="metric-row-value">$28,640</span></div>
+                  <div class="metric-row"><div class="metric-row-body"><p class="metric-row-title">Input tax</p><p class="metric-row-sub">Purchases &amp; expenses</p></div><span class="metric-row-value">$15,780</span></div>
+                  <div class="metric-row"><div class="metric-row-body"><p class="metric-row-title">Net payable</p><p class="metric-row-sub">Before adjustments</p></div><span class="metric-row-value">$12,860</span></div>
+                </div>
+                <button type="button" class="btn-primary w-full mt-3" data-demo-toast="VAT return draft prepared for review." data-demo-title="Tax filing">Prepare return</button>
+              </div>
+              <div class="module-note"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Tax rates are versioned. Historical documents keep the rate that was applied when they were posted.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pt-2 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
+        © 2026 NexusERP · Multi-company ERP · All systems operational
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================= MODULE MODAL ================= -->
+  <div class="nx-modal" id="moduleModal" role="dialog" aria-modal="true" aria-labelledby="moduleModalTitle" aria-hidden="true">
+    <div class="nx-modal-dialog">
+      <div class="nx-modal-head">
+        <div class="min-w-0">
+          <h3 class="nx-modal-title" id="moduleModalTitle">New journal entry</h3>
+          <p class="nx-modal-sub">Post a balanced double-entry adjustment.</p>
+        </div>
+        <button type="button" class="nx-modal-close" data-modal-close aria-label="Close dialog">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form data-module-form="Journal entry">
+        <div class="nx-modal-body">
+          <div class="nx-form-grid">
+              <label class="block">
+                <span class="form-label">Entry date</span>
+                <input class="form-input" type="date" name="date" placeholder="" data-modal-autofocus required />
+              </label>
+              <label class="block">
+                <span class="form-label">Reference</span>
+                <input class="form-input" type="text" name="reference" placeholder="JE-2049" required />
+              </label>
+              <label class="block span-2">
+                <span class="form-label">Description</span>
+                <input class="form-input" type="text" name="description" placeholder="What is this entry for?" required />
+              </label>
+              <label class="block">
+                <span class="form-label">Debit account</span>
+                <select class="form-select" name="debit" required>
+<option>1010 Cash on hand</option>
+<option>1100 Accounts receivable</option>
+<option>1200 Inventory</option>
+<option>5010 Cost of goods sold</option>
+<option>5020 Salaries & wages</option>
+              </select>
+              </label>
+              <label class="block">
+                <span class="form-label">Credit account</span>
+                <select class="form-select" name="credit" required>
+<option>2010 Accounts payable</option>
+<option>2020 Tax payable</option>
+<option>3010 Owner's equity</option>
+<option>4010 Sales revenue</option>
+<option>1020 Bank — HBL Current</option>
+              </select>
+              </label>
+              <label class="block">
+                <span class="form-label">Amount</span>
+                <input class="form-input" type="number" name="amount" placeholder="0.00" min="0.01" step="0.01" required />
+              </label>
+              <label class="block">
+                <span class="form-label">Notes <span class="text-slate-400 font-normal">(optional)</span></span>
+                <textarea class="form-textarea" name="notes" rows="3" placeholder="Optional memo for the audit trail"></textarea>
+              </label>
+          </div>
+          <p class="module-note mt-3"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> This is a design preview. Values are not sent to a server.</p>
+        </div>
+        <div class="nx-modal-foot">
+          <button type="button" class="btn-ghost" data-modal-close>Cancel</button>
+          <button type="submit" class="btn-primary"><svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Post entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="bottom-nav-item" data-nav="dashboard" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="invoices.html" class="bottom-nav-item" data-nav="invoices" aria-label="Sales">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span>Sales</span>
+    </a>
+    <a href="sales-order-create.html" class="bottom-nav-item bottom-nav-main" data-nav="quick-create" aria-label="Create sales order">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </a>
+    <a href="reports.html" class="bottom-nav-item active" data-nav="reports" aria-label="Reports">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 4-6"/></svg>
+      <span>Reports</span>
+    </a>
+    <a href="profile.html" class="bottom-nav-item" data-nav="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/jquery.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/modules.js"></script>
+</body>
+
+</html>

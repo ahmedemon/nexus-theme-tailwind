@@ -1,0 +1,183 @@
+﻿### 503.html
+   'Status page' | class=err-btn err-btn-outline
+### calendar.html
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+### customers.html
+   'Dark Light' | role=menuitem
+   'View all' | 
+### form-layouts.html
+   'Dark Light' | role=menuitem
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+   '' | class=bottom-nav-item bottom-nav-main data-nav=orders aria-label=Orders
+### forms.html
+   'Dark Light' | role=menuitem aria-label=Toggle theme
+   'Help & Support' | role=menuitem
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+   'Help & Support' | role=menuitem
+   'Sales' | class=bottom-nav-item data-nav=sales aria-label=Sales
+   '' | class=bottom-nav-item bottom-nav-main data-nav=orders aria-label=Orders
+### home.html
+   'Data Tables Filtering, sorting, bulk actions' | class=land-menu-item role=menuitem
+   'Form Elements Inputs, selects, datepickers' | class=land-menu-item role=menuitem
+   'Analytics Dashboards & reports' | class=land-menu-item role=menuitem
+   'Retail & E-commerce Order management end-to-end' | class=land-menu-item role=menuitem
+   'Warehousing Multi-location inventory' | class=land-menu-item role=menuitem
+   'Finance & Invoicing Automated billing & reports' | class=land-menu-item role=menuitem
+   'Docs' | class=land-nav-link
+   'Sign in' | class=land-btn-ghost land-hide-mobile
+   'Start free trial' | class=land-btn-primary
+   'Docs' | 
+   'Sign in' | 
+   'Start free trial' | class=land-btn-primary
+   'Start free 14-day trial' | class=land-btn-primary
+   'Live Inventory Multi-warehouse stock levels, reorder points and movement history. Open module' | class=bookmark-card
+   'Hot Invoices Generate, send and reconcile invoices with automatic reminders. Open module' | class=bookmark-card
+   'Customers Unified customer profiles with order history and lifetime value. Open module' | class=bookmark-card
+   'Reports Scheduled exports, KPIs and board-ready dashboards. Open module' | class=bookmark-card
+   'Warehouses Configure depots, transfer stock and track utilisation. Open module' | class=bookmark-card
+   'Payments Reconcile incoming payments against invoices in one pass. Open module' | class=bookmark-card
+   'Suppliers Purchase orders, lead times and supplier scorecards. Open module' | class=bookmark-card
+   'Start free trial' | class=land-btn-primary
+   'Changelog' | 
+   'About' | 
+   'Careers' | 
+   'Blog' | 
+   'Contact' | 
+   'Documentation' | 
+   'API reference' | 
+   'Status' | 
+   'Community' | 
+   'Privacy' | 
+   'Terms' | 
+   'Security' | 
+   'DPA' | 
+   '' | aria-label=Twitter
+   '' | aria-label=LinkedIn
+   '' | aria-label=GitHub
+### index.html
+   'NexusERP' | class=mobile-brand aria-label=NexusERP home
+   'Dark Light' | role=menuitem aria-label=Toggle theme
+   'Account Settings' | role=menuitem
+   'Help & Support' | role=menuitem
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+   'Account Settings' | role=menuitem
+   'Help & Support' | role=menuitem
+   'Create Purchase Order' | class=btn-primary mt-5 sm:mt-6 w-full
+   'View all ÔåÆ' | class=ml-auto text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline
+   'Home' | class=bottom-nav-item active data-nav=dashboard aria-label=Home
+   'Sales' | class=bottom-nav-item data-nav=sales aria-label=Sales
+   '' | class=bottom-nav-item bottom-nav-main data-nav=orders aria-label=Orders
+   'History' | class=bottom-nav-item data-nav=reports aria-label=History
+   'Profile' | class=bottom-nav-item data-nav=profile aria-label=Profile
+### inventory.html
+   'Dark Light' | role=menuitem
+### invoice-view.html
+   'Dark Light' | role=menuitem
+### invoices.html
+   'Dark Light' | role=menuitem
+### pricing.html
+   'Docs' | class=land-nav-link
+   'Sign in' | class=land-btn-ghost land-hide-mobile
+   'Start free trial' | class=land-btn-primary
+   'Docs' | 
+   'Sign in' | 
+   'Start free trial' | class=land-btn-primary
+   'Start free trial' | class=land-btn-outline
+   'Start free trial' | class=land-btn-primary
+   'Talk to sales' | class=land-btn-outline
+   'Start free trial' | class=land-btn-primary
+   '' | aria-label=Twitter
+   '' | aria-label=LinkedIn
+   '' | aria-label=GitHub
+### profile.html
+   'Dark Light' | role=menuitem aria-label=Toggle theme
+   'Account Settings' | role=menuitem
+   'Help & Support' | role=menuitem
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+   'Account Settings' | role=menuitem
+   'Help & Support' | role=menuitem
+   'Sales' | class=bottom-nav-item data-nav=sales aria-label=Sales
+   '' | class=bottom-nav-item bottom-nav-main data-nav=orders aria-label=Orders
+   'History' | class=bottom-nav-item data-nav=reports aria-label=History
+### sales-order-create.html
+   'Dark Light' | role=menuitem
+### sales-orders.html
+   'Dark Light' | role=menuitem
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+### settings.html
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+### signin.html
+   'Terms' | 
+   'Privacy Policy' | 
+### signup.html
+   'Terms of Service' | 
+   'Privacy Policy' | 
+### tables.html
+   'Dark Light' | role=menuitem
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+### ui-elements.html
+   'Sales Orders 12' | class=nav-link data-nav=orders
+   'Inventory' | class=nav-link data-nav=inventory
+   'Invoices' | class=nav-link data-nav=invoices
+   'Customers' | class=nav-link data-nav=customers
+   'Reports' | class=nav-link data-nav=reports
+   'Warehouses' | class=nav-link data-nav=warehouses
+   'Suppliers' | class=nav-link data-nav=suppliers
+   'Help Center' | class=nav-link data-nav=help
+   'View' | class=dd-item
+   'Edit' | class=dd-item
+   'Duplicate' | class=dd-item
+   'Delete' | class=dd-item danger
+   'Inventory' | 
+   'Warehouses' | 

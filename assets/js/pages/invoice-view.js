@@ -36,6 +36,8 @@
   function fmtMoney(n) {
     return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function fmtDate(s) {
     var p = s.split('-');
     return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', {
@@ -130,25 +132,59 @@
 
   /* ============ Payments ============ */
   var paymentsEl = document.querySelector('[data-invoice-payments]');
-  if (paymentsEl) {
+
+  function renderPayments() {
+    if (!paymentsEl) return;
     if (!INVOICE.payments.length) {
       paymentsEl.innerHTML = '<p style="font-size:.8125rem;color:#94a3b8;padding:.5rem 0;">No payments recorded yet.</p>';
-    } else {
-      paymentsEl.innerHTML = '';
-      INVOICE.payments.forEach(function (p) {
-        var item = document.createElement('div');
-        item.className = 'pay-history-item';
-        item.innerHTML =
-          '<span class="pay-history-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
-          '<div class="pay-history-body">' +
-            '<div class="pay-history-title">' + esc(p.method) + '</div>' +
-            '<div class="pay-history-meta">' + fmtDateShort(p.date) + ' · ' + esc(p.ref) + '</div>' +
-          '</div>' +
-          '<div class="pay-history-amount">+' + fmtMoney(p.amount) + '</div>';
-        paymentsEl.appendChild(item);
-      });
+      return;
     }
+    paymentsEl.innerHTML = '';
+    INVOICE.payments.forEach(function (p) {
+      var item = document.createElement('div');
+      item.className = 'pay-history-item';
+      item.innerHTML =
+        '<span class="pay-history-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
+        '<div class="pay-history-body">' +
+          '<div class="pay-history-title">' + esc(p.method) + '</div>' +
+          '<div class="pay-history-meta">' + fmtDateShort(p.date) + ' · ' + esc(p.ref) + '</div>' +
+        '</div>' +
+        '<div class="pay-history-amount">+' + fmtMoney(p.amount) + '</div>';
+      paymentsEl.appendChild(item);
+    });
   }
+
+  function refreshRail() {
+    paidTotal = INVOICE.payments.reduce(function (a, p) { return a + p.amount; }, 0);
+    balance = Math.max(0, total - paidTotal);
+
+    setVal('[data-rail-paid]', fmtMoney(paidTotal));
+    setVal('[data-rail-balance]', fmtMoney(balance));
+
+    var pct = total > 0 ? Math.round((paidTotal / total) * 100) : 0;
+    if (barEl) barEl.style.width = Math.min(100, pct) + '%';
+    setVal('[data-rail-paid-pct]', pct + '%');
+
+    if (INVOICE.status !== 'Void') {
+      if (paidTotal >= total - 0.005) INVOICE.status = 'Paid';
+      else if (paidTotal > 0) INVOICE.status = 'Partial';
+      else if (new Date(INVOICE.dueDate + 'T00:00:00') < new Date()) INVOICE.status = 'Overdue';
+      else if (INVOICE.status === 'Paid' || INVOICE.status === 'Partial') INVOICE.status = 'Sent';
+    }
+
+    if (statusEl) {
+      var statusClass = {
+        Draft: 'inv-draft', Sent: 'inv-sent', Partial: 'inv-partial',
+        Paid: 'inv-paid', Overdue: 'inv-overdue', Void: 'inv-void'
+      }[INVOICE.status] || 'inv-sent';
+      statusEl.className = 'invoice-status ' + statusClass;
+      statusEl.textContent = INVOICE.status;
+    }
+
+    renderPayments();
+  }
+
+  renderPayments();
 
   /* ============ Print ============ */
   /* The button already has onclick="window.print()" — this is a
@@ -164,31 +200,113 @@
   document.querySelectorAll('[data-inv-send]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var domain = INVOICE.customer.toLowerCase().replace(/[^a-z]+/g, '') + '@example.com';
-      window.alert('Sending ' + INVOICE.id + ' to ' + INVOICE.customer + ' (' + domain + ')');
+      if (window.NexusUI) {
+        window.NexusUI.toast(INVOICE.id + ' emailed to ' + domain + '.', 'success', 'Invoice sent');
+      }
     });
   });
 
   var remindBtn = document.querySelector('[data-inv-remind]');
   if (remindBtn) remindBtn.addEventListener('click', function () {
-    window.alert('Payment reminder sent for ' + INVOICE.id + '.');
+    if (window.NexusUI) {
+      window.NexusUI.toast('Payment reminder sent for ' + INVOICE.id + ' to ' + INVOICE.customer + '.', 'info', 'Reminder sent');
+    }
   });
 
+  /* ============ Record payment ============ */
+  var payModal = document.getElementById('recordPaymentModal');
+  var payForm = document.getElementById('recordPaymentForm');
+  var payError = payForm ? payForm.querySelector('[data-pay-form-error]') : null;
+  var payHint = payForm ? payForm.querySelector('[data-pay-balance-hint]') : null;
+  var payIdEl = document.querySelector('[data-pay-invoice-id]');
+
+  function openPaymentModal() {
+    if (!payForm) return;
+    payForm.reset();
+    if (payIdEl) payIdEl.textContent = INVOICE.id;
+    if (payHint) payHint.textContent = 'Remaining balance: ' + fmtMoney(balance);
+    var amount = payForm.querySelector('[name="amount"]');
+    var date = payForm.querySelector('[name="date"]');
+    amount.value = balance > 0 ? balance.toFixed(2) : '';
+    amount.max = balance > 0 ? balance.toFixed(2) : '';
+    date.value = toISO(new Date());
+    payError.hidden = true;
+    if (window.NexusUI) window.NexusUI.openModal(payModal);
+  }
+
+  if (payForm) {
+    payForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var amountField = payForm.querySelector('[name="amount"]');
+      var dateField = payForm.querySelector('[name="date"]');
+      var methodField = payForm.querySelector('[name="method"]');
+      var refField = payForm.querySelector('[name="ref"]');
+      var amt = Number(amountField.value);
+      var valid = true;
+
+      if (!isFinite(amt) || amt <= 0) {
+        amountField.classList.add('nx-input-error');
+        valid = false;
+      } else {
+        amountField.classList.remove('nx-input-error');
+      }
+
+      if (!dateField.value) {
+        dateField.classList.add('nx-input-error');
+        valid = false;
+      } else {
+        dateField.classList.remove('nx-input-error');
+      }
+
+      if (!valid) {
+        payError.textContent = 'Enter a valid amount and payment date.';
+        payError.hidden = false;
+        return;
+      }
+
+      INVOICE.payments.push({
+        date: dateField.value,
+        amount: amt,
+        method: methodField.value,
+        ref: (refField.value || '').trim() || 'MANUAL-' + Math.floor(100000 + Math.random() * 900000)
+      });
+
+      refreshRail();
+
+      if (window.NexusUI) {
+        window.NexusUI.toast(fmtMoney(amt) + ' recorded against ' + INVOICE.id + '.', 'success', 'Payment recorded');
+        window.NexusUI.closeModal(payModal);
+      }
+    });
+
+    payForm.addEventListener('input change', function (e) {
+      if (e.target.matches('input, select')) {
+        e.target.classList.remove('nx-input-error');
+        payError.hidden = true;
+      }
+    });
+  }
+
   var recordBtn = document.querySelector('[data-inv-record-payment]');
-  if (recordBtn) recordBtn.addEventListener('click', function () {
-    window.alert('Record payment form not implemented yet.');
-  });
+  if (recordBtn) recordBtn.addEventListener('click', openPaymentModal);
 
   var dupBtn = document.querySelector('[data-inv-duplicate]');
   if (dupBtn) dupBtn.addEventListener('click', function () {
-    window.alert('Duplicating ' + INVOICE.id + ' as a new draft.');
+    if (window.NexusUI) {
+      window.NexusUI.toast('A draft copy of ' + INVOICE.id + ' was created.', 'success', 'Invoice duplicated');
+    }
   });
 
   var voidBtn = document.querySelector('[data-inv-void]');
   if (voidBtn) voidBtn.addEventListener('click', function () {
     if (!window.confirm('Void ' + INVOICE.id + '? This cannot be undone.')) return;
+    INVOICE.status = 'Void';
     if (statusEl) {
       statusEl.className = 'invoice-status inv-void';
       statusEl.textContent = 'Void';
     }
+    if (recordBtn) recordBtn.disabled = true;
+    if (window.NexusUI) window.NexusUI.toast(INVOICE.id + ' has been voided.', 'warning', 'Invoice voided');
   });
 })();

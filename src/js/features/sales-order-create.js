@@ -72,13 +72,18 @@
         var node = template.content.cloneNode(true);
         var line = node.querySelector('[data-line]');
 
+        function setField(name, value) {
+            var field = line.querySelector('[data-field="' + name + '"]');
+            if (field) field.value = value;
+        }
+
         if (data) {
-            line.querySelector('[data-field="product"]').value = data.product || '';
-            line.querySelector('[data-field="sku"]').value = data.sku || '';
-            line.querySelector('[data-field="qty"]').value = data.qty || 1;
-            line.querySelector('[data-field="price"]').value = data.price || 0;
-            line.querySelector('[data-field="discount"]').value = data.discount || 0;
-            line.querySelector('[data-field="tax"]').value = data.tax || 0;
+            setField('product', data.product || '');
+            setField('sku', data.sku || '');
+            setField('qty', data.qty || 1);
+            setField('price', data.price || 0);
+            setField('discount', data.discount || 0);
+            setField('tax', data.tax || 0);
         }
 
         linesEl.appendChild(line);
